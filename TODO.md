@@ -1,5 +1,10 @@
 # Lifetime Stat Tracker TODO
 
+Hosted validation checkpoint (2026-12-11): prior packaged build completed,
+but the first virtual-display client launch stalled until the workflow timeout.
+Use SDL3 EGL, Mesa software rendering and a time-bounded smoke task with
+a longer client tick window; verify exact candidates and both clean exits.
+
 Current checkpoint: GitHub Actions has published `2.8.2` for every supported
 compatibility-group profile from Minecraft `1.20` through `26.3-snapshot-1`.
 Workflow run `28090254589` passed both client and dedicated-server packaged-jar

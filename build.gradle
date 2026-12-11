@@ -599,10 +599,11 @@ def registerSmokeTasks = { List<String> profiles, String taskPrefix, String buil
 					dependsOn tasks.named(buildTaskName)
 
 					if (useSmokeTestXvfb && installSet.requiresXvfb) {
-						commandLine((['xvfb-run', '-a'] + runArguments) as String[])
+						commandLine((['xvfb-run', '-a', '-s', '-screen 0 1280x1024x24 +extension GLX +render -noreset'] + runArguments) as String[])
 					} else {
 						commandLine(runArguments as String[])
 					}
+					timeout.set(java.time.Duration.ofSeconds(300))
 					standardOutput = smokeOutput
 					errorOutput = smokeOutput
 					ignoreExitValue = true

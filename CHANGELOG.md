@@ -4,6 +4,9 @@ All notable project changes will be documented here.
 
 ## Unreleased
 
+- Stabilize hosted client smoke launches with SDL3 EGL, Mesa software
+  graphics, a longer live tick window, and bounded task execution.
+
 ### Added
 
 - Adapt the server identity command permission to Fabric's newer custom
