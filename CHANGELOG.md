@@ -6,6 +6,25 @@ All notable project changes will be documented here.
 
 ### Added
 
+- Adapt the server identity command permission to Fabric's newer custom
+  permission-predicate API when available, retaining the same operator-list
+  authorization rule and an execution-time check.
+- Adapt the server smoke hook to Minecraft 26.4's command-box API and verify
+  the command on actual isolated 26.3 and 26.4 Fabric diagnostic servers.
+
+- Strengthen the dedicated-server smoke hook to execute the actual
+  `/lstserver identity` command and assert the configured smoke-world identity.
+  This is independent of client-side stat/advancement capture, which still
+  requires a real client session to validate.
+
+- Stage a non-publishable `26.3-26.4` release candidate and exact smoke
+  profiles for the final 26.3 and 26.4 Minecraft releases, using Loader
+  0.20.1, Loom 1.19.7, and Gradle 9.8.0. Complete source compilation passed
+  against both exact runtimes. The same 26.3-compiled class files passed
+  the new headless compatibility probe on both versions. Packaged client
+  and server smoke gates remain pending.
+
+
 - Added `gradle/release-notes/2.8.2.md` for the Minecraft `26.2` and
   `26.3-snapshot-1` support refresh.
 - Added exact smoke runtime profiles for stable Minecraft `26.2` and

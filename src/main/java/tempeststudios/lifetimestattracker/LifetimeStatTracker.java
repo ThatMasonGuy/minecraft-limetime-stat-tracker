@@ -46,10 +46,13 @@ public class LifetimeStatTracker implements DedicatedServerModInitializer {
             CommandBuildContext registryAccess,
             Commands.CommandSelection environment) {
         dispatcher.register(Commands.literal("lstserver")
-                .requires(source -> source.getPlayer() == null
-                        || ServerPermissionCompat.isOp(source.getServer(), source.getPlayer()))
+                .requires(ServerPermissionCompat.identityCommandRequirement())
                 .then(Commands.literal("identity")
                         .executes(ctx -> {
+                            if (!ServerPermissionCompat.canRunIdentityCommand(ctx.getSource())) {
+                                ctx.getSource().sendFailure(Component.literal("This command requires server operator access."));
+                                return 0;
+                            }
                             IdentityInfo identity = currentWorldIdentity(ctx.getSource().getServer());
                             ctx.getSource().sendSuccess(() -> Component.literal(
                                     "LifetimeStatTracker identity: " + identity.worldId()

@@ -9,6 +9,40 @@ before upload. The release is live on Modrinth as version ids `J0G9eT5m`,
 matching GitHub Release point at publish source commit
 `328beb7d454e9723351fe81989a89b56fa8fc378`.
 
+## Current compatibility candidate (December 2026)
+
+- Candidate profile `26.3-26.4` is anchored on stable 26.3 with exact 26.3
+  and 26.4 smoke runtimes, Loader 0.20.1, Loom 1.19.7, and Java 25.
+- Direct Java 25 compilation of the complete main/client/26.x source passed
+  independently against official 26.3 and 26.4 Minecraft/Fabric classpaths.
+  The 26.3-compiled class files passed the separate headless runtime probe
+  on both stable versions (real vanilla registry bootstrap, stat packet
+  accessor and stable jump key, advancement ID, and all three identity
+  codecs).
+- Actual dedicated-server diagnostics revealed a newer command API
+  incompatibility not visible during source compilation. Added a version-gated
+  Fabric custom predicate adapter (using the original non-player-or-op-list
+  rule, failing closed without a concrete command source), retained an explicit
+  execution guard, and adapted the smoke hook to the new command-box API.
+  After recompiling both versions, the same 26.3-compiled diagnostic jar
+  successfully launched official Fabric servers on 26.3 and 26.4, created
+  isolated worlds, ran `/lstserver identity` with result 1 and exact world
+  ID/name, printed the server PASS marker and stopped cleanly.
+- Both packaged-jar smoke results are pending; the existing published release
+  map remains unchanged. The cloud's Loom setup failed at project evaluation
+  because platform initialization requires unavailable Unix-socket support.
+  The cloud also lacks a working graphical display, so the client launch
+  and actual-world behavior were not tested. Build the anchor with Loom and
+  run both packaged client/server smoke and gameplay before any promotion.
+- Upgrade Gradle to 9.8.0 for Loom 1.19; revalidate older profiles before the
+  next release.
+- The headless server smoke now executes the registered identity command
+  and verifies the isolated server's actual world ID/name. Diagnostic
+  server evidence passed on both candidate game versions. This still does
+  not test client stat capture, advancement tracking, command completion,
+  permission decisions for connected players, or saved JSON across real
+  connections.
+
 ## Project Workflow
 
 - After every major change, update `TODO.md`, update `CHANGELOG.md`, verify the

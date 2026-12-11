@@ -1,11 +1,38 @@
 # Minecraft Compatibility
 
 Research date: 2026-06-04
-Last updated: 2026-06-24
+Last updated: 2026-12-11
 
 Scope: Lifetime Stat Tracker source compatibility from Minecraft `1.20` through
 `26.3-snapshot-1`, using the Inventory Sort pipeline as the release/profile model but
 auditing this mod's own API surface.
+
+## Current candidate: stable 26.3 and 26.4
+
+The published compatibility map below is unchanged. The candidate
+`26.3-26.4` profile is anchored on 26.3, with exact smoke runtime profiles for
+both stable versions. Fabric Loader 0.20.1 and the matching Fabric API releases
+0.169.0+26.3 and 0.169.3+26.4 are configured; Loom 1.19.7 requires the new
+Gradle 9.8.0 wrapper.
+
+The relevant named Minecraft class signatures (client stat/advancement mixin
+targets, stats packet accessor, server world data and commands, stat request
+action, and payload buffer construction) were inspected against the official
+26.3 and 26.4 jars. Complete direct Java 25 source compilation passed against each version;
+the same 26.3-compiled classes passed the actual registry/stat/advancement
+and identity-codec headless probe on both runtimes. This narrower evidence
+does not include Loom packaging, client Mixin application, gameplay or a
+client/server connection. Dedicated-server diagnostics additionally uncovered
+that 26.4's Fabric command registration rejects arbitrary Brigadier predicate
+lambdas and vanilla Commands no longer exposes getDispatcher(). The source
+now adapts the original exact operator authorization rule using Fabric's
+custom permission-context predicate (and retains an execution guard); the
+smoke test uses the new command manager result callback where required. The
+same 26.3-compiled diagnostic jar passed real 26.3 and 26.4 Fabric dedicated
+server boot, world identity and actual console command execution. This is
+separate evidence from official Loom-packaged release smoke. Both candidate runtime claims remain
+non-publishable unless an exact packaged jar has passed both launch gates.
+See the headless probe in `gradle/smoke-tests.md`.
 
 ## Executive Recommendation
 
