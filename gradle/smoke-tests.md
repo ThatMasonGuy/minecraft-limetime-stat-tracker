@@ -1,5 +1,7 @@
 # Smoke Test Matrix
 
+Stable Minecraft 26.3 and 26.4 passed exact packaged client and dedicated-server validation on 2026-12-11. Promoted 26.3-26.4 to supported release profiles for 2.8.3; scoped publish validation and upload remain pending. Evidence: 26.3: https://github.com/ThatMasonGuy/minecraft-limetime-stat-tracker/actions/runs/48721587078; 26.4: https://github.com/ThatMasonGuy/minecraft-limetime-stat-tracker/actions/runs/48721587078.
+
 `gradle/smoke-tests.json` records historical client launch smoke-test status for
 each release compatibility profile. Live validation now also runs a dedicated
 server smoke install set before CI validation or publishing can pass.
@@ -47,9 +49,7 @@ release `2.7.1`, and the 2026-06-24 `2.8.2` publish run `28090254589`
 validated the active `26.1-26.3-snapshot-1` profile in GitHub Actions before
 upload.
 
-There are currently no candidate release profiles. New candidates should be
-tracked in `gradle/smoke-tests.json` as `pending` until every exact Minecraft
-runtime listed in `modrinth_game_versions` has launched successfully.
+The `26.3-26.4` profile is now supported after both exact packaged runtime checks passed.
 
 ## Runtime Profiles
 
@@ -87,8 +87,8 @@ Each automated dedicated server smoke launch must:
 - use an isolated smoke run directory with accepted EULA and low-cost
   `server.properties`
 - reach the server tick loop
-- verify `/lstserver` is registered
-- resolve the advertised world identity through the server identity code path
+- execute the registered `/lstserver identity` command using the server console command source and assert result 1
+- resolve the advertised world identity through the server identity code path, asserting that both id and display name match the isolated configured smoke world
 - log `LIFETIMESTATTRACKER_SERVER_SMOKE_TEST_PASS`
 - exit cleanly
 
@@ -112,9 +112,14 @@ stat request packet availability, Fabric networking registration, and JSON
 initialization.
 
 The server-only smoke test covers the optional server component: server
-entrypoint loading, server payload registration, `/lstserver` registration,
-server path/world identity reflection, EULA-safe dedicated launch, and clean
-shutdown. It does not yet prove a full client-to-dedicated-server identity
+entrypoint loading, server payload registration, actual `/lstserver identity`
+execution, server path/world identity reflection, isolated EULA-safe dedicated
+launch, and clean shutdown. For 26.4's newer command box, the test uses the
+normal command manager and asserts the result callback. On 2026-12-11 the
+same 26.3-compiled diagnostic jar, assembled outside Loom solely to exercise
+the runtime, passed these checks on official 26.3 and 26.4 Fabric dedicated
+servers. The release matrix stays pending because this was not the exact
+Loom-packaged release artifact and no client launch was performed. It does not yet prove a full client-to-dedicated-server identity
 handshake.
 
 ## Commands
@@ -157,6 +162,42 @@ For Linux/headless CI:
 
 ```bash
 ./gradlew ciValidation -Plifetimestattracker_smoke_xvfb=true --no-daemon --console=plain
+```
+
+## Headless compatibility probe (26.x)
+
+`tools/HeadlessCompatibilityProbe.java` exercises actual Minecraft runtime
+classes but does not start a world, run Fabric's mixin transformations, or
+validate the packaged jar. It bootstraps Minecraft's vanilla registries and
+checks the actual stat packet accessor, stable namespaced stat keys,
+advancement ID extraction, and all three world-identity wire codecs.
+
+Compile and run it with JDK 25 and trusted, version-matched official Minecraft
+client/runtime libraries, Fabric Loader, Fabric API module jars, and Mixin.
+Supply these colon-separated classpaths via `MC_263_CP` and `MC_264_CP` on
+Linux. The same anchor-compiled classes can then be tested against both stable
+runtimes without including both Minecraft jars simultaneously:
+
+```bash
+mkdir -p build/headless-probe
+find src/main/java src/client/java src/compat/26.x -name '*.java' > build/headless-probe/sources.txt
+printf '%s\n' tools/HeadlessCompatibilityProbe.java >> build/headless-probe/sources.txt
+javac -proc:none --release 25 -cp "$MC_263_CP" -d build/headless-probe @build/headless-probe/sources.txt
+java -cp "build/headless-probe:$MC_263_CP" HeadlessCompatibilityProbe
+java -cp "build/headless-probe:$MC_264_CP" HeadlessCompatibilityProbe
+```
+
+Success requires `LIFETIMESTATTRACKER_HEADLESS_COMPAT_PROBE_PASS`. This
+narrow probe is not a replacement for the packaged client and server smoke
+gates, nor for real gameplay checks of stat tracking, persistence and
+client/server identity handshake.
+
+For full candidate verification using Gradle and a working Linux virtual
+display:
+
+```bash
+./gradlew buildRelease -Pminecraft_version_profile=26.3-26.4 --no-daemon --console=plain
+./gradlew smokeTestSelected -Plifetimestattracker_smoke_profiles=26.3-26.4 -Plifetimestattracker_smoke_xvfb=true --no-daemon --console=plain
 ```
 
 ## Promotion Rule

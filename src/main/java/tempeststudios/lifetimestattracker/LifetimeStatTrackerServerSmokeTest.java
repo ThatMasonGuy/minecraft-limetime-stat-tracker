@@ -1,9 +1,13 @@
 package tempeststudios.lifetimestattracker;
 
+import com.mojang.brigadier.CommandDispatcher;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.server.MinecraftServer;
 
 import java.lang.reflect.Method;
+import java.lang.reflect.Proxy;
+import java.util.concurrent.atomic.AtomicInteger;
 
 public final class LifetimeStatTrackerServerSmokeTest {
     private static final String SMOKE_TEST_PROPERTY = "lifetimestattracker.smokeTest";
@@ -36,9 +40,13 @@ public final class LifetimeStatTrackerServerSmokeTest {
 
         complete = true;
         String identitySummary = LifetimeStatTracker.smokeWorldIdentitySummary(server);
-        if (!hasCommand(server, "lstserver")) {
-            throw new IllegalStateException("Server smoke test could not find /lstserver in the command dispatcher.");
+        String expectedWorld = System.getProperty("lifetimestattracker.smokeExpectedWorld");
+        if (expectedWorld != null && (!identitySummary.contains("worldId=" + expectedWorld + " ")
+                || !identitySummary.contains("displayName=" + expectedWorld + " "))) {
+            throw new IllegalStateException("Expected identity of the isolated smoke world, got: " + identitySummary);
         }
+
+        executeIdentityCommand(server);
 
         System.out.println(
                 "LIFETIMESTATTRACKER_SERVER_SMOKE_TEST_PASS minecraftProfile="
@@ -50,23 +58,54 @@ public final class LifetimeStatTrackerServerSmokeTest {
                         + " installSet="
                         + System.getProperty("lifetimestattracker.smokeInstallSet", "unknown")
                         + " " + identitySummary
-                        + " commandRegistered=true"
+                        + " commandRegistered=true commandExecuted=true"
+                        + " expectedWorldVerified=" + (expectedWorld != null)
                         + " injectedMods="
                         + System.getProperty("fabric.addMods", "unknown")
         );
         stopServer(server);
     }
 
-    private static boolean hasCommand(MinecraftServer server, String commandName) {
+    @SuppressWarnings("unchecked")
+    private static void executeIdentityCommand(MinecraftServer server) {
         try {
             Object commands = invokeNoArg(server, "getCommands");
-            Object dispatcher = invokeNoArg(commands, "getDispatcher");
-            Object root = invokeNoArg(dispatcher, "getRoot");
-            Method getChild = root.getClass().getMethod("getChild", String.class);
-            return getChild.invoke(root, commandName) != null;
-        } catch (Throwable ignored) {
-            return false;
+            Object source = invokeNoArg(server, "createCommandSourceStack");
+            int result;
+            try {
+                CommandDispatcher<Object> dispatcher =
+                        (CommandDispatcher<Object>) invokeNoArg(commands, "getDispatcher");
+                result = dispatcher.execute("lstserver identity", source);
+            } catch (NoSuchMethodException newerCommandBox) {
+                result = executeThroughCommandBox(commands, source);
+            }
+            if (result != 1) {
+                throw new IllegalStateException("/lstserver identity returned " + result + ", expected 1.");
+            }
+        } catch (Exception e) {
+            throw new IllegalStateException("Server smoke test could not execute /lstserver identity.", e);
         }
+    }
+
+    private static int executeThroughCommandBox(Object commands, Object source) throws ReflectiveOperationException {
+        // Minecraft 26.4 replaced getDispatcher() with parse/suggestion boxes.
+        // Invoke the ordinary command manager and inspect its result callback.
+        Class<?> callbackType = Class.forName("net.minecraft.commands.CommandResultCallback");
+        AtomicInteger result = new AtomicInteger(Integer.MIN_VALUE);
+        Object callback = Proxy.newProxyInstance(callbackType.getClassLoader(), new Class<?>[]{callbackType},
+                (proxy, method, args) -> {
+                    switch (method.getName()) {
+                        case "onResult" -> result.set(Boolean.TRUE.equals(args[0]) ? (Integer) args[1] : 0);
+                        case "onSuccess" -> result.set((Integer) args[0]);
+                        case "onFailure" -> result.set(0);
+                        default -> throw new UnsupportedOperationException(method.toString());
+                    }
+                    return null;
+                });
+        source = CommandSourceStack.class.getMethod("withCallback", callbackType).invoke(source, callback);
+        commands.getClass().getMethod("performPrefixedCommand", CommandSourceStack.class, String.class)
+                .invoke(commands, source, "lstserver identity");
+        return result.get();
     }
 
     private static Object invokeNoArg(Object target, String methodName) throws ReflectiveOperationException {

@@ -84,6 +84,7 @@ tasks.withType(JavaExec).configureEach {
 		}
 		if (serverLaunch) {
 			args('nogui')
+			jvmArgs('-Dlifetimestattracker.smokeExpectedWorld=LifetimeStatTrackerSmokeWorld')
 		}
 		workingDir smokeWorkingDir
 		doFirst {

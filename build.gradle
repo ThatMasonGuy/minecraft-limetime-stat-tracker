@@ -169,6 +169,12 @@ def supportedMinecraftVersionProfiles = listProperty(
 		'supported_minecraft_version_profiles',
 		minecraft_version_profile
 )
+def requestedModrinthProfiles = listProperty('modrinth_release_profiles', '')
+def unknownModrinthProfiles = requestedModrinthProfiles.findAll { !supportedMinecraftVersionProfiles.contains(it) }
+if (!unknownModrinthProfiles.isEmpty()) {
+	throw new GradleException("Modrinth release profiles must be supported: ${unknownModrinthProfiles.join(', ')}")
+}
+def modrinthPublishingProfiles = requestedModrinthProfiles.isEmpty() ? supportedMinecraftVersionProfiles : requestedModrinthProfiles.unique()
 def candidateMinecraftVersionProfiles = listProperty(
 		'candidate_minecraft_version_profiles',
 		''
@@ -599,10 +605,11 @@ def registerSmokeTasks = { List<String> profiles, String taskPrefix, String buil
 					dependsOn tasks.named(buildTaskName)
 
 					if (useSmokeTestXvfb && installSet.requiresXvfb) {
-						commandLine((['xvfb-run', '-a'] + runArguments) as String[])
+						commandLine((['xvfb-run', '-a', '-s', '-screen 0 1280x1024x24 +extension GLX +render -noreset'] + runArguments) as String[])
 					} else {
 						commandLine(runArguments as String[])
 					}
+					timeout.set(java.time.Duration.ofSeconds(300))
 					standardOutput = smokeOutput
 					errorOutput = smokeOutput
 					ignoreExitValue = true
@@ -806,11 +813,17 @@ tasks.register('ciValidation') {
 	dependsOn tasks.named('verifySmokeTestMatrix')
 }
 
+def selectedPublishSmokeTasks = requestedModrinthProfiles.isEmpty() ? supportedSmokeTasks : registerSmokeTasks(
+		modrinthPublishingProfiles, 'smokePublishMinecraft', 'buildMinecraft', false, smokeInstallSets
+)
+
 tasks.register('publishValidation') {
 	group = 'verification'
 	description = 'Builds and smoke-tests supported profiles only before Modrinth publishing.'
-	dependsOn tasks.named('buildAllVersions')
-	dependsOn tasks.named('smokeTestSupported')
+	if (requestedModrinthProfiles.isEmpty()) {
+		dependsOn tasks.named('buildAllVersions')
+	}
+	dependsOn selectedPublishSmokeTasks
 	dependsOn tasks.named('verifySmokeTestMatrix')
 }
 
@@ -879,7 +892,7 @@ def modrinthUploadPlans = {
 	def changelog = modrinthChangelogText()
 	def plans = []
 
-	supportedMinecraftVersionProfiles.each { profileName ->
+	modrinthPublishingProfiles.each { profileName ->
 		def profile = loadVersionProfile(profileName)
 		def profileId = profileIdFor(profileName, profile)
 		def gameVersions = profileGameVersionsFor(profile)
