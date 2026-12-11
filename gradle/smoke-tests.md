@@ -1,5 +1,7 @@
 # Smoke Test Matrix
 
+Stable Minecraft 26.3 and 26.4 passed exact packaged client and dedicated-server validation on 2026-12-11. Promoted 26.3-26.4 to supported release profiles for 2.8.3; scoped publish validation and upload remain pending. Evidence: 26.3: https://github.com/ThatMasonGuy/minecraft-limetime-stat-tracker/actions/runs/48721587078; 26.4: https://github.com/ThatMasonGuy/minecraft-limetime-stat-tracker/actions/runs/48721587078.
+
 `gradle/smoke-tests.json` records historical client launch smoke-test status for
 each release compatibility profile. Live validation now also runs a dedicated
 server smoke install set before CI validation or publishing can pass.
@@ -47,9 +49,7 @@ release `2.7.1`, and the 2026-06-24 `2.8.2` publish run `28090254589`
 validated the active `26.1-26.3-snapshot-1` profile in GitHub Actions before
 upload.
 
-The current candidate is `26.3-26.4`. Its records stay `pending` in
-`gradle/smoke-tests.json` until every exact Minecraft runtime listed in
-`modrinth_game_versions` has launched successfully.
+The `26.3-26.4` profile is now supported after both exact packaged runtime checks passed.
 
 ## Runtime Profiles
 

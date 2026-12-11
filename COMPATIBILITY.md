@@ -1,5 +1,7 @@
 # Minecraft Compatibility
 
+Stable Minecraft 26.3 and 26.4 passed exact packaged client and dedicated-server validation on 2026-12-11. Promoted 26.3-26.4 to supported release profiles for 2.8.3; scoped publish validation and upload remain pending. Evidence: 26.3: https://github.com/ThatMasonGuy/minecraft-limetime-stat-tracker/actions/runs/48721587078; 26.4: https://github.com/ThatMasonGuy/minecraft-limetime-stat-tracker/actions/runs/48721587078.
+
 Research date: 2026-06-04
 Last updated: 2026-12-11
 
@@ -7,9 +9,9 @@ Scope: Lifetime Stat Tracker source compatibility from Minecraft `1.20` through
 `26.3-snapshot-1`, using the Inventory Sort pipeline as the release/profile model but
 auditing this mod's own API surface.
 
-## Current candidate: stable 26.3 and 26.4
+## Stable 26.3 and 26.4 support
 
-The published compatibility map below is unchanged. The candidate
+The previous public compatibility map is extended by the
 `26.3-26.4` profile is anchored on 26.3, with exact smoke runtime profiles for
 both stable versions. Fabric Loader 0.20.1 and the matching Fabric API releases
 0.169.0+26.3 and 0.169.3+26.4 are configured; Loom 1.19.7 requires the new
@@ -30,8 +32,7 @@ custom permission-context predicate (and retains an execution guard); the
 smoke test uses the new command manager result callback where required. The
 same 26.3-compiled diagnostic jar passed real 26.3 and 26.4 Fabric dedicated
 server boot, world identity and actual console command execution. This is
-separate evidence from official Loom-packaged release smoke. Both candidate runtime claims remain
-non-publishable unless an exact packaged jar has passed both launch gates.
+separate historical evidence from official Loom-packaged release smoke. Both exact packaged runtime gates have now passed.
 See the headless probe in `gradle/smoke-tests.md`.
 
 ## Executive Recommendation
@@ -50,6 +51,7 @@ Supported release profile map:
 | `1.20.5-1.21.10` | `1.21.10` | `1.20.5` through `1.21.10` | 21 | `1.20.5-1.21.10` |
 | `1.21.11` | `1.21.11` | `1.21.11` | 21 | `1.21.11` |
 | `26.1-26.3-snapshot-1` | `26.2` | `26.1`, `26.1.1`, `26.1.2`, `26.2`, `26.3-snapshot-1` | 25 | `26.x` |
+| `26.3-26.4` | `26.3` | `26.3`, `26.4` | 25 | `26.x` |
 
 Compile probes and packaged-jar client smoke tests now pass for this
 four-profile map. The active `26.x` profile also passed local dedicated-server

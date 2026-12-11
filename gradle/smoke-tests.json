@@ -194,18 +194,6 @@
         }
       }
     },
-    "26.3-26.4": {
-      "profile_id": "26.3-26.4",
-      "game_versions": {
-        "26.3": {
-          "status": "pending",
-          "notes": "Direct compile and anchored headless codec probe passed; actual dedicated-server diagnostic jar boot, identity command, world ID/name, and clean shutdown passed. Exact Loom-packaged client and dedicated-server smoke gates remain pending."
-        },
-        "26.4": {
-          "status": "pending",
-          "notes": "Direct compile and anchored headless codec probe passed; actual dedicated-server diagnostic jar boot, identity command, world ID/name, and clean shutdown passed. Exact Loom-packaged client and dedicated-server smoke gates remain pending."
-        }
-      }
-    }
+    "26.3-26.4": {"profile_id": "26.3-26.4", "game_versions": {"26.3": {"status": "pass", "tested_at": "2026-12-11", "method": "GitHub Actions runtime validation 48721587078", "notes": "Packaged client and server passed, actual identity command executed and expected world verified."}, "26.4": {"status": "pass", "tested_at": "2026-12-11", "method": "GitHub Actions runtime validation 48721587078", "notes": "Packaged client and server passed, actual identity command executed and expected world verified."}}}
   }
 }

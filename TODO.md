@@ -1,5 +1,7 @@
 # Lifetime Stat Tracker TODO
 
+Stable Minecraft 26.3 and 26.4 passed exact packaged client and dedicated-server validation on 2026-12-11. Promoted 26.3-26.4 to supported release profiles for 2.8.3; scoped publish validation and upload remain pending. Evidence: 26.3: https://github.com/ThatMasonGuy/minecraft-limetime-stat-tracker/actions/runs/48721587078; 26.4: https://github.com/ThatMasonGuy/minecraft-limetime-stat-tracker/actions/runs/48721587078.
+
 Hosted validation checkpoint (2026-12-11): prior packaged build completed,
 but the first virtual-display client launch stalled until the workflow timeout.
 Use SDL3 EGL, Mesa software rendering and a time-bounded smoke task with
