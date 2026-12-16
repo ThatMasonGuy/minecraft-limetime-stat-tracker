@@ -4,11 +4,13 @@ All notable project changes will be documented here.
 
 ## Unreleased
 
+- Updated the canonical Modrinth summary and opening copy, preserving the full storage paths and migration guidance.
+
 - Record the shipped plain-type icon assets as the source for Modrinth project icons. Existing mod files and galleries are unchanged.
 
 - Replace project and embedded icons with deterministic plain typography.
 
-- Stable Minecraft 26.3 and 26.4 passed exact packaged client and dedicated-server validation on 2026-12-11. Promoted 26.3-26.4 to supported release profiles for 2.8.3; scoped publish validation and upload remain pending. Evidence: 26.3: https://github.com/ThatMasonGuy/minecraft-limetime-stat-tracker/actions/runs/48721587078; 26.4: https://github.com/ThatMasonGuy/minecraft-limetime-stat-tracker/actions/runs/48721587078.
+- Stable Minecraft 26.3 and 26.4 passed exact packaged client and dedicated-server validation on 2026-12-11. Promoted 26.3-26.4 to supported release profiles for 2.8.3; scoped publish validation and upload succeeded (run `48730884236`); the release is live on Modrinth and CurseForge. Evidence: 26.3: https://github.com/ThatMasonGuy/minecraft-limetime-stat-tracker/actions/runs/48721587078; 26.4: https://github.com/ThatMasonGuy/minecraft-limetime-stat-tracker/actions/runs/48721587078.
 
 - Stabilize hosted client smoke launches with SDL3 EGL, Mesa software
   graphics, a longer live tick window, and bounded task execution.

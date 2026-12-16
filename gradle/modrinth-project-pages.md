@@ -10,13 +10,14 @@ description pages. Update it before changing live Modrinth project metadata.
 - Icon: `src/main/resources/assets/lifetime-stat-tracker/icon.png`
 - Summary:
 
-Track lifetime Minecraft stats across worlds, saves, Realms, servers, and resets.
+Track Minecraft player stats like play time, deaths, distance, and mob kills across worlds, servers, and Realms.
 
 ### Description Markdown
 
-```markdown
-Lifetime Stat Tracker is a lightweight Fabric mod that keeps long-term player
-statistics across worlds, servers, Realms, deleted saves, and resets.
+````markdown
+Lifetime Stat Tracker records your Minecraft Java player stats across worlds,
+servers, and Realms. See your lifetime play time, deaths, distance walked, and
+mob kills alongside stats for each tracked world or server.
 
 Minecraft normally stores stats per world. If a world is renamed, replaced,
 deleted, or reset, that history can disappear. Lifetime Stat Tracker keeps a
@@ -88,4 +89,13 @@ that case, Lifetime Stat Tracker uses a safe aggregate server entry.
 
 For accurate per-world tracking on servers with resets, multiple worlds, or
 proxy routing, install the mod on the Fabric server as well.
-```
+
+## Downloads and compatibility
+
+Fabric builds are available for Minecraft Java 26.3 and 26.4. Pick the file
+that matches your exact Minecraft version and loader. Older builds are listed
+on Modrinth.
+
+- [Modrinth versions](https://modrinth.com/mod/lifetime-stat-tracker/versions)
+- [CurseForge files](https://www.curseforge.com/minecraft/mc-mods/lifetime-stat-tracker/files/all)
+````
