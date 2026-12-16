@@ -4,6 +4,8 @@ All notable project changes will be documented here.
 
 ## Unreleased
 
+- Replace redundant version and download footers in Modrinth descriptions with a GitHub issue link for missing versions and feature requests.
+
 - Updated the canonical Modrinth summary and opening copy, preserving the full storage paths and migration guidance.
 
 - Record the shipped plain-type icon assets as the source for Modrinth project icons. Existing mod files and galleries are unchanged.

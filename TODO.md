@@ -1,5 +1,7 @@
 # Lifetime Stat Tracker TODO
 
+Modrinth listing copy: use the page’s existing compatibility list and Versions tab instead of duplicating them. The description links to GitHub for version requests and feature suggestions.
+
 Icon checkpoint (2026-12-16): Record the shipped plain-type icon assets as the source for Modrinth project icons. Existing mod files and galleries are unchanged.
 
 Updated the canonical Modrinth summary and opening copy, preserving the full storage paths and migration guidance.
