@@ -1,6 +1,6 @@
 # Minecraft Compatibility
 
-Stable Minecraft 26.3 and 26.4 passed exact packaged client and dedicated-server validation on 2026-12-11. Promoted 26.3-26.4 to supported release profiles for 2.8.3; scoped publish validation and upload remain pending. Evidence: 26.3: https://github.com/ThatMasonGuy/minecraft-limetime-stat-tracker/actions/runs/48721587078; 26.4: https://github.com/ThatMasonGuy/minecraft-limetime-stat-tracker/actions/runs/48721587078.
+Stable Minecraft 26.3 and 26.4 passed exact packaged client and dedicated-server validation on 2026-12-11. Promoted 26.3-26.4 to supported release profiles for 2.8.3; release files are now available on Modrinth and CurseForge ([downloads](README.md#downloads)). Evidence: 26.3: https://github.com/ThatMasonGuy/minecraft-limetime-stat-tracker/actions/runs/48721587078; 26.4: https://github.com/ThatMasonGuy/minecraft-limetime-stat-tracker/actions/runs/48721587078.
 
 Research date: 2026-06-04
 Last updated: 2026-12-11
@@ -11,8 +11,7 @@ auditing this mod's own API surface.
 
 ## Stable 26.3 and 26.4 support
 
-The previous public compatibility map is extended by the
-`26.3-26.4` profile is anchored on 26.3, with exact smoke runtime profiles for
+The `26.3-26.4` profile extends the previous public compatibility map and is anchored on 26.3, with exact smoke runtime profiles for
 both stable versions. Fabric Loader 0.20.1 and the matching Fabric API releases
 0.169.0+26.3 and 0.169.3+26.4 are configured; Loom 1.19.7 requires the new
 Gradle 9.8.0 wrapper.
