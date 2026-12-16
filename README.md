@@ -1,12 +1,17 @@
 # Lifetime Stat Tracker
 
-A Fabric mod for Minecraft `1.20` through `26.3-snapshot-1` that tracks lifetime
-stats across worlds, servers, Realms, and deleted saves.
+A Minecraft Fabric mod that tracks lifetime stats across worlds, servers, Realms, and deleted saves.
 
 Unlike vanilla per-world stats, Lifetime Stat Tracker keeps cumulative totals in
 a shared per-user Tempest Studios data folder, separated by player profile, so
 one Minecraft account keeps one running total across launchers while
 singleplayer worlds from different game directories still stay distinct.
+
+## Downloads
+
+- **Lifetime Stat Tracker:** [Modrinth](https://modrinth.com/mod/lifetime-stat-tracker/versions) · [CurseForge](https://www.curseforge.com/minecraft/mc-mods/lifetime-stat-tracker/files)
+
+Choose the Fabric file for your exact Minecraft Java Edition version. Stable `26.3` and `26.4` are supported.
 
 ## Features
 
@@ -20,9 +25,7 @@ singleplayer worlds from different game directories still stay distinct.
 
 ## Supported Environment
 
-- Minecraft: `1.20` through `26.3-snapshot-1`, published as compatibility-group jars
-  for `1.20-1.20.4`, `1.20.5-1.21.10`, `1.21.11`, and
-  `26.1-26.3-snapshot-1`
+- Minecraft: Stable `26.3` and `26.4` supported; see the Files/Versions pages for older builds.
 - Fabric Loader: `0.18.4+` for `1.20`/`1.21` profiles; `0.19.2+` for `26.x`
 - Fabric API: required; install the Fabric API build matching your Minecraft
   version
