@@ -7,6 +7,7 @@ description pages. Update it before changing live Modrinth project metadata.
 
 - Modrinth project name: `Lifetime Stat Tracker`
 - Project ID: `rJCvFZKh`
+- Icon: `src/main/resources/assets/lifetime-stat-tracker/icon.png`
 - Summary:
 
 Track lifetime Minecraft stats across worlds, saves, Realms, servers, and resets.
