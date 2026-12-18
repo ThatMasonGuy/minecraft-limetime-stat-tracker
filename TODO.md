@@ -1,5 +1,11 @@
 # Lifetime Stat Tracker TODO
 
+### Separate supported builds and installed gameplay from guarded store delivery
+
+Push and PR jobs select supported builds only and run offline tests. Manual candidate checks accept exact games and side filters. The dry-run-first workflow distributes identical jars to small game batches and collects validated artifacts before either store. YAML parsing, selector probes, git diff --check and all nine publisher tests passed locally. The hosted rehearsal remains required.
+
+Next step at this checkpoint is to record complete candidate runs and dispatch a two-store dry run from the branch.
+
 ### Validate complete gameplay evidence before planning either store
 
 Added a shared Python planner for both loaders and both stores. It rechecks every packaged file, class version, metadata, client and server log, game list and digest. Recovery requires a completed manual main run, successful validation and matching listed Modrinth file. Nine offline tests, a Modrinth preflight without credentials and jar inspection across all five candidates passed. Store project IDs were checked against the actual listings.

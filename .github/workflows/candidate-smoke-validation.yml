@@ -1,93 +1,74 @@
-name: candidate smoke validation
-
+name: Candidate gameplay validation
 on:
   workflow_dispatch:
     inputs:
       smoke_profiles:
-        description: 'Optional comma-separated release profile filter'
-        required: false
+        description: Comma-separated Fabric or neoforge- profile selectors (empty runs all)
         type: string
         default: ''
       smoke_game_versions:
-        description: 'Optional comma-separated exact Minecraft version filter'
-        required: false
+        description: Comma-separated exact games (empty runs all selected games)
         type: string
         default: ''
       smoke_install_sets:
-        description: 'Optional comma-separated install set filter'
-        required: false
-        type: string
-        default: ''
-
+        description: Choose both for gameplay, client for a vanilla server or server for command startup
+        type: choice
+        default: both
+        options: [both, client, server]
+permissions:
+  contents: read
 jobs:
-  smoke:
+  plan:
     runs-on: ubuntu-24.04
-    env:
-      SDL_VIDEO_FORCE_EGL: "1"
-      LIBGL_ALWAYS_SOFTWARE: "1"
-    timeout-minutes: 45
+    outputs:
+      checks: ${{ steps.plan.outputs.checks }}
     steps:
-      - name: checkout repository
-        uses: actions/checkout@v4
-      - name: validate gradle wrapper
-        uses: gradle/actions/wrapper-validation@v4
-      - name: setup jdk 21 toolchain
-        uses: actions/setup-java@v4
+      - uses: actions/checkout@v4
         with:
-          java-version: '21'
-          distribution: 'microsoft'
-      - name: setup jdk 17 toolchain
-        uses: actions/setup-java@v4
-        with:
-          java-version: '17'
-          distribution: 'temurin'
-      - name: setup jdk 25 toolchain
-        uses: actions/setup-java@v4
-        with:
-          java-version: '25'
-          distribution: 'temurin'
-      - name: select gradle jdk 25
-        uses: actions/setup-java@v4
-        with:
-          java-version: '25'
-          distribution: 'temurin'
-      - name: make gradle wrapper executable
-        run: chmod +x ./gradlew
-      - name: print java runtime
-        run: java -version
-      - name: install virtual display
-        run: sudo apt-get update && sudo apt-get install -y xvfb xauth flite1-dev libgl1-mesa-dri libglx-mesa0 libegl1 libegl-mesa0 mesa-vulkan-drivers vulkan-tools mesa-utils
-      - name: smoke validation
+          persist-credentials: false
+      - uses: gradle/actions/wrapper-validation@v4
+      - id: plan
         env:
-          SMOKE_PROFILES: ${{ inputs.smoke_profiles }}
-          SMOKE_GAME_VERSIONS: ${{ inputs.smoke_game_versions }}
-          SMOKE_INSTALL_SETS: ${{ inputs.smoke_install_sets }}
+          PROFILES: ${{ inputs.smoke_profiles }}
+          GAMES: ${{ inputs.smoke_game_versions }}
+        run: echo "checks=$(python3 -B scripts/build.py --checks)" >> "$GITHUB_OUTPUT"
+  smoke:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.checks) }}
+    env:
+      PROFILE: ${{ matrix.profile }}
+      GAMES: ${{ matrix.games }}
+      SIDE: ${{ inputs.smoke_install_sets }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+        with:
+          display: 'true'
+      - run: python3 -B scripts/build.py "$PROFILE"
+      - name: Run selected checks
         run: |
-          set -euo pipefail
-          if [ -n "$SMOKE_PROFILES" ] || [ -n "$SMOKE_GAME_VERSIONS" ] || [ -n "$SMOKE_INSTALL_SETS" ]; then
-            args=(smokeTestSelected -Plifetimestattracker_smoke_xvfb=true)
-            if [ -n "$SMOKE_PROFILES" ]; then
-              args+=("-Plifetimestattracker_smoke_profiles=$SMOKE_PROFILES" "-Pminecraft_version_profile=${SMOKE_PROFILES%%,*}")
-            fi
-            if [ -n "$SMOKE_GAME_VERSIONS" ]; then
-              args+=("-Plifetimestattracker_smoke_game_versions=$SMOKE_GAME_VERSIONS")
-            fi
-            if [ -n "$SMOKE_INSTALL_SETS" ]; then
-              args+=("-Plifetimestattracker_smoke_install_sets=$SMOKE_INSTALL_SETS")
-            fi
-          else
-            args=(smokeTestValidation -Plifetimestattracker_smoke_xvfb=true)
+          flags=()
+          if [[ "$SIDE" != both ]]; then flags+=(--side "$SIDE"); fi
+          if [[ -n "$GAMES" ]]; then
+            read -ra games <<< "$GAMES"
+            flags+=(--games "${games[@]}")
           fi
-          ./gradlew "${args[@]}" --no-daemon --console=plain
-      - name: capture smoke artifacts
-        if: always()
+          xvfb-run -a -s '-screen 0 1280x720x24' python3 -uB scripts/matrix.py "$PROFILE" --jobs 2 "${flags[@]}"
+      - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: Candidate Smoke Artifacts
+          name: candidate-${{ matrix.profile }}
           path: |
-            build/release/
             build/smoke-logs/
-            build/smoke-mod-lists/
-            build/smoke-run/
-            build/reports/
-            modules/*/build/reports/
+            build/release/
+            modules/neoforge/build/*/libs/*.jar
+            build/matrix/installed/*/*.log
+          if-no-files-found: error
+          overwrite: true
