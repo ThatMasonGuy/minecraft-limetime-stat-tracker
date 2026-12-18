@@ -4,6 +4,8 @@ All notable project changes will be documented here.
 
 ## Unreleased
 
+- Prove the independent NeoForge 1.21.1 port. NeoForge 21.1.268 candidate built and passed paired play, command aliases, identity, reconnect, stock server tracking and a real stock client connection. SHA-512 `496ba47eee88725a26e9aca86feec9bc5c0557d92bc891c74760073c64fed14030c3610eb08fad10c78fe8a9e8dd6edfc5ccacae46881090b2770a89e71dbb3f`.
+
 - Share tracking, identity and commands across loader boundaries. Fabric buildAllVersions passed all five profiles. A production 1.21.1 pair passed identity, jump, advancement filtering and JSON checks. Chat showed both /lst current and /lifetimestats. Shared sources have no loader imports.
 
 - Preserve real stat keys and early updates on remapped Fabric. Started 2.9.0. All five builds passed. Verified the 1.21.1 stock-server regression and 1.20 installed pair against independent server saves. A concurrent rebuild invalidated an extra paired test as expected when its source SHA-512 changed. Keep release artifacts immutable during runs.

@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import shutil
 import sys
+import subprocess
 import time
 import urllib.request
 
@@ -90,7 +91,38 @@ def prepare_fabric(game):
     maven(f"net.fabricmc.fabric-api:fabric-api:{api}")
 
 
+def install(mc, nf):
+    directory = WORK / "installed" / mc
+    directory.mkdir(parents=True, exist_ok=True)
+    url = f"https://maven.neoforged.net/releases/net/neoforged/neoforge/{nf}/neoforge-{nf}-installer.jar"
+    digest = download(url + ".sha256").decode().strip()
+    fetch(directory / "installer.jar", url, digest, "sha256")
+    # Redirect the installer's launcher profile update to an isolated throwaway profile.
+    profiles = directory / "launcher_profiles.json"
+    if not profiles.exists():
+        profiles.write_text('{"profiles":{}}')
+    args = "win_args.txt" if WINDOWS else "unix_args.txt"
+    outputs = {
+        "Server": directory / f"libraries/net/neoforged/neoforge/{nf}/{args}",
+        "Client": directory / f"versions/neoforge-{nf}/neoforge-{nf}.json",
+    }
+    for side, target in outputs.items():
+        log = directory / (side + ".log")
+        if target.exists() and log.exists() and "successfully" in log.read_bytes()[-500:].decode(errors="replace").lower():
+            continue
+        with log.open("wb") as out:
+            subprocess.run([java_for(mc), "-XX:ActiveProcessorCount=4", "-Djava.awt.headless=true",
+                            "-jar", "installer.jar", "--install" + side, "."], cwd=directory,
+                           stdout=out, stderr=subprocess.STDOUT, timeout=600, check=True)
+        if not target.exists():
+            raise RuntimeError(f"Missing {target}. Check {log}")
+    print(f"Installed {mc} with NeoForge {nf}", flush=True)
+
+
 def prepare(games, loader="fabric", jobs=2):
+    if loader == "neoforge":
+        with ThreadPoolExecutor(max_workers=jobs) as pool:
+            list(pool.map(lambda pair: install(*pair), games.items()))
     manifest = json.loads(download("https://piston-meta.mojang.com/mc/game/version_manifest_v2.json"))
     catalog = {entry["id"]: entry for entry in manifest["versions"]}
     downloads = {}
@@ -124,4 +156,15 @@ def prepare(games, loader="fabric", jobs=2):
 
 
 if __name__ == "__main__":
-    prepare(sys.argv[1:])
+    import argparse
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("games", nargs="*")
+    cli.add_argument("--neo", help="NeoForge profile to prepare")
+    args = cli.parse_args()
+    if args.neo:
+        pins = json.loads((ROOT / "modules/neoforge/profiles.json").read_bytes())[args.neo]["runtimes"]
+        prepare({g: pins[g] for g in args.games or pins}, "neoforge")
+    elif args.games:
+        prepare(args.games)
+    else:
+        cli.error("Choose a NeoForge profile or supply exact Fabric games")

@@ -1,0 +1,29 @@
+modLoader="javafml"
+loaderVersion="${loader_range}"
+license="LGPL-3.0-or-later"
+
+[[mods]]
+modId="lifetime_stat_tracker"
+version="${version}"
+displayName="Lifetime Stat Tracker"
+displayURL="https://github.com/ThatMasonGuy/minecraft-limetime-stat-tracker"
+logoFile="assets/lifetime-stat-tracker/icon.png"
+authors="Tempest Studios"
+description="Track lifetime Minecraft statistics on the client. Optional server installation supplies world identity."
+
+[[mixins]]
+config="lifetime-stat-tracker.client.mixins.json"
+
+[[dependencies.lifetime_stat_tracker]]
+modId="neoforge"
+${required}
+versionRange="${neoforge_range}"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.lifetime_stat_tracker]]
+modId="minecraft"
+${required}
+versionRange="${minecraft_range}"
+ordering="NONE"
+side="BOTH"

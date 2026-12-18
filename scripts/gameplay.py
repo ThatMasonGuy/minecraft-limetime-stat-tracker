@@ -34,6 +34,18 @@ def probe(folder, game, intermediary, mixin):
                     "-cp", mixin, "-d", ".", "ClientInput.java"], cwd=folder, check=True)
     with zipfile.ZipFile(folder / "mods/lst-input.jar", "w") as jar:
         jar.write(folder / "lstprobe/ClientInput.class", "lstprobe/ClientInput.class")
+        jar.writestr("pack.mcmeta", json.dumps({"pack": {"pack_format": 18, "description": "Input probe"}}))
+        for name in ["mods.toml", "neoforge.mods.toml"]:
+            jar.writestr("META-INF/" + name, """modLoader="lowcodefml"
+loaderVersion="[1,)"
+license="LGPL-3.0-or-later"
+[[mods]]
+modId="lst_input"
+version="1.0"
+displayName="LST test input"
+[[mixins]]
+config="input.mixins.json"
+""")
         jar.writestr("fabric.mod.json", json.dumps(dict(schemaVersion=1, id="lst_input", version="1.0",
                                                         environment="client", mixins=["input.mixins.json"])))
         jar.writestr("input.mixins.json", json.dumps(dict(required=True, package="lstprobe",
@@ -44,7 +56,24 @@ def command(folder, game, side, loader, port):
     raw = WORK / "vanilla" / game
     info = json.loads((raw / "game.json").read_bytes())
     main = info["mainClass"]
-    paths, jvm = [], []
+    paths, jvm, replaced, extra = [], [], set(), []
+    if loader and loader != "fabric":
+        install = WORK / "installed" / game
+        libs = install / "libraries"
+        if side == "server":
+            shutil.copytree(libs, folder / "libraries", copy_function=os.link)
+            args = "win_args.txt" if WINDOWS else "unix_args.txt"
+            return [f"@libraries/net/neoforged/neoforge/{loader}/{args}", "nogui"]
+        label = f"neoforge-{loader}"
+        meta = json.loads((install / f"versions/{label}/{label}.json").read_bytes())
+        if meta["inheritsFrom"] != game or meta["id"] != label:
+            raise ValueError("Wrong NeoForge installation")
+        paths = [str(libs / lib["downloads"]["artifact"]["path"]) for lib in meta["libraries"]]
+        replaced = {tuple(lib["name"].split(":")[:2]) for lib in meta["libraries"]}
+        main, extra = meta["mainClass"], meta["arguments"]["game"]
+        jvm = [arg.replace("$"+"{library_directory}", str(libs)).replace("$"+"{classpath_separator}", os.pathsep)
+               .replace("$"+"{version_name}", game + "-client") for arg in meta["arguments"]["jvm"]]
+        probe(folder, game, False, next(p for p in paths if "sponge-mixin" in p))
     if loader == "fabric":
         meta = json.loads((WORK / f"fabric/{game}/{side}.json").read_bytes())
         if meta["loader"] != fabric(game)["loader_version"]:
@@ -60,7 +89,7 @@ def command(folder, game, side, loader, port):
         paths.append(str(raw / f"{game}-server.jar"))
         return ["-cp", os.pathsep.join(paths), main, "nogui"]
     paths.extend(str(WORK / "mc-libs" / lib["downloads"]["artifact"]["path"]) for lib in info["libraries"]
-                 if wanted(lib))
+                 if wanted(lib) and tuple(lib["name"].split(":")[:2]) not in replaced)
     paths.append(str(raw / f"{game}-client.jar"))
     (folder / "options.txt").write_text("""version:3955
 onboardAccessibility:false
@@ -73,7 +102,7 @@ mipmapLevels:0
 """)
     if game.startswith("26."):
         jvm += ["--enable-native-access=ALL-UNNAMED", "--add-exports", "java.base/jdk.internal.misc=ALL-UNNAMED"]
-    return [*jvm, "-cp", os.pathsep.join(paths), main, "--version", game, "--gameDir", folder, "--assetsDir",
+    return [*jvm, "-cp", os.pathsep.join(paths), main, *extra, "--version", game, "--gameDir", folder, "--assetsDir",
             WORK / "assets", "--assetIndex", info["assetIndex"]["id"], "--accessToken", "0", "--username", NAME,
             "--uuid", PLAYER.hex, "--width", "520", "--height", "320", "--quickPlayMultiplayer", f"127.0.0.1:{port}"]
 
@@ -138,7 +167,7 @@ def launch(folder, game, side, loader, port, jar, eula):
     log = folder / "console.log"
     with log.open("wb") as output:
         process = subprocess.Popen([java_for(game), "-Xmx2G", "-XX:ActiveProcessorCount=4", f"-Duser.home={home}",
-                                    "-Dlst.input=true", "@launch.args"], cwd=folder, stdin=subprocess.PIPE,
+                                    "-Dlst.input=true", *(args if side == "server" else ["@launch.args"])], cwd=folder, stdin=subprocess.PIPE,
                                    stdout=output, stderr=subprocess.STDOUT, env=env)
         try:
             yield process, log
@@ -237,10 +266,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("game")
     parser.add_argument("jar", type=Path)
+    parser.add_argument("--neo", help="Pinned installed NeoForge version")
     parser.add_argument("--vanilla", action="store_true", help="Use an unmodified server")
     parser.add_argument("--restart", action="store_true")
     parser.add_argument("--stock", action="store_true", help="Also connect a vanilla client")
     parser.add_argument("--eula", type=Path, default=os.environ.get("LST_EULA"), required="LST_EULA" not in os.environ)
     args = parser.parse_args()
     exercise(Path(tempfile.mkdtemp(dir=WORK, prefix="check-")), args.game, args.jar, args.eula,
-             vanilla=args.vanilla, restart=args.restart, stock=args.stock)
+             loader=args.neo or "fabric", vanilla=args.vanilla, restart=args.restart, stock=args.stock)

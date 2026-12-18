@@ -75,3 +75,22 @@ checks. Use a fixed artifact directory throughout a test. Rebuilding to
 the same file between server launch and client staging tripped the SHA-512
 gate in a local negative control. Repeating from an immutable copy passed
 1.21.1 gameplay and a separate stock login.
+
+## First NeoForge overlap
+
+Use the root wrapper with `-p modules/neoforge` to select ModDevGradle
+2.0.150 before plugin resolution. The independent project reads the shared
+group, version and archive base from the root. NeoForge requires an
+underscore ID (`lifetime_stat_tracker`). The icon and paths retain hyphens.
+Register only optional play messages. Bind calls to the manager on the
+physical client only. Both the operator check at registration and the
+execution guard delegate to the same policy as Fabric.
+
+The first candidate targets 1.21.1, NeoForge 21.1.268 and Java 21. Candidate
+filenames and embedded versions include `-candidate`. The server has no test
+mod. The client has one test-only input mixin. The probe supplies the inputs
+to both command aliases and a jump. All state assertions read actual files
+or logs. For the stock control use Mojang's own main class with only the
+official client libraries. Only that client is terminated after checking
+the live player list. The installed client exits through Minecraft.stop and
+the server receives stop on stdin. No player account or token is used.

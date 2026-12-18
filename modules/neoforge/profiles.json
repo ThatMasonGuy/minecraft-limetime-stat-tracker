@@ -1,0 +1,11 @@
+{
+  "1.21.1": {
+    "release": false,
+    "anchor": "1.21.1",
+    "java": 21,
+    "compat": "typed",
+    "runtimes": {
+      "1.21.1": "21.1.268"
+    }
+  }
+}
