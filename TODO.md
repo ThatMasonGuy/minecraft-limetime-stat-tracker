@@ -1,5 +1,13 @@
 # Lifetime Stat Tracker TODO
 
+### Record the verified 2.9.0 two-store rehearsal and remaining limits
+
+[Draft PR 7](https://github.com/ThatMasonGuy/minecraft-limetime-stat-tracker/pull/7) is ready for review. [Run 50257832557](https://github.com/ThatMasonGuy/minecraft-limetime-stat-tracker/actions/runs/50257832557) passed 27 jobs at 65da639. Verified five packaged jars, 51 paired games, 102 logs and ten plans. Replayed full and selective plans locally. The live upload step was skipped. See [the evidence](gradle/verification/2.9.0.md) for hashes and [the NeoForge beta limitation](gradle/smoke-tests.md#neoforge-vanilla-logins). No pending targets or release actions. Local links, verifySmokeTestMatrix, 11 offline tests and diff checks passed.
+
+Next step at this checkpoint is to keep the PR in draft for a separate release decision, recheck the beta vanilla login sequence on newer pins and repeat the two-store dry run at the intended release SHA.
+
+## Checkpoint history, newest first
+
 ### Make stock login and cross-loader save controls reproducible
 
 A fresh vanilla client joined a 26.4.1 tracker server. After a NeoForge session the 26.4 and 26.4.1 beta servers can fail vanilla configuration. A second run on 26.4.1 reproduced the same duplicate vanilla_filter exception with an empty server mods directory. Recorded this upstream limitation in player notes. The 26.3 mixed session passed. Cross-loader reconnects preserved one jump and Stone Age on 1.20.2, 1.21.1 and 26.4.1. Rechecked the new control CLI, the focused 1.20.2 server Gradle task and 11 offline tests.

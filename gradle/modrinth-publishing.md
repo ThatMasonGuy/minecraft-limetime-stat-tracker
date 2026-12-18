@@ -97,6 +97,15 @@ default to recover a partially completed release.
    two-store transaction. A timeout can occur after a store accepted a file.
    Inspect the store before any retry. Do not automatically retry a POST.
 
+## Retrying validation
+
+If a dependency download returns HTTP 429 during a dry-run build, first
+confirm the failure is in dependency resolution. Retry only the failed
+GitHub jobs after the cooldown. The other packaged jars remain available
+in that run. A native client crash requires checking the actual process
+log and the private extraction directories before assuming a mod crash.
+Never use this build retry procedure for an upload job.
+
 ## Recovery after a partial upload
 
 Record the exact workflow SHA, attempt, selected profiles, successful IDs,

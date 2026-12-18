@@ -2,7 +2,7 @@
 
 This branch prepares five files. Publication is separate. The supported
 lists describe tested builds and the store workflow checks every game again.
-See [verification](gradle/smoke-tests.md) and the [porting log](gradle/neoforge-porting.md).
+See [results and hashes](gradle/verification/2.9.0.md), [test instructions](gradle/smoke-tests.md) and the [porting log](gradle/neoforge-porting.md).
 
 ## Exact installed games
 
