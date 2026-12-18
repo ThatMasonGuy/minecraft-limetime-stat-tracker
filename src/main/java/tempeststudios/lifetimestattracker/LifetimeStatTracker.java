@@ -26,6 +26,5 @@ public class LifetimeStatTracker implements DedicatedServerModInitializer {
         ServerTickEvents.END_SERVER_TICK.register(tracker::sendScheduledIdentities);
         CommandRegistrationCallback.EVENT.register((dispatcher, context, environment) ->
                 tracker.registerCommands(dispatcher, ServerPermissionCompat.identityCommandRequirement()));
-        LifetimeStatTrackerServerSmokeTest.registerIfEnabled();
     }
 }

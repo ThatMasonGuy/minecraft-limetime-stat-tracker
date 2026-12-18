@@ -81,6 +81,10 @@ def command(folder, game, side, loader, port):
         api = fabric(game)["fabric_api_version"]
         shutil.copy(WORK / f"fabric/net/fabricmc/fabric-api/fabric-api/{api}/fabric-api-{api}.jar", folder / "mods")
         main, paths = meta["main"], meta["libs"]
+        # Match launcher inheritance. Fabric Loader supplies newer ASM modules.
+        for path in paths:
+            *group, module, _, _ = Path(path).relative_to(WORK / "fabric").parts
+            replaced.add((".".join(group), module))
         if side == "client":
             probe(folder, game, game.startswith("1."), next(p for p in paths if Path(p).name.startswith(("mixin-", "sponge-mixin-"))))
     if side == "server":
@@ -220,7 +224,7 @@ def verify_server_save(folder):
         raise RuntimeError(f"Expected one jump, Stone Age and a recipe in {world}")
 
 
-def exercise(folder, game, jar, eula, loader="fabric", vanilla=False, restart=False, stock=False):
+def exercise(folder, game, jar, eula, loader="fabric", vanilla=False, restart=False, stock=False, server_only=False):
     with socket.socket() as port_socket:
         port_socket.bind(("127.0.0.1", 0))
         port = port_socket.getsockname()[1]
@@ -231,6 +235,8 @@ def exercise(folder, game, jar, eula, loader="fabric", vanilla=False, restart=Fa
         if not vanilla:
             send(server, "lstserver identity")
             wait_for(server, log, "LifetimeStatTracker identity: lstworld (lstworld)", 10)
+        if server_only:
+            return
         for attempt in range(1 + int(restart) + int(stock)):
             stock_client = stock and attempt == 1 + int(restart)
             client = folder / ("stock" if stock_client else "restart" if attempt else "client")

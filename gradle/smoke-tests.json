@@ -36,164 +36,81 @@
         }
       }
     },
-    "1.20.5-1.21.10": {
-      "profile_id": "1.20.5-1.21.10",
+    "1.20.5-1.21.11": {
+      "profile_id": "1.20.5-1.21.11",
       "game_versions": {
         "1.20.5": {
-          "status": "pass",
-          "tested_at": "2026-06-04",
-          "method": "GitHub Actions candidate smoke validation run 26934205756",
-          "notes": "Packaged release jar launched as lifetime-stat-tracker-client-only, reached the client tick loop, force-loaded ClientPacketListener and ClientAdvancements, printed LIFETIMESTATTRACKER_SMOKE_TEST_PASS, and exited cleanly."
+          "status": "pending"
         },
         "1.20.6": {
-          "status": "pass",
-          "tested_at": "2026-06-04",
-          "method": "GitHub Actions candidate smoke validation run 26934205756",
-          "notes": "Packaged release jar launched as lifetime-stat-tracker-client-only, reached the client tick loop, force-loaded ClientPacketListener and ClientAdvancements, printed LIFETIMESTATTRACKER_SMOKE_TEST_PASS, and exited cleanly."
+          "status": "pending"
         },
         "1.21": {
-          "status": "pass",
-          "tested_at": "2026-06-04",
-          "method": "GitHub Actions candidate smoke validation run 26934205756",
-          "notes": "Packaged release jar launched as lifetime-stat-tracker-client-only, reached the client tick loop, force-loaded ClientPacketListener and ClientAdvancements, printed LIFETIMESTATTRACKER_SMOKE_TEST_PASS, and exited cleanly."
+          "status": "pending"
         },
         "1.21.1": {
-          "status": "pass",
-          "tested_at": "2026-06-04",
-          "method": "GitHub Actions candidate smoke validation run 26934205756",
-          "notes": "Packaged release jar launched as lifetime-stat-tracker-client-only, reached the client tick loop, force-loaded ClientPacketListener and ClientAdvancements, printed LIFETIMESTATTRACKER_SMOKE_TEST_PASS, and exited cleanly."
+          "status": "pending"
         },
         "1.21.2": {
-          "status": "pass",
-          "tested_at": "2026-06-04",
-          "method": "GitHub Actions candidate smoke validation run 26934205756",
-          "notes": "Packaged release jar launched as lifetime-stat-tracker-client-only, reached the client tick loop, force-loaded ClientPacketListener and ClientAdvancements, printed LIFETIMESTATTRACKER_SMOKE_TEST_PASS, and exited cleanly."
+          "status": "pending"
         },
         "1.21.3": {
-          "status": "pass",
-          "tested_at": "2026-06-04",
-          "method": "GitHub Actions candidate smoke validation run 26934205756",
-          "notes": "Packaged release jar launched as lifetime-stat-tracker-client-only, reached the client tick loop, force-loaded ClientPacketListener and ClientAdvancements, printed LIFETIMESTATTRACKER_SMOKE_TEST_PASS, and exited cleanly."
+          "status": "pending"
         },
         "1.21.4": {
-          "status": "pass",
-          "tested_at": "2026-06-04",
-          "method": "GitHub Actions candidate smoke validation run 26934205756",
-          "notes": "Packaged release jar launched as lifetime-stat-tracker-client-only, reached the client tick loop, force-loaded ClientPacketListener and ClientAdvancements, printed LIFETIMESTATTRACKER_SMOKE_TEST_PASS, and exited cleanly."
+          "status": "pending"
         },
         "1.21.5": {
-          "status": "pass",
-          "tested_at": "2026-06-04",
-          "method": "GitHub Actions candidate smoke validation run 26934205756",
-          "notes": "Packaged release jar launched as lifetime-stat-tracker-client-only, reached the client tick loop, force-loaded ClientPacketListener and ClientAdvancements, printed LIFETIMESTATTRACKER_SMOKE_TEST_PASS, and exited cleanly."
+          "status": "pending"
         },
         "1.21.6": {
-          "status": "pass",
-          "tested_at": "2026-06-04",
-          "method": "GitHub Actions candidate smoke validation run 26934205756",
-          "notes": "Packaged release jar launched as lifetime-stat-tracker-client-only, reached the client tick loop, force-loaded ClientPacketListener and ClientAdvancements, printed LIFETIMESTATTRACKER_SMOKE_TEST_PASS, and exited cleanly."
+          "status": "pending"
         },
         "1.21.7": {
-          "status": "pass",
-          "tested_at": "2026-06-04",
-          "method": "GitHub Actions candidate smoke validation run 26934205756",
-          "notes": "Packaged release jar launched as lifetime-stat-tracker-client-only, reached the client tick loop, force-loaded ClientPacketListener and ClientAdvancements, printed LIFETIMESTATTRACKER_SMOKE_TEST_PASS, and exited cleanly."
+          "status": "pending"
         },
         "1.21.8": {
-          "status": "pass",
-          "tested_at": "2026-06-04",
-          "method": "GitHub Actions candidate smoke validation run 26934205756",
-          "notes": "Packaged release jar launched as lifetime-stat-tracker-client-only, reached the client tick loop, force-loaded ClientPacketListener and ClientAdvancements, printed LIFETIMESTATTRACKER_SMOKE_TEST_PASS, and exited cleanly."
+          "status": "pending"
         },
         "1.21.9": {
-          "status": "pass",
-          "tested_at": "2026-06-04",
-          "method": "GitHub Actions candidate smoke validation run 26934205756",
-          "notes": "Packaged release jar launched as lifetime-stat-tracker-client-only, reached the client tick loop, force-loaded ClientPacketListener and ClientAdvancements, printed LIFETIMESTATTRACKER_SMOKE_TEST_PASS, and exited cleanly."
+          "status": "pending"
         },
         "1.21.10": {
-          "status": "pass",
-          "tested_at": "2026-06-04",
-          "method": "GitHub Actions candidate smoke validation run 26934205756",
-          "notes": "Packaged release jar launched as lifetime-stat-tracker-client-only, reached the client tick loop, force-loaded ClientPacketListener and ClientAdvancements, printed LIFETIMESTATTRACKER_SMOKE_TEST_PASS, and exited cleanly."
-        }
-      }
-    },
-    "1.21.11": {
-      "profile_id": "1.21.11",
-      "game_versions": {
+          "status": "pending"
+        },
         "1.21.11": {
-          "status": "pass",
-          "tested_at": "2026-06-04",
-          "method": "automated smokeTestSupportedClients launch and GitHub Actions candidate smoke validation run 26934205756",
-          "notes": "Packaged release jar launched as lifetime-stat-tracker-client-only, reached the client tick loop, force-loaded ClientPacketListener and ClientAdvancements, printed LIFETIMESTATTRACKER_SMOKE_TEST_PASS, and exited cleanly."
+          "status": "pending"
         }
       }
     },
-    "26.1-26.2-pre-3": {
-      "profile_id": "26.1-26.2-pre-3",
+    "26.1-26.4.1": {
+      "profile_id": "26.1-26.4.1",
       "game_versions": {
         "26.1": {
-          "status": "pass",
-          "tested_at": "2026-06-04",
-          "method": "GitHub Actions candidate smoke validation run 26934205756",
-          "notes": "Packaged release jar launched as lifetime-stat-tracker-client-only, reached the client tick loop, force-loaded ClientPacketListener and ClientAdvancements, printed LIFETIMESTATTRACKER_SMOKE_TEST_PASS, and exited cleanly."
+          "status": "pending"
         },
         "26.1.1": {
-          "status": "pass",
-          "tested_at": "2026-06-04",
-          "method": "GitHub Actions candidate smoke validation run 26934205756",
-          "notes": "Packaged release jar launched as lifetime-stat-tracker-client-only, reached the client tick loop, force-loaded ClientPacketListener and ClientAdvancements, printed LIFETIMESTATTRACKER_SMOKE_TEST_PASS, and exited cleanly."
+          "status": "pending"
         },
         "26.1.2": {
-          "status": "pass",
-          "tested_at": "2026-06-04",
-          "method": "GitHub Actions candidate smoke validation run 26934205756",
-          "notes": "Packaged release jar launched as lifetime-stat-tracker-client-only, reached the client tick loop, force-loaded ClientPacketListener and ClientAdvancements, printed LIFETIMESTATTRACKER_SMOKE_TEST_PASS, and exited cleanly."
-        },
-        "26.2-pre-3": {
-          "status": "pass",
-          "tested_at": "2026-06-04",
-          "method": "GitHub Actions candidate smoke validation run 26935246770",
-          "notes": "Packaged release jar launched as lifetime-stat-tracker-client-only after the Fabric Loader prerelease dependency metadata fix, reached the client tick loop, force-loaded ClientPacketListener and ClientAdvancements, printed LIFETIMESTATTRACKER_SMOKE_TEST_PASS, and exited cleanly."
-        }
-      }
-    },
-    "26.1-26.3-snapshot-1": {
-      "profile_id": "26.1-26.3-snapshot-1",
-      "game_versions": {
-        "26.1": {
-          "status": "pass",
-          "tested_at": "2026-06-24",
-          "method": "local smokeTestSelected for profile 26.1-26.3-snapshot-1",
-          "notes": "Packaged 2.8.2 release jar launched as both lifetime-stat-tracker-client-only and lifetime-stat-tracker-server-only, printed LIFETIMESTATTRACKER_SMOKE_TEST_PASS and LIFETIMESTATTRACKER_SERVER_SMOKE_TEST_PASS, and exited cleanly."
-        },
-        "26.1.1": {
-          "status": "pass",
-          "tested_at": "2026-06-24",
-          "method": "local smokeTestSelected for profile 26.1-26.3-snapshot-1",
-          "notes": "Packaged 2.8.2 release jar launched as both lifetime-stat-tracker-client-only and lifetime-stat-tracker-server-only, printed LIFETIMESTATTRACKER_SMOKE_TEST_PASS and LIFETIMESTATTRACKER_SERVER_SMOKE_TEST_PASS, and exited cleanly."
-        },
-        "26.1.2": {
-          "status": "pass",
-          "tested_at": "2026-06-24",
-          "method": "local smokeTestSelected for profile 26.1-26.3-snapshot-1",
-          "notes": "Packaged 2.8.2 release jar launched as both lifetime-stat-tracker-client-only and lifetime-stat-tracker-server-only, printed LIFETIMESTATTRACKER_SMOKE_TEST_PASS and LIFETIMESTATTRACKER_SERVER_SMOKE_TEST_PASS, and exited cleanly."
+          "status": "pending"
         },
         "26.2": {
-          "status": "pass",
-          "tested_at": "2026-06-24",
-          "method": "local smokeTestSelected for profile 26.1-26.3-snapshot-1",
-          "notes": "Packaged 2.8.2 release jar launched as both lifetime-stat-tracker-client-only and lifetime-stat-tracker-server-only on stable Minecraft 26.2, printed LIFETIMESTATTRACKER_SMOKE_TEST_PASS and LIFETIMESTATTRACKER_SERVER_SMOKE_TEST_PASS, and exited cleanly."
+          "status": "pending"
         },
         "26.3-snapshot-1": {
-          "status": "pass",
-          "tested_at": "2026-06-24",
-          "method": "local smokeTestSelected for profile 26.1-26.3-snapshot-1",
-          "notes": "Packaged 2.8.2 release jar launched as both lifetime-stat-tracker-client-only and lifetime-stat-tracker-server-only on Minecraft 26.3-snapshot-1, where Fabric Loader reports the runtime as 26.3-alpha.1; both pass markers printed and the launches exited cleanly."
+          "status": "pending"
+        },
+        "26.3": {
+          "status": "pending"
+        },
+        "26.4": {
+          "status": "pending"
+        },
+        "26.4.1": {
+          "status": "pending"
         }
       }
-    },
-    "26.3-26.4": {"profile_id": "26.3-26.4", "game_versions": {"26.3": {"status": "pass", "tested_at": "2026-12-11", "method": "GitHub Actions runtime validation 48721587078", "notes": "Packaged client and server passed, actual identity command executed and expected world verified."}, "26.4": {"status": "pass", "tested_at": "2026-12-11", "method": "GitHub Actions runtime validation 48721587078", "notes": "Packaged client and server passed, actual identity command executed and expected world verified."}}}
+    }
   }
 }

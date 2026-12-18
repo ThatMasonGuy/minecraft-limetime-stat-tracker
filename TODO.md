@@ -1,5 +1,11 @@
 # Lifetime Stat Tracker TODO
 
+### Exercise packaged Fabric jars and fix production networking across API changes
+
+Replaced embedded launch hooks and the old Loom-only smoke project with installed client/server gameplay. Trial profiles combine 1.20.5 through 1.21.11 and all retained 26.x games. buildValidationVersions and both NeoForge candidate builds passed. Both pre-change NeoForge gameplay sweeps passed (3 + 21). Fabric 1.20, 1.20.1, 1.20.5 and 1.20.6 passed after fixing the inherited classpath, stat request and server context. No new groups enabled yet. The old upload task is retired pending the shared publisher.
+
+Next step at this checkpoint is to validate the remaining exact games and add fail-closed two-store planning.
+
 ### Support both Java 17 NeoForge transports and stabilize client feedback
 
 The 20.4.253 anchor passed 20.2.93, 20.3.8-beta and 20.4.253 gameplay. CommandSourceStack feedback fixed the 1.21.6 failure in a focused pair. Added the Mixin minimum version and rebuilt both candidates and all five Fabric profiles. Full NeoForge retests in progress.

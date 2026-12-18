@@ -53,6 +53,11 @@ ext.modrinth_game_versions = profileProperty('modrinth_game_versions', selectedM
 		.split(',')
 		.collect { it.trim() }
 		.findAll { !it.isEmpty() }
+if (minecraft_dependency == 'exact') {
+    ext.minecraft_dependency = modrinth_game_versions.collect { label ->
+        '=' + (label == '26.3-snapshot-1' ? '26.3-alpha.1' : label)
+    }
+}
 ext.unobfuscated_minecraft = profileProperty('unobfuscated_minecraft', 'false').toBoolean()
 ext.loom_plugin_id = unobfuscated_minecraft ? 'net.fabricmc.fabric-loom' : 'net.fabricmc.fabric-loom-remap'
 ext.fabric_dependency_configuration = unobfuscated_minecraft ? 'implementation' : 'modImplementation'
@@ -120,7 +125,7 @@ processResources {
 			fabric_api_version: fabric_api_version,
 			java_version: target_java_version,
 			mixin_compatibility_level: "JAVA_${target_java_version}",
-			minecraft_dependency: minecraft_dependency,
+			minecraft_dependency: groovy.json.JsonOutput.toJson(minecraft_dependency),
 			minecraft_version_profile_id: minecraft_version_profile_id,
 			compat_group: compat_group,
 			modrinth_game_versions: modrinth_game_versions.join(',')
@@ -130,6 +135,7 @@ processResources {
 
 	filesMatching("fabric.mod.json") {
 		expand(resourceProperties)
+		filter { line -> line.replace('"__MINECRAFT_VERSIONS__"', resourceProperties.minecraft_dependency) }
 	}
 	filesMatching("*.mixins.json") {
 		expand(resourceProperties)
@@ -187,13 +193,13 @@ def smokeTestRequiredMinecraftVersionProfiles = listProperty(
 		supportedMinecraftVersionProfiles.join(',')
 )
 def releaseOutputDirectory = layout.buildDirectory.dir("release/${minecraft_version_profile_id}")
+def packagedName = "$project.archives_base_name-fabric-mc$minecraft_version_profile_id-${version}.jar"
 def releaseJarTaskProvider = tasks.named(release_jar_task_name)
 def releaseJarFile = releaseJarTaskProvider.flatMap { it.archiveFile }
 def gradleWrapperExecutable = System.getProperty('os.name').toLowerCase(Locale.ROOT).contains('windows')
 		? 'gradlew.bat'
 		: './gradlew'
 def useSmokeTestXvfb = (findProperty('lifetimestattracker_smoke_xvfb') ?: 'false').toString().toBoolean()
-def useSmokeTestNestedNoDaemon = (findProperty('lifetimestattracker_smoke_nested_no_daemon') ?: 'true').toString().toBoolean()
 def selectedSmokeProfileFilters = listProperty('lifetimestattracker_smoke_profiles', '') as Set
 def selectedSmokeGameVersionFilters = listProperty('lifetimestattracker_smoke_game_versions', '') as Set
 def selectedSmokeInstallSetFilters = listProperty('lifetimestattracker_smoke_install_sets', '') as Set
@@ -274,6 +280,7 @@ tasks.register('collectReleaseJar', Copy) {
 	dependsOn releaseJarTaskProvider
 
 	from(releaseJarFile)
+	rename { packagedName }
 	into releaseOutputDirectory
 
 	doFirst {
@@ -287,7 +294,7 @@ tasks.register('verifyReleaseMetadata') {
 	dependsOn tasks.named('collectReleaseJar')
 
 	doLast {
-		def releaseJarName = releaseJarFile.get().asFile.name
+		def releaseJarName = packagedName
 		def releaseJar = releaseOutputDirectory.get().file(releaseJarName).asFile
 		if (!releaseJar.isFile()) {
 			throw new GradleException("Missing release jar: ${releaseJar}")
@@ -332,7 +339,10 @@ tasks.register('verifyReleaseMetadata') {
 				"LICENSE-GPL-3.0_${project.base.archivesName.get()}".toString()
 		]
 
-		if (fabricMetadata.id != 'lifetime-stat-tracker') {
+		if (entries.any { it.contains("SmokeTest") || it.contains("lstprobe") || it.endsWith("mods.toml") }) {
+            throw new GradleException("Unexpected loader metadata or test code in release jar")
+        }
+        if (fabricMetadata.id != 'lifetime-stat-tracker') {
 			throw new GradleException("${releaseJar.name} declares mod id ${fabricMetadata.id}, expected lifetime-stat-tracker.")
 		}
 		if (fabricMetadata.version != project.version.toString()) {
@@ -513,565 +523,51 @@ tasks.register('verifySmokeTestMatrix') {
 	}
 }
 
-def smokeInstallSets = [
-		[
-				id         : 'lifetime-stat-tracker-client-only',
-				taskSuffix : 'ClientOnly',
-				kind       : 'client',
-				launchTask : ':smokelaunch:runClient',
-				requiresXvfb: true,
-				passMarker : 'LIFETIMESTATTRACKER_SMOKE_TEST_PASS',
-				description: 'Lifetime Stat Tracker client jar only'
-		],
-		[
-				id         : 'lifetime-stat-tracker-server-only',
-				taskSuffix : 'ServerOnly',
-				kind       : 'server',
-				launchTask : ':smokelaunch:runServer',
-				requiresXvfb: false,
-				passMarker : 'LIFETIMESTATTRACKER_SERVER_SMOKE_TEST_PASS',
-				description: 'Lifetime Stat Tracker jar on a dedicated Fabric server'
-		]
-]
-def clientSmokeInstallSets = smokeInstallSets.findAll { it.kind == 'client' }
-def serverSmokeInstallSets = smokeInstallSets.findAll { it.kind == 'server' }
-
-def selectedSmokeFiltersConfigured = !selectedSmokeProfileFilters.isEmpty()
-		|| !selectedSmokeGameVersionFilters.isEmpty()
-		|| !selectedSmokeInstallSetFilters.isEmpty()
-
-def filteredSmokeProfiles = { List<String> profiles ->
-	if (selectedSmokeProfileFilters.isEmpty()) {
-		return profiles
-	}
-	return profiles.findAll { profileName ->
-		def profile = loadVersionProfile(profileName)
-		def profileId = profileIdFor(profileName, profile)
-		selectedSmokeProfileFilters.contains(profileName) || selectedSmokeProfileFilters.contains(profileId)
-	}
+// Installed checks use production namespaces and a test-only input mod.
+def registerInstalled = { name, profiles, prefix, selected, side ->
+    def children = []
+    def requested = selected ? selectedSmokeProfileFilters : [] as Set
+    def games = selected ? selectedSmokeGameVersionFilters : [] as Set
+    profiles.each { profile ->
+        if (requested && !requested.contains(profile)) return
+        def labels = profileGameVersionsFor(loadVersionProfile(profile))
+        def subset = labels.findAll { games.contains(it) }
+        if (games && !subset) return
+        children << tasks.register(name + safeTaskSuffix(profile), Exec) {
+            group = 'verification'
+            dependsOn profileBuildTaskName(prefix, profile)
+            def args = []
+            if (useSmokeTestXvfb) args += ['xvfb-run', '-a']
+            args += ['python', '-B', 'scripts/matrix.py', profile]
+            if (subset) args += ['--games'] + subset
+            if (side != 'both') args += ['--side', side]
+            commandLine args
+        }
+    }
+    tasks.register(name) {
+        group = 'verification'
+        dependsOn children
+        doFirst {
+            if (!children || requested - profiles || games - profiles.collectMany { profileGameVersionsFor(loadVersionProfile(it)) }) {
+                throw new GradleException("No match or unknown profiles/games for $name")
+            }
+        }
+    }
 }
-
-def filteredSmokeGameVersions = { Properties profile ->
-	def gameVersions = profileGameVersionsFor(profile)
-	if (selectedSmokeGameVersionFilters.isEmpty()) {
-		return gameVersions
-	}
-	return gameVersions.findAll { selectedSmokeGameVersionFilters.contains(it) }
+def clientSet = 'lifetime-stat-tracker-client-only'
+def serverSet = 'lifetime-stat-tracker-server-only'
+def selectedSide = selectedSmokeInstallSetFilters == [clientSet] as Set ? 'client' :
+        selectedSmokeInstallSetFilters == [serverSet] as Set ? 'server' : 'both'
+if (selectedSmokeInstallSetFilters - [clientSet, serverSet]) throw new GradleException('Unknown smoke install set')
+['Supported','Validation','Selected'].each { scope ->
+    def supported = scope == 'Supported'
+    def profiles = supported ? supportedMinecraftVersionProfiles : validationMinecraftVersionProfiles
+    def prefix = supported ? 'buildMinecraft' : 'validateMinecraft'
+    def selected = scope == 'Selected'
+    ['': selected ? selectedSide : 'both', Clients:'client', Servers:'server'].each { suffix, side ->
+        registerInstalled("smokeTest$scope$suffix", profiles, prefix, selected, side)
+    }
 }
-
-def filteredSmokeInstallSets = { List<Map> installSets ->
-	if (selectedSmokeInstallSetFilters.isEmpty()) {
-		return installSets
-	}
-	return installSets.findAll {
-		selectedSmokeInstallSetFilters.contains(it.id) || selectedSmokeInstallSetFilters.contains(it.taskSuffix)
-	}
-}
-
-def registerSmokeTasks = { List<String> profiles, String taskPrefix, String buildTaskPrefix, boolean applySelectionFilters, List<Map> installSets ->
-	def smokeTasks = []
-	def previousSmokeTask = null
-	def profilesForSmoke = applySelectionFilters ? filteredSmokeProfiles(profiles) : profiles
-	def installSetsForSmoke = applySelectionFilters ? filteredSmokeInstallSets(installSets) : installSets
-
-	profilesForSmoke.each { profileName ->
-		def profile = loadVersionProfile(profileName)
-		def profileId = profileIdFor(profileName, profile)
-		def releaseJarDirectory = layout.buildDirectory.dir("release/${profileId}")
-		def buildTaskName = profileBuildTaskName(buildTaskPrefix, profileName)
-		def gameVersionsForSmoke = applySelectionFilters ? filteredSmokeGameVersions(profile) : profileGameVersionsFor(profile)
-
-		gameVersionsForSmoke.each { gameVersion ->
-			installSetsForSmoke.each { installSet ->
-				def taskName = "${taskPrefix}${safeTaskSuffix(profileName)}On${safeTaskSuffix(gameVersion)}${installSet.taskSuffix}"
-				def modListFile = layout.buildDirectory.file("smoke-mod-lists/${profileId}/${gameVersion}/${installSet.id}.txt")
-				def smokeLogFile = layout.buildDirectory.file("smoke-logs/${profileId}/${gameVersion}/${installSet.id}.log")
-				def smokeOutput = new ByteArrayOutputStream()
-				def runArguments = [
-						gradleWrapperExecutable,
-						installSet.launchTask,
-						"-Pminecraft_version_profile=${gameVersion}",
-						'-Plifetimestattracker_smoke_test=true',
-						"-Plifetimestattracker_smoke_release_profile=${profileId}",
-						"-Plifetimestattracker_smoke_install_set=${installSet.id}",
-						"-Plifetimestattracker_smoke_mods=@${modListFile.get().asFile.absolutePath}"
-				]
-				if (useSmokeTestNestedNoDaemon) {
-					runArguments.add('--no-daemon')
-				}
-				runArguments.add('--console=plain')
-
-				def smokeTask = tasks.register(taskName, Exec) {
-					group = 'verification'
-					description = "Launches Minecraft ${gameVersion} with ${installSet.description} from profile ${profileId}."
-					dependsOn tasks.named(buildTaskName)
-
-					if (useSmokeTestXvfb && installSet.requiresXvfb) {
-						commandLine((['xvfb-run', '-a', '-s', '-screen 0 1280x1024x24 +extension GLX +render -noreset'] + runArguments) as String[])
-					} else {
-						commandLine(runArguments as String[])
-					}
-					timeout.set(java.time.Duration.ofSeconds(300))
-					standardOutput = smokeOutput
-					errorOutput = smokeOutput
-					ignoreExitValue = true
-
-					doFirst {
-						def releaseDir = releaseJarDirectory.get().asFile
-						def releaseJar = new File(releaseDir, "${project.base.archivesName.get()}-${version}.jar")
-						if (!releaseJar.isFile()) {
-							throw new GradleException("Smoke test ${taskName} is missing release jar: ${releaseJar}")
-						}
-
-						def modList = modListFile.get().asFile
-						modList.parentFile.mkdirs()
-						modList.text = releaseJar.absolutePath + System.lineSeparator()
-					}
-
-					doLast {
-						def outputText = smokeOutput.toString('UTF-8')
-						def logFile = smokeLogFile.get().asFile
-						logFile.parentFile.mkdirs()
-						logFile.text = outputText
-						print outputText
-
-						def exitValue = executionResult.get().exitValue
-						if (exitValue != 0) {
-							throw new GradleException("Smoke test ${taskName} failed with exit code ${exitValue}. Log: ${logFile}")
-						}
-						if (!outputText.contains(installSet.passMarker)) {
-							throw new GradleException("Smoke test ${taskName} did not print ${installSet.passMarker}. Log: ${logFile}")
-						}
-					}
-				}
-
-				if (previousSmokeTask != null) {
-					def predecessor = previousSmokeTask
-					smokeTask.configure {
-						mustRunAfter predecessor
-					}
-				}
-				previousSmokeTask = smokeTask
-				smokeTasks.add(smokeTask)
-			}
-		}
-	}
-
-	return smokeTasks
-}
-
-def supportedSmokeTasks = registerSmokeTasks(
-		supportedMinecraftVersionProfiles,
-		'smokeSupportedMinecraft',
-		'buildMinecraft',
-		false,
-		smokeInstallSets
-)
-
-def supportedClientSmokeTasks = registerSmokeTasks(
-		supportedMinecraftVersionProfiles,
-		'smokeSupportedClientMinecraft',
-		'buildMinecraft',
-		false,
-		clientSmokeInstallSets
-)
-
-def supportedServerSmokeTasks = registerSmokeTasks(
-		supportedMinecraftVersionProfiles,
-		'smokeSupportedServerMinecraft',
-		'buildMinecraft',
-		false,
-		serverSmokeInstallSets
-)
-
-def validationSmokeTasks = registerSmokeTasks(
-		validationMinecraftVersionProfiles,
-		'smokeValidationMinecraft',
-		'validateMinecraft',
-		false,
-		smokeInstallSets
-)
-
-def validationClientSmokeTasks = registerSmokeTasks(
-		validationMinecraftVersionProfiles,
-		'smokeValidationClientMinecraft',
-		'validateMinecraft',
-		false,
-		clientSmokeInstallSets
-)
-
-def validationServerSmokeTasks = registerSmokeTasks(
-		validationMinecraftVersionProfiles,
-		'smokeValidationServerMinecraft',
-		'validateMinecraft',
-		false,
-		serverSmokeInstallSets
-)
-
-def selectedSmokeTasks = registerSmokeTasks(
-		validationMinecraftVersionProfiles,
-		'smokeSelectedMinecraft',
-		'validateMinecraft',
-		true,
-		smokeInstallSets
-)
-
-def selectedClientSmokeTasks = registerSmokeTasks(
-		validationMinecraftVersionProfiles,
-		'smokeSelectedClientMinecraft',
-		'validateMinecraft',
-		true,
-		clientSmokeInstallSets
-)
-
-def selectedServerSmokeTasks = registerSmokeTasks(
-		validationMinecraftVersionProfiles,
-		'smokeSelectedServerMinecraft',
-		'validateMinecraft',
-		true,
-		serverSmokeInstallSets
-)
-
-tasks.register('smokeTestValidationClients') {
-	group = 'verification'
-	description = 'Launches exact Minecraft clients with the packaged release jar for each validation profile/game version.'
-	dependsOn validationClientSmokeTasks
-}
-
-tasks.register('smokeTestValidationServers') {
-	group = 'verification'
-	description = 'Launches exact dedicated Minecraft servers with the packaged release jar for each validation profile/game version.'
-	dependsOn validationServerSmokeTasks
-}
-
-tasks.register('smokeTestValidation') {
-	group = 'verification'
-	description = 'Launches exact Minecraft clients and dedicated servers with the packaged release jar for each validation profile/game version.'
-	dependsOn validationSmokeTasks
-}
-
-tasks.register('smokeTestSupportedClients') {
-	group = 'verification'
-	description = 'Launches exact Minecraft clients with the packaged release jar for supported profiles only.'
-	dependsOn supportedClientSmokeTasks
-}
-
-tasks.register('smokeTestSupportedServers') {
-	group = 'verification'
-	description = 'Launches exact dedicated Minecraft servers with the packaged release jar for supported profiles only.'
-	dependsOn supportedServerSmokeTasks
-}
-
-tasks.register('smokeTestSupported') {
-	group = 'verification'
-	description = 'Launches exact Minecraft clients and dedicated servers with the packaged release jar for supported profiles only.'
-	dependsOn supportedSmokeTasks
-}
-
-def validateSelectedSmokeTasks = { List smokeTasks, String scope ->
-	if (!selectedSmokeFiltersConfigured) {
-		throw new GradleException("Set at least one of -Plifetimestattracker_smoke_profiles, -Plifetimestattracker_smoke_game_versions, or -Plifetimestattracker_smoke_install_sets before running ${scope}.")
-	}
-	if (smokeTasks.isEmpty()) {
-		throw new GradleException("Selected smoke filters did not match any ${scope} task.")
-	}
-}
-
-tasks.register('smokeTestSelectedClients') {
-	group = 'verification'
-	description = 'Launches a filtered subset of client smoke tests selected by lifetimestattracker_smoke_* properties.'
-	dependsOn selectedClientSmokeTasks
-
-	doFirst {
-		validateSelectedSmokeTasks(selectedClientSmokeTasks, 'smokeTestSelectedClients')
-	}
-}
-
-tasks.register('smokeTestSelectedServers') {
-	group = 'verification'
-	description = 'Launches a filtered subset of server smoke tests selected by lifetimestattracker_smoke_* properties.'
-	dependsOn selectedServerSmokeTasks
-
-	doFirst {
-		validateSelectedSmokeTasks(selectedServerSmokeTasks, 'smokeTestSelectedServers')
-	}
-}
-
-tasks.register('smokeTestSelected') {
-	group = 'verification'
-	description = 'Launches a filtered subset of client and server smoke tests selected by lifetimestattracker_smoke_* properties.'
-	dependsOn selectedSmokeTasks
-
-	doFirst {
-		validateSelectedSmokeTasks(selectedSmokeTasks, 'smokeTestSelected')
-	}
-}
-
-tasks.register('ciValidation') {
-	group = 'verification'
-	description = 'Runs CI validation across supported and candidate version profiles.'
-	dependsOn tasks.named('buildValidationVersions')
-	dependsOn tasks.named('smokeTestValidation')
-	dependsOn tasks.named('verifySmokeTestMatrix')
-}
-
-def selectedPublishSmokeTasks = requestedModrinthProfiles.isEmpty() ? supportedSmokeTasks : registerSmokeTasks(
-		modrinthPublishingProfiles, 'smokePublishMinecraft', 'buildMinecraft', false, smokeInstallSets
-)
-
-tasks.register('publishValidation') {
-	group = 'verification'
-	description = 'Builds and smoke-tests supported profiles only before Modrinth publishing.'
-	if (requestedModrinthProfiles.isEmpty()) {
-		dependsOn tasks.named('buildAllVersions')
-	}
-	dependsOn selectedPublishSmokeTasks
-	dependsOn tasks.named('verifySmokeTestMatrix')
-}
-
-def modrinthProperty = { String key, String defaultValue ->
-	def value = findProperty(key)
-	return value != null && !value.toString().isBlank() ? value.toString().trim() : defaultValue
-}
-
-def modrinthToken = {
-	def propertyToken = findProperty('modrinth_token')
-	if (propertyToken != null && !propertyToken.toString().isBlank()) {
-		return propertyToken.toString().trim()
-	}
-	def envToken = System.getenv('MODRINTH_TOKEN')
-	return envToken != null && !envToken.isBlank() ? envToken.trim() : null
-}
-
-def modrinthReleaseNotesFile = {
-	def defaultNotesFile = "gradle/release-notes/${mod_version}.md"
-	file(modrinthProperty('modrinth_changelog_file', defaultNotesFile))
-}
-
-def modrinthChangelogText = {
-	def notesFile = modrinthReleaseNotesFile()
-	if (!notesFile.isFile()) {
-		throw new GradleException("Missing Modrinth release notes: ${notesFile}. Add gradle/release-notes/${mod_version}.md or pass -Pmodrinth_changelog_file=<path>.")
-	}
-
-	def notes = notesFile.getText('UTF-8').trim()
-	if (notes.isBlank()) {
-		throw new GradleException("Modrinth release notes file is blank: ${notesFile}")
-	}
-	return notes
-}
-
-def modrinthVersionNumberFor = { String profileId ->
-	def suffixMode = modrinthProperty('modrinth_profile_version_suffix', 'auto')
-	if (!['auto', 'always', 'never'].contains(suffixMode)) {
-		throw new GradleException("modrinth_profile_version_suffix must be auto, always, or never.")
-	}
-	if (suffixMode == 'always' || (suffixMode == 'auto' && supportedMinecraftVersionProfiles.size() > 1)) {
-		return "${mod_version}+mc${profileId}"
-	}
-	return mod_version.toString()
-}
-
-def modrinthUploadPlans = {
-	def projectId = modrinthProperty('modrinth_project_id', '')
-	if (projectId.isBlank()) {
-		throw new GradleException('Missing modrinth_project_id; cannot prepare Modrinth upload.')
-	}
-
-	def versionType = modrinthProperty('modrinth_version_type', 'release')
-	if (!['release', 'beta', 'alpha'].contains(versionType)) {
-		throw new GradleException("modrinth_version_type must be release, beta, or alpha.")
-	}
-
-	def requestedStatus = modrinthProperty('modrinth_requested_status', 'listed')
-	if (!['listed', 'archived', 'draft', 'unlisted', ''].contains(requestedStatus)) {
-		throw new GradleException("modrinth_requested_status must be listed, archived, draft, unlisted, or blank.")
-	}
-
-	def fabricApiProjectId = modrinthProperty('modrinth_fabric_api_project_id', '')
-	def includeFabricApiDependency = (findProperty('modrinth_include_fabric_api_dependency') ?: 'true').toString().toBoolean()
-	def featured = (findProperty('modrinth_featured') ?: 'false').toString().toBoolean()
-	def changelog = modrinthChangelogText()
-	def plans = []
-
-	modrinthPublishingProfiles.each { profileName ->
-		def profile = loadVersionProfile(profileName)
-		def profileId = profileIdFor(profileName, profile)
-		def gameVersions = profileGameVersionsFor(profile)
-		def releaseJar = layout.buildDirectory
-				.file("release/${profileId}/${project.base.archivesName.get()}-${version}.jar")
-				.get()
-				.asFile
-		if (!releaseJar.isFile()) {
-			throw new GradleException("Missing Modrinth upload jar: ${releaseJar}")
-		}
-
-		def dependencies = []
-		if (includeFabricApiDependency && !fabricApiProjectId.isBlank()) {
-			dependencies.add([
-					project_id     : fabricApiProjectId,
-					dependency_type: 'required'
-			])
-		}
-
-		def versionNumber = modrinthVersionNumberFor(profileId)
-		def data = [
-				name          : "Lifetime Stat Tracker ${mod_version} for Minecraft ${profileId}",
-				version_number: versionNumber,
-				changelog     : changelog,
-				dependencies  : dependencies,
-				game_versions : gameVersions,
-				version_type  : versionType,
-				loaders       : ['fabric'],
-				featured      : featured,
-				project_id    : projectId,
-				file_parts    : ['file'],
-				primary_file  : 'file'
-		]
-		if (!requestedStatus.isBlank()) {
-			data.requested_status = requestedStatus
-		}
-
-		plans.add([
-				displayName : 'Lifetime Stat Tracker',
-				profileId   : profileId,
-				gameVersions: gameVersions,
-				jar         : releaseJar,
-				data        : data
-		])
-	}
-
-	return plans
-}
-
-def writeModrinthUploadPlan = { List<Map> plans ->
-	def planFile = layout.buildDirectory.file('modrinth/upload-plan.json').get().asFile
-	planFile.parentFile.mkdirs()
-	def notesFile = modrinthReleaseNotesFile()
-	def printablePlans = plans.collect { plan ->
-		[
-				mod              : plan.displayName,
-				profile_id       : plan.profileId,
-				project_id       : plan.data.project_id,
-				version_number   : plan.data.version_number,
-				version_type     : plan.data.version_type,
-				requested_status : plan.data.requested_status,
-				release_notes    : notesFile.path,
-				game_versions    : plan.gameVersions,
-				loaders          : plan.data.loaders,
-				jar              : plan.jar.absolutePath,
-				dependency_count : plan.data.dependencies.size()
-		]
-	}
-	planFile.text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(printablePlans))
-	println "Wrote Modrinth upload plan: ${planFile}"
-}
-
-def printModrinthUploadPlan = { List<Map> plans ->
-	plans.each { plan ->
-		println "Modrinth plan: ${plan.displayName} ${plan.data.version_number} profile=${plan.profileId} project=${plan.data.project_id} games=${plan.gameVersions.join(',')} jar=${plan.jar.name}"
-	}
-}
-
-def uploadModrinthPlan = { Map plan, String token ->
-	def apiBaseUrl = modrinthProperty('modrinth_api_base_url', 'https://api.modrinth.com/v2').replaceAll('/+$', '')
-	def userAgent = modrinthProperty('modrinth_user_agent', "TempestStudios/lifetime-stat-tracker/${mod_version}")
-	def boundary = "----LifetimeStatTrackerModrinth${System.currentTimeMillis()}${Math.abs(new Random().nextInt())}"
-	def connection = (java.net.HttpURLConnection) new URL("${apiBaseUrl}/version").openConnection()
-	connection.setRequestMethod('POST')
-	connection.setConnectTimeout(30000)
-	connection.setReadTimeout(120000)
-	connection.setDoOutput(true)
-	connection.setRequestProperty('Authorization', token)
-	connection.setRequestProperty('User-Agent', userAgent)
-	connection.setRequestProperty('Content-Type', "multipart/form-data; boundary=${boundary}")
-
-	connection.outputStream.withCloseable { output ->
-		def writeText = { String text -> output.write(text.getBytes('UTF-8')) }
-		writeText("--${boundary}\r\n")
-		writeText('Content-Disposition: form-data; name="data"\r\n')
-		writeText('Content-Type: application/json\r\n\r\n')
-		writeText(groovy.json.JsonOutput.toJson(plan.data))
-		writeText("\r\n")
-
-		writeText("--${boundary}\r\n")
-		writeText("Content-Disposition: form-data; name=\"file\"; filename=\"${plan.jar.name}\"\r\n")
-		writeText('Content-Type: application/java-archive\r\n\r\n')
-		plan.jar.withInputStream { input -> input.transferTo(output) }
-		writeText("\r\n")
-		writeText("--${boundary}--\r\n")
-	}
-
-	def statusCode = connection.responseCode
-	def responseText = statusCode >= 200 && statusCode < 300
-			? connection.inputStream.getText('UTF-8')
-			: (connection.errorStream != null ? connection.errorStream.getText('UTF-8') : '')
-
-	if (statusCode < 200 || statusCode >= 300) {
-		throw new GradleException("Modrinth upload failed for ${plan.displayName} ${plan.data.version_number} (${statusCode}): ${responseText}")
-	}
-
-	def response = new groovy.json.JsonSlurper().parseText(responseText)
-	println "Uploaded ${plan.displayName} ${plan.data.version_number} to Modrinth version ${response.id}"
-}
-
-tasks.register('prepareModrinthUploads') {
-	group = 'publishing'
-	description = 'Builds, smoke-tests, validates, and writes the Modrinth upload plan for supported profiles.'
-	dependsOn tasks.named('publishValidation')
-
-	doLast {
-		def plans = modrinthUploadPlans()
-		if (plans.isEmpty()) {
-			throw new GradleException('No Modrinth uploads were prepared.')
-		}
-		writeModrinthUploadPlan(plans)
-		printModrinthUploadPlan(plans)
-	}
-}
-
-tasks.register('publishModrinthDryRun') {
-	group = 'publishing'
-	description = 'Runs the supported-profile publish gate and prints the Modrinth uploads without calling the API.'
-	dependsOn tasks.named('prepareModrinthUploads')
-
-	doLast {
-		println 'Modrinth dry run complete. No API upload was performed.'
-	}
-}
-
-tasks.register('publishModrinth') {
-	group = 'publishing'
-	description = 'Runs the supported-profile publish gate and uploads supported release jars to Modrinth.'
-	dependsOn tasks.named('prepareModrinthUploads')
-
-	doLast {
-		if (!(findProperty('modrinth_confirm_publish') ?: 'false').toString().toBoolean()) {
-			throw new GradleException('Real Modrinth publishing requires -Pmodrinth_confirm_publish=true. Use publishModrinthDryRun for a safe test.')
-		}
-
-		def token = modrinthToken()
-		if (token == null) {
-			throw new GradleException('Missing Modrinth token. Set MODRINTH_TOKEN or -Pmodrinth_token=... outside the repo.')
-		}
-
-		modrinthUploadPlans().each { uploadModrinthPlan(it, token) }
-	}
-}
-
-tasks.named('check') {
-	dependsOn tasks.named('verifySmokeTestMatrix')
-}
-
-publishing {
-	publications {
-		create("mavenJava", MavenPublication) {
-			artifactId = project.archives_base_name
-			from components.java
-		}
-	}
-
-	repositories {
-		// Add publishing repositories here when needed.
-	}
-}
+registerInstalled('publishValidation', modrinthPublishingProfiles, 'buildMinecraft', false, 'both')
+tasks.register('ciValidation') { dependsOn 'smokeTestValidation' }
+tasks.named('check') { dependsOn 'verifySmokeTestMatrix' }

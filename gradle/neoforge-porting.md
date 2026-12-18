@@ -153,3 +153,20 @@ per game line and prefer stable pins. For the audited lines
 versions and a Maven union of loader intervals starting at those pins.
 Test only claims the pinned builds. When two adjacent lines meet at a
 zero beta, use the beta as the exclusive upper bound for the earlier line.
+
+## Fabric integration findings
+
+Loom dev launches hid two real runtime breaks. On the 1.20 anchor,
+ClientPacketListener.send remaps to method_2883, which disappears in
+1.20.2. Connection.send (method_10743) and the listener getter
+(method_48296) work across the move. Fabric API 0.97.8+1.20.5 provides
+Context.player() but lacks Context.server(). Capture the server in the
+connection INIT callback and register a receiver on that connection.
+Test the actual request and response on the packaged jar.
+
+Fabric Loader's profile inherits the Mojang classpath. Replace matching
+group and artifact coordinates, including ASM, before appending base
+libraries. A duplicate ASM error before mod discovery was a launcher
+error. Keep the loader's newer ASM. Do not infer a new compatibility
+boundary from that failure. Keep the exact game lists in the profiles,
+including the historical snapshot label and its Fabric version alias.

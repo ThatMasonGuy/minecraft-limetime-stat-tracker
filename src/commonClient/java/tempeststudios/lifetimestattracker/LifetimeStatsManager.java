@@ -241,7 +241,9 @@ public class LifetimeStatsManager {
         lastRequestReason = reason;
 
         try {
-            connection.send(new net.minecraft.network.protocol.game.ServerboundClientCommandPacket(
+            // The play listener's send method moved to a superclass in 1.20.2.
+            // Connection.send has one stable intermediary signature across the split.
+            connection.getConnection().send(new net.minecraft.network.protocol.game.ServerboundClientCommandPacket(
                     net.minecraft.network.protocol.game.ServerboundClientCommandPacket.Action.REQUEST_STATS));
             System.out.println("[LifetimeStatTracker] Requested stats (" + reason + ")");
         } catch (Throwable t) {

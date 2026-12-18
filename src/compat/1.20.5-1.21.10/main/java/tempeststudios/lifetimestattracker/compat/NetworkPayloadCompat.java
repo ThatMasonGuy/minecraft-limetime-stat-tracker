@@ -1,6 +1,7 @@
 package tempeststudios.lifetimestattracker.compat;
 
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
@@ -31,8 +32,10 @@ public final class NetworkPayloadCompat {
             return;
         }
 
-        ServerPlayNetworking.registerGlobalReceiver(WorldIdentityRequestPayload.TYPE, (payload, context) ->
-                handler.receive(context.player(), context.server(), payload.protocolVersion()));
+        // 1.20.5 has Context.player() but no Context.server(). Bind the server at INIT.
+        ServerPlayConnectionEvents.INIT.register((listener, server) ->
+                ServerPlayNetworking.registerReceiver(listener, WorldIdentityRequestPayload.TYPE, (payload, context) ->
+                        handler.receive(context.player(), server, payload.protocolVersion())));
         serverReceiverRegistered = true;
     }
 

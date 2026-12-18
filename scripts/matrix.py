@@ -35,7 +35,7 @@ def profile(selector, release=False):
         raise ValueError(f"Profile unavailable for this operation: {selector}")
     data = fabric(selector)
     games = data["modrinth_game_versions"].split(",")
-    return "fabric", {game: fabric(game)["loader_version"] for game in games}, output / f"{name}-{version}.jar"
+    return "fabric", {game: fabric(game)["loader_version"] for game in games}, output / f"{name}-fabric-mc{selector}-{version}.jar"
 
 
 def main():
@@ -43,6 +43,7 @@ def main():
     parser.add_argument("selector")
     parser.add_argument("--release", action="store_true")
     parser.add_argument("--installed", action="store_true", help="Reuse already prepared local game files")
+    parser.add_argument("--side", choices=["client", "server"])
     parser.add_argument("--games", nargs="+")
     parser.add_argument("--jobs", type=int, default=1)
     parser.add_argument("--eula", type=Path, default=os.environ.get("LST_EULA"), required="LST_EULA" not in os.environ)
@@ -52,13 +53,17 @@ def main():
     games = args.games or list(pins)
     if set(games) - pins.keys() or len(set(games)) != len(games):
         parser.error("Choose distinct games from the selected profile")
-    if args.release and (args.games or args.installed):
+    if args.release and (args.games or args.installed or args.side):
         parser.error("Release checks require a verified installation and all games")
     digest = sha(jar)
     evidence = ROOT / "build/smoke-logs" / selector
     evidence.mkdir(parents=True, exist_ok=True)
     report = evidence / "report.json"
-    report.unlink(missing_ok=True)
+    if args.side or args.games:
+        evidence = evidence / "focused"
+        evidence.mkdir(exist_ok=True)
+    else:
+        report.unlink(missing_ok=True)
     if not args.installed:
         prepare({g: pins[g] for g in games}, loader, args.jobs)
     run = Path(tempfile.mkdtemp(dir=WORK, prefix="matrix-"))
@@ -70,17 +75,19 @@ def main():
         if loader == "fabric":
             result["api"] = fabric(game)["fabric_api_version"]
         try:
-            exercise(folder, game, jar, args.eula, "fabric" if loader == "fabric" else pins[game])
+            exercise(folder, game, jar, args.eula, "fabric" if loader == "fabric" else pins[game],
+                     vanilla=args.side == "client", server_only=args.side == "server")
             if sha(jar) != digest:
                 raise ValueError("Jar changed during smoke")
-            for side in ["client", "server"]:
+            for side in [args.side] if args.side else ["client", "server"]:
                 log = folder / side / "console.log"
                 data = log.read_text(errors="replace")
                 if any(marker in data for marker in ("Mixin apply failed", "InjectionError", "InvalidMixinException",
                        "Failed to select mixin config", "@Mixin target", "[LifetimeStatTracker] Failed to")):
                     raise RuntimeError(f"Rejected {side} log for {game}")
                 result[side] = sha(log)
-            result["probe"] = sha(folder / "client/mods/lst-input.jar")
+            if args.side != "server":
+                result["probe"] = sha(folder / "client/mods/lst-input.jar")
             result["passed"] = True
         except Exception:
             traceback.print_exc()
@@ -98,7 +105,7 @@ def main():
     (run / "report.json").write_text(json.dumps(payload, indent=2) + "\n")
     if sha(jar) != digest or not all(row["passed"] for row in results):
         raise SystemExit(1)
-    if not args.games:
+    if not args.games and not args.side:
         shutil.copyfile(run / "report.json", report)
 
 

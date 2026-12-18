@@ -16,7 +16,6 @@ public class LifetimeStatTrackerClient implements ClientModInitializer {
         ClientNetworkPayloadCompat.registerClientReceivers();
         FabricLoader loader = FabricLoader.getInstance();
         LifetimeStatsManager.get().init(loader.getGameDir(), loader.getConfigDir());
-        LifetimeStatTrackerSmokeTest.registerIfEnabled();
 
         ClientTracker<FabricClientCommandSource> tracker = new ClientTracker<>(
                 FabricClientCommandSource::sendFeedback, ClientNetworkPayloadCompat::requestServerWorldIdentity);
