@@ -1,5 +1,11 @@
 # Lifetime Stat Tracker TODO
 
+### Support both Java 17 NeoForge transports and stabilize client feedback
+
+The 20.4.253 anchor passed 20.2.93, 20.3.8-beta and 20.4.253 gameplay. CommandSourceStack feedback fixed the 1.21.6 failure in a focused pair. Added the Mixin minimum version and rebuilt both candidates and all five Fabric profiles. Full NeoForge retests in progress.
+
+Next step at this checkpoint is to test consolidated Fabric anchors in installed pairs, with all test hooks outside shipped jars.
+
 ### Probe a single typed NeoForge jar across Java 21 and 25
 
 20.5 and 21.11 passed. On 26.4.1 CommandBox rejected arbitrary suggestion predicates and Gui.getChat changed. Keep the operator execution check, use the native visibility predicate there and send feedback through the client player. The 1.21.1 anchor now passes 26.4.1. Full candidate matrix running via scripts/matrix.py.

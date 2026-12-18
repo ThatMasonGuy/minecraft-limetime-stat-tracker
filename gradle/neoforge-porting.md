@@ -94,3 +94,62 @@ or logs. For the stock control use Mojang's own main class with only the
 official client libraries. Only that client is terminated after checking
 the live player list. The installed client exits through Minecraft.stop and
 the server receives stop on stdin. No player account or token is used.
+
+## Why two NeoForge source groups
+
+Minecraft 1.20.4 lacks the 1.20.5 typed play registrar, RegistryFriendlyByteBuf,
+StreamCodec and packet.stats(). Its award packet exposes getStats(). Build
+the legacy jar with the last Java 17 anchor, 20.4.253. Version 20.2.93 and
+20.3.8-beta have no ModDevGradle module metadata. Resolve the 20.2.93
+universal API on the compile classpath only for SimpleChannel. The 20.4
+runtime removed that API. Select PlayNetwork on the presence of
+RegisterPayloadHandlerEvent and keep missing classes off common entry points.
+Both implementations negotiate optional messages before sending anything.
+
+The 1.21.1 build uses StreamCodec and an optional registrar. Use tryBuild
+on the payload ID constructor parameter to handle ResourceLocation and
+Identifier. The 20.5 channel check has direction-specific listener types.
+The client feedback probe detected missing LocalPlayer.sendSystemMessage
+on 1.21.2 and missing Gui.getChat on 26.4.1. The command source keeps the
+feedback separate from the changing HUD API. On NeoForge 26.4+ CommandBox
+rejects the old suggestion predicate, so players can see the command.
+ServerTracker still checks operator membership before returning identity.
+
+### Exact runtime commands
+
+Set JAVA_HOME_17_X64, JAVA_HOME_21_X64 and JAVA_HOME_25_X64 and point
+LST_EULA at an accepted disposable server eula.txt. Use x64 Windows or
+Linux, a graphics session or Xvfb and Python 3.11+. Keep the test workspace
+on a filesystem supporting hard links. LST_MATRIX overrides build/matrix
+for game caches and disposable worlds. No live launcher files are required.
+
+From the repository root run these commands for each candidate. Use the
+profile name without a prefix for ModDevGradle and the prefixed selector
+for the installed test.
+
+```powershell
+.\gradlew.bat -p modules/neoforge build "-Pneo_profile=1.20.2-1.20.4" --project-cache-dir .gradle/neo-early --no-daemon --console=plain
+python -B scripts/matrix.py neoforge-1.20.2-1.20.4 --jobs 2
+.\gradlew.bat -p modules/neoforge build "-Pneo_profile=1.20.5-26.4.1" --project-cache-dir .gradle/neo-modern --no-daemon --console=plain
+python -B scripts/matrix.py neoforge-1.20.5-26.4.1 --jobs 2
+```
+
+For an enabled release profile add `-Pneo_release=true` to Gradle and
+`--release` to the Python launcher. Only complete, freshly prepared
+runs qualify. The launcher stages a copy on each side and verifies the
+SHA-512. Partial runs keep their diagnostics in the run directory.
+
+## Version and dependency audit
+
+On 2026-12-18 the [Mojang version manifest](https://piston-meta.mojang.com/mc/game/version_manifest_v2.json)
+listed 26.4.1 as the newest stable game. Checked all 26 stable manifests
+back to 1.20. Their javaVersion.majorVersion values are 17 through 1.20.4,
+21 through 1.21.11 and 25 thereafter. The [Fabric catalog](https://meta.fabricmc.net/v2/versions/game)
+agreed. All exact API pins exist on [Fabric Maven](https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/maven-metadata.xml).
+Check [NeoForge Maven](https://maven.neoforged.net/releases/net/neoforged/neoforge/maven-metadata.xml)
+per game line and prefer stable pins. For the audited lines
+1.20.3, 1.20.5, 1.21.2, 1.21.6, 1.21.7, 1.21.9, 26.1, 26.1.1,
+26.4 and 26.4.1 only had beta pins. The metadata uses exact Minecraft
+versions and a Maven union of loader intervals starting at those pins.
+Test only claims the pinned builds. When two adjacent lines meet at a
+zero beta, use the beta as the exclusive upper bound for the earlier line.

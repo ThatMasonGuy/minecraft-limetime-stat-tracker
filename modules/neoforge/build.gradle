@@ -29,7 +29,7 @@ base.archivesName = "${shared.archives_base_name}-neoforge-mc${neo_profile}"
 layout.buildDirectory = layout.projectDirectory.dir("build/${neo_profile}")
 
 // Compile against the anchor JDK. Keep production bytecode usable on the oldest runtime.
-def anchorJava = anchor.startsWith('26.') ? 25 : 21
+def anchorJava = anchor.startsWith('26.') ? 25 : (anchor in legacyGames ? 17 : 21)
 java.toolchain.languageVersion = JavaLanguageVersion.of(anchorJava)
 configurations.compileClasspath.attributes.attribute(TargetJvmVersion.TARGET_JVM_VERSION_ATTRIBUTE, anchorJava)
 configurations.runtimeClasspath.attributes.attribute(TargetJvmVersion.TARGET_JVM_VERSION_ATTRIBUTE, anchorJava)
@@ -46,8 +46,18 @@ repositories {
 sourceSets.main.java {
     srcDir "$repo/src/common/java"
     srcDir "$repo/src/commonClient/java"
-    srcDir "$repo/src/compat/1.20.5-1.21.10/client/java"
+    srcDir "src/$compat/java"
+    def stats = compat == 'legacy' ? '1.20-1.20.4' : '1.20.5-1.21.10'
+    srcDir "$repo/src/compat/$stats/client/java"
     exclude '**/ClientCommandCompat.java', '**/ClientNetworkPayloadCompat.java'
+}
+
+// The original simple channel was removed in 20.4. Compile just its
+// adapter against the previous API without packaging any loader classes.
+if (compat == 'legacy') {
+    def pin = profile.runtimes['1.20.2']
+    def api = configurations.detachedConfiguration(dependencies.create("net.neoforged:neoforge:$pin:universal@jar"))
+    sourceSets.main.compileClasspath += api
 }
 
 // Maven unions keep intervening snapshots and untested patches out of the game predicate.
@@ -76,7 +86,11 @@ processResources {
     from("${repo}/src/main/resources") {
         include 'lifetime-stat-tracker.client.mixins.json', 'assets/lifetime-stat-tracker/icon.png'
     }
-    filesMatching('META-INF/neoforge.mods.toml') { expand(modern) }
+    if (newToml) {
+        filesMatching('META-INF/neoforge.mods.toml') { expand(modern) }
+    } else {
+        exclude 'META-INF/neoforge.mods.toml'
+    }
     if (oldToml) {
         // Early NeoForge clients report a loading issue if a mod has no pack metadata.
         from('src/legacy/pack.mcmeta')

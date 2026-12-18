@@ -48,7 +48,7 @@ config="input.mixins.json"
 """)
         jar.writestr("fabric.mod.json", json.dumps(dict(schemaVersion=1, id="lst_input", version="1.0",
                                                         environment="client", mixins=["input.mixins.json"])))
-        jar.writestr("input.mixins.json", json.dumps(dict(required=True, package="lstprobe",
+        jar.writestr("input.mixins.json", json.dumps(dict(required=True, minVersion="0.8", package="lstprobe",
                       compatibilityLevel="JAVA_17", client=["ClientInput"], injectors=dict(defaultRequire=1))))
 
 
@@ -73,7 +73,7 @@ def command(folder, game, side, loader, port):
         main, extra = meta["mainClass"], meta["arguments"]["game"]
         jvm = [arg.replace("$"+"{library_directory}", str(libs)).replace("$"+"{classpath_separator}", os.pathsep)
                .replace("$"+"{version_name}", game + "-client") for arg in meta["arguments"]["jvm"]]
-        probe(folder, game, False, next(p for p in paths if "sponge-mixin" in p))
+        probe(folder, game, False, next(p for p in paths if Path(p).name.startswith(("mixin-", "sponge-mixin-"))))
     if loader == "fabric":
         meta = json.loads((WORK / f"fabric/{game}/{side}.json").read_bytes())
         if meta["loader"] != fabric(game)["loader_version"]:
@@ -82,7 +82,7 @@ def command(folder, game, side, loader, port):
         shutil.copy(WORK / f"fabric/net/fabricmc/fabric-api/fabric-api/{api}/fabric-api-{api}.jar", folder / "mods")
         main, paths = meta["main"], meta["libs"]
         if side == "client":
-            probe(folder, game, game.startswith("1."), next(p for p in paths if "sponge-mixin" in p))
+            probe(folder, game, game.startswith("1."), next(p for p in paths if Path(p).name.startswith(("mixin-", "sponge-mixin-"))))
     if side == "server":
         if loader is None:
             return ["-jar", raw / f"{game}-server.jar", "nogui"]
@@ -132,9 +132,11 @@ def sha(file):
     return hashlib.sha512(file.read_bytes()).hexdigest()
 
 
-def wait_for(process, log, marker, seconds=180, offset=0):
+def wait_for(process, log, marker, seconds=180, offset=0, peer=None):
     deadline = time.monotonic() + seconds
     while process.poll() is None and time.monotonic() < deadline:
+        if peer is not None and peer.poll() is not None:
+            raise RuntimeError(f"Client exited before join, see {log.parent.parent}")
         if marker in log.read_bytes()[offset:].decode(errors="replace"):
             return
         time.sleep(.25)
@@ -234,7 +236,7 @@ def exercise(folder, game, jar, eula, loader="fabric", vanilla=False, restart=Fa
             client = folder / ("stock" if stock_client else "restart" if attempt else "client")
             start = log.stat().st_size
             with launch(client, game, "client", None if stock_client else loader, port, jar, eula) as (p, out):
-                wait_for(server, log, NAME + " joined the game", offset=start)
+                wait_for(server, log, NAME + " joined the game", offset=start, peer=p)
                 if stock_client:
                     time.sleep(4)
                     send(server, "list")
