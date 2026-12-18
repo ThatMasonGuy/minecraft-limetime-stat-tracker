@@ -14,7 +14,7 @@ final class NeoClient {
     static void install(NeoTransport transport) {
         IEventBus events = NeoForge.EVENT_BUS;
         ClientTracker<CommandSourceStack> tracker = new ClientTracker<>(
-                (source, text) -> Minecraft.getInstance().gui.getChat().addMessage(text), NeoClient::request);
+                (source, text) -> Minecraft.getInstance().player.sendSystemMessage(text), NeoClient::request);
         transport.receive = (id, name) -> {
             LifetimeStatsManager.get().onServerWorldIdentity(id, name);
             LifetimeStatsManager.get().requestStatsNow("server-world-identity", true);
@@ -30,7 +30,7 @@ final class NeoClient {
 
     private static boolean request(int version) {
         var connection = Minecraft.getInstance().getConnection();
-        if (connection == null || !connection.hasChannel(NeoTransport.WorldIdentityRequestPayload.TYPE)) return false;
+        if (connection == null || !NeoTransport.hasChannel(connection, NeoTransport.WorldIdentityRequestPayload.TYPE)) return false;
         connection.send(new ServerboundCustomPayloadPacket(new NeoTransport.WorldIdentityRequestPayload(version)));
         return true;
     }

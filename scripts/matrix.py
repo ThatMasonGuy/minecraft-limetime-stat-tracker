@@ -1,0 +1,106 @@
+"""Test the same packaged file on every selected installed game and archive evidence."""
+import argparse
+from concurrent.futures import ThreadPoolExecutor
+import json
+import os
+from pathlib import Path
+import shutil
+import tempfile
+import time
+import traceback
+
+from gameplay import exercise, sha
+from runtime import ROOT, WORK, fabric, prepare, properties
+
+
+def profile(selector, release=False):
+    config = properties(ROOT / "gradle.properties")
+    name = config["archives_base_name"]
+    version = config["mod_version"]
+    output = ROOT / "build/release" / selector
+    if selector.startswith("neoforge-"):
+        label = selector.removeprefix("neoforge-")
+        module = ROOT / "modules/neoforge"
+        data = json.loads((module / "profiles.json").read_bytes())[label]
+        if release and data.get("release") is not True:
+            raise ValueError(f"Candidate {label} cannot be released")
+        if not release:
+            output = module / "build" / label / "libs"
+            version += "-candidate"
+        return "neoforge", data["runtimes"], output / f"{name}-neoforge-mc{label}-{version}.jar"
+    supported = config["supported_minecraft_version_profiles"].split(",")
+    if not release:
+        supported += config["candidate_minecraft_version_profiles"].split(",")
+    if selector not in supported:
+        raise ValueError(f"Profile unavailable for this operation: {selector}")
+    data = fabric(selector)
+    games = data["modrinth_game_versions"].split(",")
+    return "fabric", {game: fabric(game)["loader_version"] for game in games}, output / f"{name}-{version}.jar"
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("selector")
+    parser.add_argument("--release", action="store_true")
+    parser.add_argument("--installed", action="store_true", help="Reuse already prepared local game files")
+    parser.add_argument("--games", nargs="+")
+    parser.add_argument("--jobs", type=int, default=1)
+    parser.add_argument("--eula", type=Path, default=os.environ.get("LST_EULA"), required="LST_EULA" not in os.environ)
+    args = parser.parse_args()
+    selector = args.selector
+    loader, pins, jar = profile(selector, args.release)
+    games = args.games or list(pins)
+    if set(games) - pins.keys() or len(set(games)) != len(games):
+        parser.error("Choose distinct games from the selected profile")
+    if args.release and (args.games or args.installed):
+        parser.error("Release checks require a verified installation and all games")
+    digest = sha(jar)
+    evidence = ROOT / "build/smoke-logs" / selector
+    evidence.mkdir(parents=True, exist_ok=True)
+    report = evidence / "report.json"
+    report.unlink(missing_ok=True)
+    if not args.installed:
+        prepare({g: pins[g] for g in games}, loader, args.jobs)
+    run = Path(tempfile.mkdtemp(dir=WORK, prefix="matrix-"))
+    print(run, selector, digest, flush=True)
+
+    def check(game):
+        folder = run / game
+        result = dict(game=game, pin=pins[game], java=int(fabric(game)["java_version"]), passed=False)
+        if loader == "fabric":
+            result["api"] = fabric(game)["fabric_api_version"]
+        try:
+            exercise(folder, game, jar, args.eula, "fabric" if loader == "fabric" else pins[game])
+            if sha(jar) != digest:
+                raise ValueError("Jar changed during smoke")
+            for side in ["client", "server"]:
+                log = folder / side / "console.log"
+                data = log.read_text(errors="replace")
+                if any(marker in data for marker in ("Mixin apply failed", "InjectionError", "InvalidMixinException",
+                       "Failed to select mixin config", "@Mixin target", "[LifetimeStatTracker] Failed to")):
+                    raise RuntimeError(f"Rejected {side} log for {game}")
+                result[side] = sha(log)
+            result["probe"] = sha(folder / "client/mods/lst-input.jar")
+            result["passed"] = True
+        except Exception:
+            traceback.print_exc()
+        finally:
+            for side in ["client", "server"]:
+                log = folder / side / "console.log"
+                if log.exists():
+                    shutil.copyfile(log, evidence / f"{game}-{side}.log")
+        print(time.strftime("%H:%M:%S"), game, "PASS" if result["passed"] else "FAIL", flush=True)
+        return result
+
+    with ThreadPoolExecutor(max_workers=args.jobs) as pool:
+        results = list(pool.map(check, games))
+    payload = dict(profile=selector, loader=loader, file=jar.name, sha512=digest, checks=results)
+    (run / "report.json").write_text(json.dumps(payload, indent=2) + "\n")
+    if sha(jar) != digest or not all(row["passed"] for row in results):
+        raise SystemExit(1)
+    if not args.games:
+        shutil.copyfile(run / "report.json", report)
+
+
+if __name__ == "__main__":
+    main()

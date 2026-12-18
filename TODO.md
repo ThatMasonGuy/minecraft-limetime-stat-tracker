@@ -1,5 +1,11 @@
 # Lifetime Stat Tracker TODO
 
+### Probe a single typed NeoForge jar across Java 21 and 25
+
+20.5 and 21.11 passed. On 26.4.1 CommandBox rejected arbitrary suggestion predicates and Gui.getChat changed. Keep the operator execution check, use the native visibility predicate there and send feedback through the client player. The 1.21.1 anchor now passes 26.4.1. Full candidate matrix running via scripts/matrix.py.
+
+Next step at this checkpoint is to test the Java 17 networking and packet boundary separately, then review all candidate results.
+
 ### Prove the independent NeoForge 1.21.1 port
 
 NeoForge 21.1.268 candidate built and passed paired play, command aliases, identity, reconnect, stock server tracking and a real stock client connection. SHA-512 `496ba47eee88725a26e9aca86feec9bc5c0557d92bc891c74760073c64fed14030c3610eb08fad10c78fe8a9e8dd6edfc5ccacae46881090b2770a89e71dbb3f`.

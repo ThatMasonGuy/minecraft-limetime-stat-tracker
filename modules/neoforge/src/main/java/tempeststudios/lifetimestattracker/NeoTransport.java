@@ -4,7 +4,7 @@ import java.util.function.BiConsumer;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.ResourceLocation;
+import net.neoforged.neoforge.network.registration.NetworkRegistry;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
@@ -25,16 +25,16 @@ final class NeoTransport implements ServerTracker.Transport {
     }
 
     public boolean canSend(ServerPlayer player) {
-        return player.connection.hasChannel(WorldIdentityV2Payload.TYPE)
-                || player.connection.hasChannel(WorldIdentityPayload.TYPE);
+        return hasChannel(player.connection, WorldIdentityV2Payload.TYPE)
+                || hasChannel(player.connection, WorldIdentityPayload.TYPE);
     }
 
     public int send(ServerPlayer player, int version, String world, String display) {
-        if (player.connection.hasChannel(WorldIdentityV2Payload.TYPE)) {
+        if (hasChannel(player.connection, WorldIdentityV2Payload.TYPE)) {
             PacketDistributor.sendToPlayer(player, new WorldIdentityV2Payload(version, world, display));
             return version;
         }
-        if (player.connection.hasChannel(WorldIdentityPayload.TYPE)) {
+        if (hasChannel(player.connection, WorldIdentityPayload.TYPE)) {
             PacketDistributor.sendToPlayer(player, new WorldIdentityPayload(world, display));
             return 0;
         }
@@ -42,7 +42,34 @@ final class NeoTransport implements ServerTracker.Transport {
     }
 
     private static <T extends CustomPacketPayload> CustomPacketPayload.Type<T> channel(String path) {
-        return new CustomPacketPayload.Type<>(ResourceLocation.fromNamespaceAndPath("lifetime_stat_tracker", path));
+        // The constructor takes ResourceLocation through 1.21.10, Identifier later.
+        try {
+            var constructor = CustomPacketPayload.Type.class.getConstructors()[0];
+            Class<?> id = constructor.getParameterTypes()[0];
+            Object value = id.getMethod("tryBuild", String.class, String.class)
+                    .invoke(null, "lifetime_stat_tracker", path);
+            @SuppressWarnings("unchecked")
+            var type = (CustomPacketPayload.Type<T>) constructor.newInstance(value);
+            return type;
+        } catch (ReflectiveOperationException failure) {
+            throw new IllegalStateException("Cannot create identity channel " + path, failure);
+        }
+    }
+
+    static boolean hasChannel(Object listener, CustomPacketPayload.Type<?> type) {
+        // 20.5 uses separate server and client listener interfaces.
+        try {
+            Object id = type.getClass().getMethod("id").invoke(type);
+            for (var method : NetworkRegistry.class.getMethods()) {
+                if (method.getName().equals("hasChannel") && method.getParameterCount() == 2
+                        && method.getParameterTypes()[0].isInstance(listener)) {
+                    return (boolean) method.invoke(null, listener, id);
+                }
+            }
+            throw new IllegalStateException("Missing NeoForge channel check");
+        } catch (ReflectiveOperationException failure) {
+            throw new IllegalStateException("Cannot check identity channel", failure);
+        }
     }
 
     public record WorldIdentityPayload(String worldId, String displayName) implements CustomPacketPayload {
