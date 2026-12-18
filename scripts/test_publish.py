@@ -32,6 +32,24 @@ def make_plan(loader):
 
 
 class ReleaseTests(unittest.TestCase):
+    def test_supported_records(self):
+        import build
+        import matrix
+        records = json.loads(Path("gradle/smoke-tests.json").read_bytes())["profiles"]
+        selected = publish.profiles(CONFIG, "")
+        self.assertEqual(set(selected), set(build.selectors()))
+        claimed = set()
+        for pid, config in selected.items():
+            loader, games, _ = matrix.profile(pid, release=True)
+            record = records[pid]
+            self.assertRegex(record["sha512"], "^[0-9a-f]{128}$")
+            self.assertEqual(list(games), config["modrinth_game_versions"].split(","))
+            self.assertEqual(list(games), list(record["game_versions"]))
+            for game, status in record["game_versions"].items():
+                self.assertEqual(status["status"], "pass")
+                self.assertNotIn((loader, game), claimed)
+                claimed.add((loader, game))
+
     def test_selection(self):
         current = publish.profiles(CONFIG, "")
         self.assertEqual(set(publish.profiles(CONFIG, "fabric")),

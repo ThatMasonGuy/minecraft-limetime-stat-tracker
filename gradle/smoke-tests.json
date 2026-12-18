@@ -3,112 +3,291 @@
   "profiles": {
     "1.20-1.20.4": {
       "profile_id": "1.20-1.20.4",
+      "file": "lifetime-stat-tracker-fabric-mc1.20-1.20.4-2.9.0.jar",
+      "sha512": "1662ac7f285df257ea79d8bee5aa11bec225e3d767965a98064174f1cb42e18bab108b0016cbe74d24a208ba9001a27e0f8cf4b11de68bccfd6232a4fb62f698",
       "game_versions": {
         "1.20": {
           "status": "pass",
-          "tested_at": "2026-06-04",
-          "method": "GitHub Actions candidate smoke validation run 26934205756",
-          "notes": "Packaged release jar launched as lifetime-stat-tracker-client-only, reached the client tick loop, force-loaded ClientPacketListener and ClientAdvancements, printed LIFETIMESTATTRACKER_SMOKE_TEST_PASS, and exited cleanly."
+          "tested_at": "2026-12-18",
+          "method": "Installed paired gameplay, Windows"
         },
         "1.20.1": {
           "status": "pass",
-          "tested_at": "2026-06-04",
-          "method": "GitHub Actions candidate smoke validation run 26934205756",
-          "notes": "Packaged release jar launched as lifetime-stat-tracker-client-only, reached the client tick loop, force-loaded ClientPacketListener and ClientAdvancements, printed LIFETIMESTATTRACKER_SMOKE_TEST_PASS, and exited cleanly."
+          "tested_at": "2026-12-18",
+          "method": "Installed paired gameplay, Windows"
         },
         "1.20.2": {
           "status": "pass",
-          "tested_at": "2026-06-04",
-          "method": "GitHub Actions candidate smoke validation run 26934205756",
-          "notes": "Packaged release jar launched as lifetime-stat-tracker-client-only, reached the client tick loop, force-loaded ClientPacketListener and ClientAdvancements, printed LIFETIMESTATTRACKER_SMOKE_TEST_PASS, and exited cleanly."
+          "tested_at": "2026-12-18",
+          "method": "Installed paired gameplay, Windows"
         },
         "1.20.3": {
           "status": "pass",
-          "tested_at": "2026-06-04",
-          "method": "GitHub Actions candidate smoke validation run 26934205756",
-          "notes": "Packaged release jar launched as lifetime-stat-tracker-client-only, reached the client tick loop, force-loaded ClientPacketListener and ClientAdvancements, printed LIFETIMESTATTRACKER_SMOKE_TEST_PASS, and exited cleanly."
+          "tested_at": "2026-12-18",
+          "method": "Installed paired gameplay, Windows"
         },
         "1.20.4": {
           "status": "pass",
-          "tested_at": "2026-06-04",
-          "method": "GitHub Actions candidate smoke validation run 26934205756",
-          "notes": "Packaged release jar launched as lifetime-stat-tracker-client-only, reached the client tick loop, force-loaded ClientPacketListener and ClientAdvancements, printed LIFETIMESTATTRACKER_SMOKE_TEST_PASS, and exited cleanly."
+          "tested_at": "2026-12-18",
+          "method": "Installed paired gameplay, Windows"
         }
       }
     },
     "1.20.5-1.21.11": {
       "profile_id": "1.20.5-1.21.11",
+      "file": "lifetime-stat-tracker-fabric-mc1.20.5-1.21.11-2.9.0.jar",
+      "sha512": "4ad072df7d793fc523c9ef899c7afa3fcaeba8bb81826576049054c92cff37b4c33cf7698a43b2fdcd2325dafb98053b68a956e097b16cc605b0e516360cfd2b",
       "game_versions": {
         "1.20.5": {
-          "status": "pending"
+          "status": "pass",
+          "tested_at": "2026-12-18",
+          "method": "Installed paired gameplay, Windows"
         },
         "1.20.6": {
-          "status": "pending"
+          "status": "pass",
+          "tested_at": "2026-12-18",
+          "method": "Installed paired gameplay, Windows"
         },
         "1.21": {
-          "status": "pending"
+          "status": "pass",
+          "tested_at": "2026-12-18",
+          "method": "Installed paired gameplay, Windows"
         },
         "1.21.1": {
-          "status": "pending"
+          "status": "pass",
+          "tested_at": "2026-12-18",
+          "method": "Installed paired gameplay, Windows"
         },
         "1.21.2": {
-          "status": "pending"
+          "status": "pass",
+          "tested_at": "2026-12-18",
+          "method": "Installed paired gameplay, Windows"
         },
         "1.21.3": {
-          "status": "pending"
+          "status": "pass",
+          "tested_at": "2026-12-18",
+          "method": "Installed paired gameplay, Windows"
         },
         "1.21.4": {
-          "status": "pending"
+          "status": "pass",
+          "tested_at": "2026-12-18",
+          "method": "Installed paired gameplay, Windows"
         },
         "1.21.5": {
-          "status": "pending"
+          "status": "pass",
+          "tested_at": "2026-12-18",
+          "method": "Installed paired gameplay, Windows"
         },
         "1.21.6": {
-          "status": "pending"
+          "status": "pass",
+          "tested_at": "2026-12-18",
+          "method": "Installed paired gameplay, Windows"
         },
         "1.21.7": {
-          "status": "pending"
+          "status": "pass",
+          "tested_at": "2026-12-18",
+          "method": "Installed paired gameplay, Windows"
         },
         "1.21.8": {
-          "status": "pending"
+          "status": "pass",
+          "tested_at": "2026-12-18",
+          "method": "Installed paired gameplay, Windows"
         },
         "1.21.9": {
-          "status": "pending"
+          "status": "pass",
+          "tested_at": "2026-12-18",
+          "method": "Installed paired gameplay, Windows"
         },
         "1.21.10": {
-          "status": "pending"
+          "status": "pass",
+          "tested_at": "2026-12-18",
+          "method": "Installed paired gameplay, Windows"
         },
         "1.21.11": {
-          "status": "pending"
+          "status": "pass",
+          "tested_at": "2026-12-18",
+          "method": "Installed paired gameplay, Windows"
         }
       }
     },
     "26.1-26.4.1": {
       "profile_id": "26.1-26.4.1",
+      "file": "lifetime-stat-tracker-fabric-mc26.1-26.4.1-2.9.0.jar",
+      "sha512": "70a13c430153dd83b7be6f2598f5447b4447605f25d0defc91ff1cf801ae60ed3d2204eaa823f2207594b84240b264acfbe35cd7e2701ef8141d038fbdf1d4ca",
       "game_versions": {
         "26.1": {
-          "status": "pending"
+          "status": "pass",
+          "tested_at": "2026-12-18",
+          "method": "Installed paired gameplay, Windows"
         },
         "26.1.1": {
-          "status": "pending"
+          "status": "pass",
+          "tested_at": "2026-12-18",
+          "method": "Installed paired gameplay, Windows"
         },
         "26.1.2": {
-          "status": "pending"
+          "status": "pass",
+          "tested_at": "2026-12-18",
+          "method": "Installed paired gameplay, Windows"
         },
         "26.2": {
-          "status": "pending"
+          "status": "pass",
+          "tested_at": "2026-12-18",
+          "method": "Installed paired gameplay, Windows"
         },
         "26.3-snapshot-1": {
-          "status": "pending"
+          "status": "pass",
+          "tested_at": "2026-12-18",
+          "method": "Installed paired gameplay, Windows"
         },
         "26.3": {
-          "status": "pending"
+          "status": "pass",
+          "tested_at": "2026-12-18",
+          "method": "Installed paired gameplay, Windows"
         },
         "26.4": {
-          "status": "pending"
+          "status": "pass",
+          "tested_at": "2026-12-18",
+          "method": "Installed paired gameplay, Windows"
         },
         "26.4.1": {
-          "status": "pending"
+          "status": "pass",
+          "tested_at": "2026-12-18",
+          "method": "Installed paired gameplay, Windows"
+        }
+      }
+    },
+    "neoforge-1.20.2-1.20.4": {
+      "profile_id": "neoforge-1.20.2-1.20.4",
+      "file": "lifetime-stat-tracker-neoforge-mc1.20.2-1.20.4-2.9.0-candidate.jar",
+      "sha512": "cd27c8b17b9d0af66b16f138f775419411ff92b1b8e261ec8695a455f16f3122839eed942a56e25c481d3bcbf4ec89c111be52b551893bf5c121c2e21ccb1093",
+      "game_versions": {
+        "1.20.2": {
+          "status": "pass",
+          "tested_at": "2026-12-18",
+          "method": "Installed paired gameplay, Windows"
+        },
+        "1.20.3": {
+          "status": "pass",
+          "tested_at": "2026-12-18",
+          "method": "Installed paired gameplay, Windows"
+        },
+        "1.20.4": {
+          "status": "pass",
+          "tested_at": "2026-12-18",
+          "method": "Installed paired gameplay, Windows"
+        }
+      }
+    },
+    "neoforge-1.20.5-26.4.1": {
+      "profile_id": "neoforge-1.20.5-26.4.1",
+      "file": "lifetime-stat-tracker-neoforge-mc1.20.5-26.4.1-2.9.0-candidate.jar",
+      "sha512": "0baea3a75ca225cb164acdae216bb5302758ae1b156ae316a01e5a96efa2d59f632e6bb4969b9f0d1d25bc0b7786462ee5059b1780a59e8c2dbe95d51003e20b",
+      "game_versions": {
+        "1.20.5": {
+          "status": "pass",
+          "tested_at": "2026-12-18",
+          "method": "Installed paired gameplay, Windows, before the common Connection.send change"
+        },
+        "1.20.6": {
+          "status": "pass",
+          "tested_at": "2026-12-18",
+          "method": "Installed paired gameplay, Windows, before the common Connection.send change"
+        },
+        "1.21": {
+          "status": "pass",
+          "tested_at": "2026-12-18",
+          "method": "Installed paired gameplay, Windows, before the common Connection.send change"
+        },
+        "1.21.1": {
+          "status": "pass",
+          "tested_at": "2026-12-18",
+          "method": "Installed paired gameplay, Windows, before the common Connection.send change"
+        },
+        "1.21.2": {
+          "status": "pass",
+          "tested_at": "2026-12-18",
+          "method": "Installed paired gameplay, Windows, before the common Connection.send change"
+        },
+        "1.21.3": {
+          "status": "pass",
+          "tested_at": "2026-12-18",
+          "method": "Installed paired gameplay, Windows, before the common Connection.send change"
+        },
+        "1.21.4": {
+          "status": "pass",
+          "tested_at": "2026-12-18",
+          "method": "Installed paired gameplay, Windows, before the common Connection.send change"
+        },
+        "1.21.5": {
+          "status": "pass",
+          "tested_at": "2026-12-18",
+          "method": "Installed paired gameplay, Windows, before the common Connection.send change"
+        },
+        "1.21.6": {
+          "status": "pass",
+          "tested_at": "2026-12-18",
+          "method": "Installed paired gameplay, Windows, before the common Connection.send change"
+        },
+        "1.21.7": {
+          "status": "pass",
+          "tested_at": "2026-12-18",
+          "method": "Installed paired gameplay, Windows, before the common Connection.send change"
+        },
+        "1.21.8": {
+          "status": "pass",
+          "tested_at": "2026-12-18",
+          "method": "Installed paired gameplay, Windows, before the common Connection.send change"
+        },
+        "1.21.9": {
+          "status": "pass",
+          "tested_at": "2026-12-18",
+          "method": "Installed paired gameplay, Windows, before the common Connection.send change"
+        },
+        "1.21.10": {
+          "status": "pass",
+          "tested_at": "2026-12-18",
+          "method": "Installed paired gameplay, Windows, before the common Connection.send change"
+        },
+        "1.21.11": {
+          "status": "pass",
+          "tested_at": "2026-12-18",
+          "method": "Installed paired gameplay, Windows, before the common Connection.send change"
+        },
+        "26.1": {
+          "status": "pass",
+          "tested_at": "2026-12-18",
+          "method": "Installed paired gameplay, Windows, before the common Connection.send change"
+        },
+        "26.1.1": {
+          "status": "pass",
+          "tested_at": "2026-12-18",
+          "method": "Installed paired gameplay, Windows, before the common Connection.send change"
+        },
+        "26.1.2": {
+          "status": "pass",
+          "tested_at": "2026-12-18",
+          "method": "Installed paired gameplay, Windows, before the common Connection.send change"
+        },
+        "26.2": {
+          "status": "pass",
+          "tested_at": "2026-12-18",
+          "method": "Installed paired gameplay, Windows, before the common Connection.send change"
+        },
+        "26.3": {
+          "status": "pass",
+          "tested_at": "2026-12-18",
+          "method": "Installed paired gameplay, Windows, before the common Connection.send change"
+        },
+        "26.4": {
+          "status": "pass",
+          "tested_at": "2026-12-18",
+          "method": "Installed paired gameplay, Windows, before the common Connection.send change"
+        },
+        "26.4.1": {
+          "status": "pass",
+          "tested_at": "2026-12-18",
+          "method": "Installed paired gameplay, Windows, before the common Connection.send change"
         }
       }
     }
