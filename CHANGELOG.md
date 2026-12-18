@@ -4,6 +4,8 @@ All notable project changes will be documented here.
 
 ## Unreleased
 
+- Exercise packaged Fabric gameplay on isolated loopback servers. Recorded the 2.8.3 baseline in gradle/neoforge-porting.md. Fabric 26.4 passed including a fresh client reconnect and vanilla login. Real 1.21.1 play against a stock server exposed collapsed stat keys despite a successful build.
+
 - Replace redundant version and download footers in Modrinth descriptions with a GitHub issue link for missing versions and feature requests.
 
 - Updated the canonical Modrinth summary and opening copy, preserving the full storage paths and migration guidance.

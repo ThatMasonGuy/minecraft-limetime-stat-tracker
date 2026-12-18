@@ -1,0 +1,41 @@
+# Porting Lifetime Stat Tracker
+
+## Starting point
+
+The branch starts at `b382c16` on origin/main (2.8.3). Local main was ten
+commits behind. The read-only [Bigger Boats checkpoint](https://github.com/ThatMasonGuy/minecraft-bigger-boats/tree/72a44bec3b013658fdb6361d9f0969b4c53578d0)
+shows the full 1.2.0 rollout and a selective 1.2.1 patch. This mod reverses
+the installation priorities. A client is required to collect data and an
+optional server supplies world identity. Vanilla clients should still join.
+
+Fabric Loom uses Mojang names, intermediary remapping before 26.x and a
+plain jar thereafter. Two client mixins read awarded stats and advancement
+progress. Client events request stats, negotiate world identity and register
+commands. The dedicated entry point supplies the operator command, join
+and delayed replies. There are no new registries, config switches or
+gameplay assets. Keep the icon, LGPL files, both command aliases, v1/v2
+identity formats, migration claims, snapshots, backups and rebuild tool.
+
+## Baseline on 2026-12-18
+
+Default build passed. The five release builds passed individually (the first
+four in buildAllVersions under JDK 21, then 26.3–26.4 with JDK 25 because
+Loom 1.19.7 requires it). Use JDK 25 to start Gradle with 17 and 21 available.
+
+- Fabric 26.4 with 0.20.1, API 0.169.3+26.4 and JDK 25. The packaged
+  26.3 anchor passed the console identity command, real client identity,
+  jump, Stone Age advancement, recipe exclusion, persistence after a fresh
+  JVM reconnect and a separate Mojang client login. SHA-512
+  `67b8927a272753714aea356dac714c9ebb927e2b0230ec840be7df83aa331873fcdd8fda69d0d26f3d3cc7143e2db3c06b86ccd88f2096f297ce70a76f649b73`.
+- Fabric 1.21.1 with 0.18.4, API 0.116.12+1.21.1 and JDK 21. The
+  1.21.10 anchor joined a stock server, but registry reflection collapsed
+  the stats to one unknown key. The first two responses were discarded
+  during the three-second identity wait. SHA-512
+  `88387baf3d6096f27788d231aa9cbc964d926fdcad1f0f3b40065b6f51bee0051e54a51f47f1a9b35bd52ed27b6fd062a7ba446d8dcbb117a1a91f7af5fe48d1`.
+
+Use isolated data directories even for startup. The client normally imports
+and writes shared per-user data on initialization. Never point a smoke test
+at a real profile. The separate input mod presses the jump key for one tick
+and stops the client. The server grants Stone Age and gives an oak log.
+Check all four JSON files, the server command and both logs. A stock client
+connection alone cannot verify tracking.

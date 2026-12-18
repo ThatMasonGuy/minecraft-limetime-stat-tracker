@@ -1,5 +1,11 @@
 # Lifetime Stat Tracker TODO
 
+### Exercise packaged Fabric gameplay on isolated loopback servers
+
+Recorded the 2.8.3 baseline in gradle/neoforge-porting.md. Fabric 26.4 passed including a fresh client reconnect and vanilla login. Real 1.21.1 play against a stock server exposed collapsed stat keys despite a successful build.
+
+Next step at this checkpoint is to repair intermediary lookups and recheck the same 1.21.1 game before sharing sources.
+
 Modrinth listing copy: use the page’s existing compatibility list and Versions tab instead of duplicating them. The description links to GitHub for version requests and feature suggestions.
 
 Icon checkpoint (2026-12-16): Record the shipped plain-type icon assets as the source for Modrinth project icons. Existing mod files and galleries are unchanged.
