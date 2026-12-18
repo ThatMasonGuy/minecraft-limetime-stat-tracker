@@ -39,3 +39,20 @@ at a real profile. The separate input mod presses the jump key for one tick
 and stops the client. The server grants Stone Age and gives an oak log.
 Check all four JSON files, the server command and both logs. A stock client
 connection alone cannot verify tracking.
+
+## Mapping regression
+
+On 1.x the packaged Fabric jar runs in intermediary names. Resolve
+Registry.getKey(Object) through the public interface with method_10221 as
+the intermediary alias. General reflection on implementation names lost
+the type and value. Resolve the two advancement key shapes, storage source,
+server directory and operator identities in both namespaces too. Do not
+infer the meaning of old unknown values or rewrite profiles on upgrade.
+Read the integrated seed from the overworld because WorldData no longer
+exposes worldGenOptions on 26.2.
+
+On the 1.21.1 vanilla server the corrected jar counted one jump and one
+Stone Age, excluded the real recipe unlocks, held the total at one on
+reconnect and reported a high-water skip. The 1.20 Fabric pair passed
+the same positive and negative checks with a named identity. The harness
+also compares the independent server save with the four client files.

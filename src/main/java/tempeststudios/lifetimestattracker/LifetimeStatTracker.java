@@ -127,11 +127,8 @@ public class LifetimeStatTracker implements DedicatedServerModInitializer {
 
     private static IdValue currentWorldId(MinecraftServer server) {
         try {
-            java.lang.reflect.Field storageSourceField = MinecraftServer.class.getDeclaredField("storageSource");
-            storageSourceField.setAccessible(true);
-            Object storageSource = storageSourceField.get(server);
-            Object levelId = storageSource.getClass().getMethod("getLevelId").invoke(storageSource);
-            if (levelId instanceof String id && !id.isBlank()) {
+            String id = ServerPathCompat.levelId(server);
+            if (id != null && !id.isBlank()) {
                 return new IdValue(id, "storageSource.levelId");
             }
         } catch (Throwable ignored) {

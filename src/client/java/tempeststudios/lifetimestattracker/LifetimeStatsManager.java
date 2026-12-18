@@ -106,6 +106,11 @@ public class LifetimeStatsManager {
     private int lastNonAdditiveUpdates = 0;
     private int lastHighWaterSkips = 0;
 
+    // A server may send only dirty keys once. Hold their absolute values
+    // until the v2/v1 identity or the unmodded fallback selects a handle.
+    private final Map<String, Long> pendingStats = new HashMap<>();
+    private final Set<String> pendingAdvancements = new HashSet<>();
+
     private boolean initialized = false;
     private Path activeDataDir = null;
 
@@ -149,6 +154,8 @@ public class LifetimeStatsManager {
     }
 
     public void onJoin() {
+        pendingStats.clear();
+        pendingAdvancements.clear();
         ensureStorageNamespaceLoaded();
         serverWorldId = null;
         serverWorldDisplayName = null;
@@ -173,6 +180,9 @@ public class LifetimeStatsManager {
     }
 
     public void expireDisconnectGrace() {
+        if (waitingForServerWorldIdentity && System.currentTimeMillis() >= serverIdentityFallbackAtMs) {
+            flushPending();
+        }
         if (disconnectGraceUntilMs > 0L && System.currentTimeMillis() > disconnectGraceUntilMs) {
             disconnectGraceUntilMs = 0L;
             lastKnownHandle = "unknown";
@@ -192,6 +202,7 @@ public class LifetimeStatsManager {
         serverIdentityFallbackAtMs = 0L;
         currentHandle = computeHandle();
         reconcilePreIdentityAggregate(currentHandle);
+        flushPending();
         waitingForFirstStatsPacket = true;
         System.out.println("[LifetimeStatTracker] Server world identity received: "
                 + serverWorldId + " (handle=" + currentHandle + ")");
@@ -234,6 +245,16 @@ public class LifetimeStatsManager {
     // Stats packet handling
     // ─────────────────────────────────────────────────────────────
 
+    private void flushPending() {
+        if (pendingStats.isEmpty() && pendingAdvancements.isEmpty()) return;
+        String handle = computeHandle();
+        if (!isValidHandle(handle)) return;
+        if (!pendingStats.isEmpty()) recordSnapshot(handle, pendingStats);
+        pendingStats.clear();
+        for (String id : pendingAdvancements) onAdvancementEarned(id);
+        pendingAdvancements.clear();
+    }
+
     public void onStatsPacket(Object2IntMap<Stat<?>> packetStats) {
         if (!initialized)
             init();
@@ -243,14 +264,17 @@ public class LifetimeStatsManager {
 
         // Skip invalid handles (happens when joining before server is ready)
         if (handle.equals("unknown") || handle.contains("ResourceKey[")) {
-            System.out.println("[LifetimeStatTracker] Skipping stats packet for invalid handle: " + handle);
+            if (waitingForServerWorldIdentity) pendingStats.putAll(toSnapshot(packetStats));
             return;
         }
 
+        flushPending();
+        recordSnapshot(handle, toSnapshot(packetStats));
+    }
+
+    private void recordSnapshot(String handle, Map<String, Long> packetSnapshot) {
         currentHandle = handle;
         lastKnownHandle = handle;
-
-        Map<String, Long> packetSnapshot = toSnapshot(packetStats);
 
         if (packetSnapshot.isEmpty()) {
             System.out.println("[LifetimeStatTracker] Stats packet received but snapshot=0 (handle=" + handle + ")");
@@ -404,6 +428,7 @@ public class LifetimeStatsManager {
 
         String handle = computeHandle();
         if (handle.equals("unknown") || handle.contains("ResourceKey[")) {
+            if (waitingForServerWorldIdentity) pendingAdvancements.add(advancementId);
             return;
         }
 
@@ -943,11 +968,8 @@ public class LifetimeStatsManager {
 
     private static String integratedLevelId(MinecraftServer server) {
         try {
-            java.lang.reflect.Field storageSourceField = MinecraftServer.class.getDeclaredField("storageSource");
-            storageSourceField.setAccessible(true);
-            Object storageSource = storageSourceField.get(server);
-            Object levelId = storageSource.getClass().getMethod("getLevelId").invoke(storageSource);
-            if (levelId instanceof String id && !id.isBlank()) {
+            String id = ServerPathCompat.levelId(server);
+            if (id != null && !id.isBlank()) {
                 return id;
             }
         } catch (Throwable ignored) {
@@ -965,12 +987,7 @@ public class LifetimeStatsManager {
 
     private static Long integratedSeed(MinecraftServer server) {
         try {
-            Object worldData = server.getWorldData();
-            Object worldGenOptions = worldData.getClass().getMethod("worldGenOptions").invoke(worldData);
-            Object seed = worldGenOptions.getClass().getMethod("seed").invoke(worldGenOptions);
-            if (seed instanceof Long value) {
-                return value;
-            }
+            return server.overworld().getSeed();
         } catch (Throwable ignored) {
         }
         return null;

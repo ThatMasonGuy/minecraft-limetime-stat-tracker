@@ -4,6 +4,8 @@ All notable project changes will be documented here.
 
 ## Unreleased
 
+- Preserve real stat keys and early updates on remapped Fabric. Started 2.9.0. All five builds passed. Verified the 1.21.1 stock-server regression and 1.20 installed pair against independent server saves. A concurrent rebuild invalidated an extra paired test as expected when its source SHA-512 changed. Keep release artifacts immutable during runs.
+
 - Exercise packaged Fabric gameplay on isolated loopback servers. Recorded the 2.8.3 baseline in gradle/neoforge-porting.md. Fabric 26.4 passed including a fresh client reconnect and vanilla login. Real 1.21.1 play against a stock server exposed collapsed stat keys despite a successful build.
 
 - Replace redundant version and download footers in Modrinth descriptions with a GitHub issue link for missing versions and feature requests.

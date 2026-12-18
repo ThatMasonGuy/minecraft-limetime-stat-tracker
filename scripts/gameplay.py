@@ -161,6 +161,9 @@ def launch(folder, game, side, loader, port, jar, eula):
 
 def check_data(folder, world):
     [profile] = (folder / "data").glob("*/*/profiles/*/totals.json")
+    if profile.parent.name != f"uuid-{PLAYER}":
+        raise RuntimeError(f"Wrong profile {profile.parent}")
+
     def read(name):
         return json.loads((profile.parent / f"{name}.json").read_bytes())
     totals, snapshots = read("totals"), read("snapshots")
@@ -172,6 +175,17 @@ def check_data(folder, world):
             or any(k.endswith((":time_since_death", ":time_since_rest")) for k in totals)):
         raise RuntimeError(f"Unexpected tracking results in {profile} ({key}, jumps={totals.get(JUMP)})")
     return key
+
+
+def verify_server_save(folder):
+    # Compare to the independent vanilla save, including an actual unlocked recipe.
+    world = folder / "server/lstworld"
+    [stats] = world.glob(f"**/stats/{PLAYER}.json")
+    [adv] = world.glob(f"**/advancements/{PLAYER}.json")
+    earned = json.loads(adv.read_bytes())
+    if (json.loads(stats.read_bytes())["stats"]["minecraft:custom"].get("minecraft:jump") != 1
+            or not earned[ADV]["done"] or not any("recipes/" in k and v["done"] for k, v in earned.items())):
+        raise RuntimeError(f"Expected one jump, Stone Age and a recipe in {world}")
 
 
 def exercise(folder, game, jar, eula, loader="fabric", vanilla=False, restart=False, stock=False):
@@ -212,6 +226,7 @@ def exercise(folder, game, jar, eula, loader="fabric", vanilla=False, restart=Fa
                 print(game, "reconnect" if attempt else "jump", key, flush=True)
             wait_for(server, log, NAME + " left the game", 30, start)
     check_data(folder, world)
+    verify_server_save(folder)
     print(game, "LST_GAMEPLAY_PASS", world, flush=True)
 
 

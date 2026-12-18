@@ -51,7 +51,8 @@ public final class ServerPermissionCompat {
     public static boolean isOp(MinecraftServer server, ServerPlayer player) {
         Object playerList = server.getPlayerList();
         return isOp(playerList, invoke(player, "nameAndId"))
-                || isOp(playerList, invoke(player, "getGameProfile"));
+                || isOp(playerList, invoke(player, "method_72498"))
+                || isOp(playerList, player.getGameProfile());
     }
 
     private static boolean isOp(Object playerList, Object identity) {
@@ -73,7 +74,7 @@ public final class ServerPermissionCompat {
 
     private static Method findIsOp(Class<?> playerListClass, Class<?> identityClass) {
         for (Method method : playerListClass.getMethods()) {
-            if (method.getName().equals("isOp")
+            if ((method.getName().equals("isOp") || method.getName().equals("method_14569"))
                     && method.getParameterCount() == 1
                     && method.getParameterTypes()[0].isAssignableFrom(identityClass)) {
                 return method;

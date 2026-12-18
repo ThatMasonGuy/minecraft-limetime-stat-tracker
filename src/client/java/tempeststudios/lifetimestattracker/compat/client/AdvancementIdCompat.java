@@ -13,6 +13,9 @@ public final class AdvancementIdCompat {
         if (id == null) {
             id = invokeNoArg(advancementKey, "getId");
         }
+        // Intermediary names of AdvancementHolder.id and legacy Advancement.getId.
+        if (id == null) id = invokeNoArg(advancementKey, "comp_1919");
+        if (id == null) id = invokeNoArg(advancementKey, "method_688");
         return id != null ? id.toString() : advancementKey.toString();
     }
 

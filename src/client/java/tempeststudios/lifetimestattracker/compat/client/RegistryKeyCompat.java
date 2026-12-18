@@ -1,42 +1,34 @@
 package tempeststudios.lifetimestattracker.compat.client;
 
+import net.minecraft.core.Registry;
 import java.lang.reflect.Method;
 
 public final class RegistryKeyCompat {
-    private RegistryKeyCompat() {
+    // Resolve once against the public interface. The return descriptor changes
+    // at 1.21.11 and Fabric production uses intermediary method names.
+    private static final Method GET_KEY = lookup();
+
+    private RegistryKeyCompat() {}
+
+    private static Method lookup() {
+        try {
+            try {
+                return Registry.class.getMethod("getKey", Object.class);
+            } catch (NoSuchMethodException intermediary) {
+                return Registry.class.getMethod("method_10221", Object.class);
+            }
+        } catch (ReflectiveOperationException e) {
+            throw new IllegalStateException("Unsupported registry lookup", e);
+        }
     }
 
     public static String keyString(Object registry, Object value, String fallback) {
-        Object key = invokeRegistryMethod(registry, "getKey", value);
-        if (key == null) {
-            key = invokeRegistryMethod(registry, "getId", value);
-        }
-        return key != null ? key.toString() : fallback;
-    }
-
-    private static Object invokeRegistryMethod(Object registry, String methodName, Object value) {
-        if (registry == null || value == null) {
-            return null;
-        }
-
+        if (registry == null || value == null) return fallback;
         try {
-            Method method = findOneArgMethod(registry.getClass(), methodName);
-            if (method == null) {
-                return null;
-            }
-            method.setAccessible(true);
-            return method.invoke(registry, value);
-        } catch (Throwable ignored) {
-            return null;
+            Object key = GET_KEY.invoke(registry, value);
+            return key != null ? key.toString() : fallback;
+        } catch (ReflectiveOperationException e) {
+            throw new IllegalStateException("Cannot read registry key", e);
         }
-    }
-
-    private static Method findOneArgMethod(Class<?> type, String methodName) {
-        for (Method method : type.getMethods()) {
-            if (method.getName().equals(methodName) && method.getParameterCount() == 1) {
-                return method;
-            }
-        }
-        return null;
     }
 }
