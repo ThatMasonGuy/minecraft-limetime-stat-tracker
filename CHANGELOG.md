@@ -4,6 +4,8 @@ All notable project changes will be documented here.
 
 ## Unreleased
 
+- Account for the missing CurseForge snapshot label without dropping stable games. Hosted preflight 50255071319 found no CurseForge mod category for 26.3-snapshot-1. The public Modrinth catalog lists it. Keep this tested version on Modrinth and omit only that absent label from the CurseForge request. Report the omission, fail on any other missing version and check Modrinth labels before building. All 11 offline tests passed.
+
 - Enable three Fabric and two NeoForge profiles after installed gameplay passes. Recorded 27 Fabric checks including 26.3-snapshot-1 and 24 NeoForge checks. Fabric 26.3 exited once with Windows code 0xC0000005 before periodic save and then passed a fresh eight-game run on identical bytes. NeoForge passed the shared packet change on 1.20.2–1.20.5, 1.21.1 and 26.4.1. buildAllVersions, both NeoForge release builds, ten offline tests and a full legacy NeoForge release plan passed. The historical digest table is never accepted in place of fresh workflow evidence.
 
 - Separate supported builds and installed gameplay from guarded store delivery. Push and PR jobs select supported builds only and run offline tests. Manual candidate checks accept exact games and side filters. The dry-run-first workflow distributes identical jars to small game batches and collects validated artifacts before either store. YAML parsing, selector probes, git diff --check and all nine publisher tests passed locally. The hosted rehearsal remains required.

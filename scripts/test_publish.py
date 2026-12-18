@@ -72,6 +72,20 @@ class ReleaseTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 publish.curseforge_ids(invalid, GAMES, publish.LOADERS)
 
+    def test_only_known_absent_snapshot_may_be_omitted(self):
+        snapshot = "26.3-snapshot-1"
+        items = [dict(name=k, id=str(v), gameVersionTypeID=40) for k, v in IDS.items()]
+        ids = publish.curseforge_ids(items, GAMES + [snapshot], publish.LOADERS)
+        data = make_plan("fabric")["metadata"]
+        data["game_versions"].append(snapshot)
+        cf = publish.curseforge_metadata(data, ids, 306612, FAB)
+        self.assertEqual(data["game_versions"][-1], snapshot)
+        self.assertEqual(cf["gameVersions"], [IDS[k] for k in [*GAMES, "Fabric", "Client", "Server"]])
+        ids[snapshot] = 105
+        self.assertIn(105, publish.curseforge_metadata(data, ids, 306612, FAB)["gameVersions"])
+        with self.assertRaises(ValueError):
+            publish.curseforge_ids(items, GAMES + ["26.4.1"], publish.LOADERS)
+
     def test_stores_and_multipart(self):
         for loader in publish.LOADERS:
             row = make_plan(loader)
