@@ -42,7 +42,8 @@ game jars, libraries, assets, Fabric Meta profiles and Maven checksums,
 or installs the pinned NeoForge server and client into the isolated cache.
 It verifies each runtime Java major. The batch runs on ephemeral loopback
 ports with offline test accounts. Both JVMs have isolated user.home,
-APPDATA, HOME and XDG_DATA_HOME. Separate clients share only the disposable
+APPDATA, HOME and XDG_DATA_HOME. Each process also has a private OS temp
+folder and LWJGL extraction path to prevent concurrent native library writes. Separate clients share only the disposable
 profile within their test. World directories and launch arguments stay
 inside the test workspace. Game installs are reusable. Close clients and
 servers before clearing any disposable run directories.

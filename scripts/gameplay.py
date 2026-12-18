@@ -169,10 +169,17 @@ def launch(folder, game, side, loader, port, jar, eula):
     (folder / "launch.args").write_text("\n".join('"' + str(x).replace("\\", "\\\\") + '"' for x in args))
     env = {k: v for k, v in os.environ.items()
            if k not in ("JAVA_TOOL_OPTIONS", "_JAVA_OPTIONS", "JDK_JAVA_OPTIONS", "CLASSPATH")}
-    env.update(APPDATA=str(home), XDG_DATA_HOME=str(home), HOME=str(home))
+    # Parallel clients may unpack different builds of the same native library.
+    # Give every game JVM its own extraction path, including on shared CI workers.
+    temp = folder / "tmp"
+    natives = temp / "natives"
+    natives.mkdir(parents=True)
+    env.update(APPDATA=str(home), XDG_DATA_HOME=str(home), HOME=str(home),
+               XDG_CACHE_HOME=str(temp), TMP=str(temp), TEMP=str(temp), TMPDIR=str(temp))
     log = folder / "console.log"
     with log.open("wb") as output:
         process = subprocess.Popen([java_for(game), "-Xmx2G", "-XX:ActiveProcessorCount=4", f"-Duser.home={home}",
+                                    f"-Djava.io.tmpdir={temp}", f"-Dorg.lwjgl.system.SharedLibraryExtractPath={natives}",
                                     "-Dlst.input=true", *(args if side == "server" else ["@launch.args"])], cwd=folder, stdin=subprocess.PIPE,
                                    stdout=output, stderr=subprocess.STDOUT, env=env)
         try:
