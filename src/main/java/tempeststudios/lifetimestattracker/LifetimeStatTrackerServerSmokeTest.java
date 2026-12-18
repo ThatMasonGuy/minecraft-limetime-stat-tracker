@@ -39,7 +39,7 @@ public final class LifetimeStatTrackerServerSmokeTest {
         }
 
         complete = true;
-        String identitySummary = LifetimeStatTracker.smokeWorldIdentitySummary(server);
+        String identitySummary = ServerTracker.smokeWorldIdentitySummary(server);
         String expectedWorld = System.getProperty("lifetimestattracker.smokeExpectedWorld");
         if (expectedWorld != null && (!identitySummary.contains("worldId=" + expectedWorld + " ")
                 || !identitySummary.contains("displayName=" + expectedWorld + " "))) {

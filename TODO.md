@@ -1,5 +1,11 @@
 # Lifetime Stat Tracker TODO
 
+### Share tracking, identity and commands across loader boundaries
+
+Fabric buildAllVersions passed all five profiles. A production 1.21.1 pair passed identity, jump, advancement filtering and JSON checks. Chat showed both /lst current and /lifetimestats. Shared sources have no loader imports.
+
+Next step at this checkpoint is to prove a standalone NeoForge 1.21.1 candidate before expanding.
+
 ### Preserve real stat keys and early updates on remapped Fabric
 
 Started 2.9.0. All five builds passed. Verified the 1.21.1 stock-server regression and 1.20 installed pair against independent server saves. A concurrent rebuild invalidated an extra paired test as expected when its source SHA-512 changed. Keep release artifacts immutable during runs.

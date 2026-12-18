@@ -22,6 +22,9 @@ public abstract class ClientInput {
             key.getClass().getMethod("setDown", boolean.class).invoke(key, true);
             Files.createFile(Path.of("release"));
             System.out.println("LST_INPUT_JUMP");
+            Object listener = getClass().getMethod("getConnection").invoke(this);
+            listener.getClass().getMethod("sendCommand", String.class).invoke(listener, "lst current");
+            listener.getClass().getMethod("sendCommand", String.class).invoke(listener, "lifetimestats");
         } else if (Files.deleteIfExists(Path.of("release"))) {
             Object options = getClass().getField("options").get(this);
             Object key = options.getClass().getField("keyJump").get(options);

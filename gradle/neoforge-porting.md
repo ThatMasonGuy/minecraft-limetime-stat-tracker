@@ -56,3 +56,22 @@ Stone Age, excluded the real recipe unlocks, held the total at one on
 reconnect and reported a high-water skip. The 1.20 Fabric pair passed
 the same positive and negative checks with a named identity. The harness
 also compares the independent server save with the four client files.
+
+## Shared sources
+
+Both builds compile `src/common/java` and `src/commonClient/java`.
+ServerTracker owns the console command, permission guard, storage identity,
+join, request and delayed sends. The loader supplies a transport and predicate.
+ClientTracker builds one Brigadier tree for both aliases and accepts feedback
+and identity request callbacks. LifetimeStatsManager retains the existing
+package, public accessors, profile layout, instance namespace and migration
+rules. Pass the actual game and config directories before first access.
+The two vanilla mixins remain client-only. Fabric callbacks stay in
+`src/main`, `src/client` and the version-selected payload adapters.
+
+Keep server startup free of references to the client manager. When changing
+a source shared by the loaders, build both and repeat the paired gameplay
+checks. Use a fixed artifact directory throughout a test. Rebuilding to
+the same file between server launch and client staging tripped the SHA-512
+gate in a local negative control. Repeating from an immutable copy passed
+1.21.1 gameplay and a separate stock login.

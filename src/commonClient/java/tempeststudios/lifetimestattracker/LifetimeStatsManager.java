@@ -4,7 +4,6 @@ import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.reflect.TypeToken;
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
-import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.User;
 import net.minecraft.client.multiplayer.ServerData;
@@ -138,6 +137,15 @@ public class LifetimeStatsManager {
     // ─────────────────────────────────────────────────────────────
     // Initialization
     // ─────────────────────────────────────────────────────────────
+
+    private static Path gameDirectory = Path.of(".");
+    private static Path configDirectory = gameDirectory.resolve("config");
+
+    public void init(Path gameDir, Path configDir) {
+        gameDirectory = gameDir;
+        configDirectory = configDir;
+        init();
+    }
 
     public void init() {
         if (initialized)
@@ -1069,7 +1077,7 @@ public class LifetimeStatsManager {
     }
 
     private Path getLegacyModDir() {
-        return FabricLoader.getInstance().getConfigDir().resolve(MOD_FOLDER);
+        return configDirectory.resolve(MOD_FOLDER);
     }
 
     private static Path resolveNamespacedDataDir() {
@@ -1088,7 +1096,7 @@ public class LifetimeStatsManager {
 
     private static String currentInstanceNamespace() {
         try {
-            Path gameDir = FabricLoader.getInstance().getGameDir().toAbsolutePath().normalize();
+            Path gameDir = gameDirectory.toAbsolutePath().normalize();
             Path fileName = gameDir.getFileName();
             String label = sanitizeNamespacePart(fileName != null ? fileName.toString() : "instance",
                     DEFAULT_INSTANCE_NAMESPACE);

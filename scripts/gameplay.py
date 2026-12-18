@@ -25,7 +25,8 @@ def probe(folder, game, intermediary, mixin):
     source = (ROOT / "scripts/probe/ClientInput.java").read_text()
     if intermediary:
         for field, mapped in {"net.minecraft.client.Minecraft": "net.minecraft.class_310", "tick": "method_1574",
-                              "stop": "method_1592", "options": "field_1690", "keyJump": "field_1903",
+                              "stop": "method_1592", "getConnection": "method_1562", "sendCommand": "method_45730",
+                              "options": "field_1690", "keyJump": "field_1903",
                               "setDown": "method_23481"}.items():
             source = source.replace(f'"{field}"', f'"{mapped}"')
     (folder / "ClientInput.java").write_text(source)
@@ -220,6 +221,8 @@ def exercise(folder, game, jar, eula, loader="fabric", vanilla=False, restart=Fa
                     send(server, f"give {NAME} minecraft:oak_log")
                     (client / "jump").touch()
                     wait_for(p, out, "LST_INPUT_JUMP", 10)
+                    wait_for(p, out, "Current World Handle: server:", 10)
+                    wait_for(p, out, "Lifetime Stats", 10)
                 wait_for(p, out, "Requested stats (periodic)", 35)
                 time.sleep(2)
                 key = check_data(folder, world)
