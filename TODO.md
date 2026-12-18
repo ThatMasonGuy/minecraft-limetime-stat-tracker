@@ -1,5 +1,11 @@
 # Lifetime Stat Tracker TODO
 
+### Validate complete gameplay evidence before planning either store
+
+Added a shared Python planner for both loaders and both stores. It rechecks every packaged file, class version, metadata, client and server log, game list and digest. Recovery requires a completed manual main run, successful validation and matching listed Modrinth file. Nine offline tests, a Modrinth preflight without credentials and jar inspection across all five candidates passed. Store project IDs were checked against the actual listings.
+
+Next step at this checkpoint is to wire the planner into manual workflows and activate only proven profiles.
+
 ### Exercise packaged Fabric jars and fix production networking across API changes
 
 Replaced embedded launch hooks and the old Loom-only smoke project with installed client/server gameplay. Trial profiles combine 1.20.5 through 1.21.11 and all retained 26.x games. buildValidationVersions and both NeoForge candidate builds passed. Both pre-change NeoForge gameplay sweeps passed (3 + 21). Fabric 1.20, 1.20.1, 1.20.5 and 1.20.6 passed after fixing the inherited classpath, stat request and server context. No new groups enabled yet. The old upload task is retired pending the shared publisher.

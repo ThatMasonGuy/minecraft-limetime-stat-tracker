@@ -42,5 +42,9 @@ replay_*.log
 *.hprof
 *.jfr
 
+__pycache__/
+/release-report/
+/validated/
+
 # .env
 .env

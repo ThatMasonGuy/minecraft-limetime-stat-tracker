@@ -38,6 +38,11 @@ def profile(selector, release=False):
     return "fabric", {game: fabric(game)["loader_version"] for game in games}, output / f"{name}-fabric-mc{selector}-{version}.jar"
 
 
+def batches(games, size=4):
+    games = list(games)
+    return [games[i:i + size] for i in range(0, len(games), size)]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("selector")
@@ -45,6 +50,7 @@ def main():
     parser.add_argument("--installed", action="store_true", help="Reuse already prepared local game files")
     parser.add_argument("--side", choices=["client", "server"])
     parser.add_argument("--games", nargs="+")
+    parser.add_argument("--batch", type=int, help="Zero-based release worker. All batches required before upload.")
     parser.add_argument("--jobs", type=int, default=1)
     parser.add_argument("--eula", type=Path, default=os.environ.get("LST_EULA"), required="LST_EULA" not in os.environ)
     args = parser.parse_args()
@@ -55,10 +61,14 @@ def main():
         parser.error("Choose distinct games from the selected profile")
     if args.release and (args.games or args.installed or args.side):
         parser.error("Release checks require a verified installation and all games")
+    if args.batch is not None:
+        if not args.release or args.batch not in range(len(batches(pins))):
+            parser.error("Invalid release batch")
+        games = batches(pins)[args.batch]
     digest = sha(jar)
     evidence = ROOT / "build/smoke-logs" / selector
     evidence.mkdir(parents=True, exist_ok=True)
-    report = evidence / "report.json"
+    report = evidence / ("report.json" if args.batch is None else f"report-{args.batch}.json")
     if args.side or args.games:
         evidence = evidence / "focused"
         evidence.mkdir(exist_ok=True)
@@ -101,7 +111,8 @@ def main():
 
     with ThreadPoolExecutor(max_workers=args.jobs) as pool:
         results = list(pool.map(check, games))
-    payload = dict(profile=selector, loader=loader, file=jar.name, sha512=digest, checks=results)
+    payload = dict(profile=selector, loader=loader, file=jar.name, sha512=digest, checks=results,
+                   release=args.release, batch=args.batch)
     (run / "report.json").write_text(json.dumps(payload, indent=2) + "\n")
     if sha(jar) != digest or not all(row["passed"] for row in results):
         raise SystemExit(1)

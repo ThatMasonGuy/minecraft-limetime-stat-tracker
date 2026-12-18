@@ -1,0 +1,181 @@
+"""Run with python -B -m unittest discover -s scripts. No live stores or Gradle needed."""
+
+import contextlib
+import hashlib
+import json
+import os
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+
+import evidence
+import publish
+from runtime import fabric
+
+CONFIG = publish.properties("gradle.properties")
+FAB = CONFIG["supported_minecraft_version_profiles"].split(",")[0]
+NEO = "neoforge-1.20.2-1.20.4"
+GAMES = ["1.20.2", "1.20.3", "1.20.4"]
+IDS = {name: i + 1 for i, name in enumerate([*GAMES, "Fabric", "NeoForge", "Client", "Server"])}
+HASH = hashlib.sha512(b"jar").hexdigest()
+
+
+def sample(loader):
+    return {"loader": loader, "profile_id": FAB if loader == "fabric" else NEO,
+            "modrinth_game_versions": ",".join(GAMES)}
+
+
+def make_plan(loader):
+    with patch.object(publish, "artifact", return_value=(loader + ".jar", HASH, b"jar")):
+        return publish.plan(CONFIG, sample(loader), Path("build"), "release", "listed")[0]
+
+
+class ReleaseTests(unittest.TestCase):
+    def test_selection(self):
+        current = publish.profiles(CONFIG, "")
+        self.assertEqual(set(publish.profiles(CONFIG, "fabric")),
+                         set(CONFIG["supported_minecraft_version_profiles"].split(",")))
+        if NEO in current:
+            self.assertEqual(list(publish.profiles(CONFIG, f"{FAB}, {NEO}")), [FAB, NEO])
+            self.assertEqual(set(publish.profiles(CONFIG, "neoforge")),
+                             {pid for pid, row in current.items() if row["loader"] == "neoforge"})
+        for bad in ["unknown", FAB + ",", FAB + "," + FAB, "fabric," + NEO, "neoforge-unknown"]:
+            with self.assertRaises(ValueError):
+                publish.profiles(CONFIG, bad)
+        with self.assertRaises(ValueError):
+            publish.profiles(dict(CONFIG, candidate_minecraft_version_profiles=FAB), FAB)
+
+    def test_catalog(self):
+        items = [dict(name=k, id=str(v), gameVersionTypeID=40) for k, v in IDS.items()]
+        items.append(dict(name=GAMES[0], id=234, gameVersionTypeID=615))
+        self.assertEqual(publish.curseforge_ids(items, GAMES, publish.LOADERS), IDS)
+        for invalid in [items[1:], items + [items[0]]]:
+            with self.assertRaises(ValueError):
+                publish.curseforge_ids(invalid, GAMES, publish.LOADERS)
+
+    def test_stores_and_multipart(self):
+        for loader in publish.LOADERS:
+            row = make_plan(loader)
+            data = row["metadata"]
+            self.assertEqual(data["project_id"], "rJCvFZKh")
+            self.assertIn(loader, data["version_number"])
+            self.assertEqual(data["loaders"], [loader])
+            self.assertEqual(data["game_versions"], GAMES)
+            cf = publish.curseforge_metadata(data, IDS, CONFIG["curseforge_fabric_api_project_id"], row["profile_id"])
+            self.assertEqual(cf["gameVersions"], [IDS[k] for k in [*GAMES, publish.LOADERS[loader], "Client", "Server"]])
+            self.assertEqual(cf["changelog"], data["changelog"])
+            if loader == "fabric":
+                self.assertEqual(data["dependencies"], [dict(project_id="P7dR8mSH", dependency_type="required")])
+                self.assertEqual(cf["relations"]["projects"], [dict(projectID=306612, slug="fabric-api",
+                                                                   type="requiredDependency")])
+            else:
+                self.assertEqual(data["dependencies"], [])
+                self.assertNotIn("relations", cf)
+            content, body = publish.multipart("metadata", cf, row["file"], b"bytes")
+            self.assertIn("multipart/form-data", content)
+            self.assertIn(b'name="metadata"', body)
+            self.assertIn(b"\r\nbytes\r\n", body)
+
+    @patch("publish.request")
+    def test_dry_run(self, request):
+        jars = []
+        for loader in publish.LOADERS:
+            row = make_plan(loader)
+            jars.append((row["profile_id"], row["metadata"], row["file"], b"jar"))
+        with tempfile.TemporaryDirectory() as temp, contextlib.chdir(temp):
+            publish.deliver(CONFIG, jars, ["modrinth", "curseforge"], IDS, False)
+            outputs = list(Path("release-report").glob("*.json"))
+            self.assertEqual(len(outputs), 4)
+            for file in outputs:
+                data = json.loads(file.read_bytes())
+                self.assertEqual(data["sha512"], HASH)
+                self.assertIn(data["file"], ["neoforge.jar", "fabric.jar"])
+                if file.name.startswith("curseforge"):
+                    self.assertEqual(data["path"], "/api/projects/1866989/upload-file")
+        request.assert_not_called()
+
+    @patch("publish.request")
+    def test_prevalidate_everything(self, request):
+        with tempfile.TemporaryDirectory() as temp, contextlib.chdir(temp):
+            jars = [(FAB, dict(loaders=["fabric"], game_versions=["unknown"]), "x.jar", b"data")]
+            with self.assertRaises(KeyError):
+                publish.deliver(CONFIG, jars, ["modrinth", "curseforge"], IDS, True)
+        request.assert_not_called()
+
+    def test_changed_plan_and_missing_upload(self):
+        selection = {FAB: sample("fabric"), NEO: sample("neoforge")}
+        with tempfile.TemporaryDirectory() as temp, patch.object(publish, "artifact", return_value=("a.jar", HASH, b"jar")):
+            root = Path(temp)
+            for key, rec in selection.items():
+                plan, _ = publish.plan(CONFIG, rec, root, "release", "listed")
+                path = root / f"validated-{key}/modrinth/upload-plan.json"
+                path.parent.mkdir(parents=True)
+                path.write_text(json.dumps([plan]))
+            self.assertEqual(len(publish.validated(CONFIG, selection, root, "release", "listed")), 2)
+            plan["metadata"]["loaders"] = ["fabric"]
+            path.write_text(json.dumps([plan]))
+            with self.assertRaises(ValueError):
+                publish.validated(CONFIG, selection, root, "release", "listed")
+            path.unlink()
+            with self.assertRaises(FileNotFoundError):
+                publish.validated(CONFIG, selection, root, "release", "listed")
+
+    @patch("publish.request")
+    def test_missing_curseforge_only(self, request):
+        row = make_plan("neoforge")
+        listed = dict(row["metadata"], id="example", status="listed",
+                      files=[dict(primary=True, filename=row["file"], hashes={"sha512": HASH})])
+        jars = [(NEO, row["metadata"], row["file"], b"jar")]
+        request.return_value = [listed]
+        publish.check_listed(CONFIG, jars)
+        request.assert_called_once_with("modrinth", "/v2/project/rJCvFZKh/version", public=True)
+        listed["files"][0]["hashes"]["sha512"] = "wrong"
+        with self.assertRaises(ValueError):
+            publish.check_listed(CONFIG, jars)
+        with tempfile.TemporaryDirectory() as temp, contextlib.chdir(temp):
+            publish.deliver(CONFIG, jars, ["curseforge"], IDS, False)
+            self.assertEqual([p.name for p in Path("release-report").iterdir()], [f"curseforge-{NEO}.json"])
+
+    @patch.dict(os.environ, GITHUB_REPOSITORY="org/project")
+    @patch("publish.subprocess.check_output")
+    def test_recovery_provenance(self, command):
+        run = dict(path=".github/workflows/modrinth-publish.yml", event="workflow_dispatch", head_branch="main",
+                   head_repository={"full_name": "org/project"}, status="completed", conclusion="failure", head_sha="abc")
+        jobs = dict(jobs=[dict(name=f"validate ({NEO})", conclusion="success")])
+        for selected, changes, passed in [([NEO], "", True), ([NEO, FAB], "", False), ([NEO], "src/Code.java", False)]:
+            command.side_effect = [json.dumps(run), changes, json.dumps(jobs)]
+            if passed:
+                publish.check_source("12", selected)
+            else:
+                with self.assertRaises(ValueError):
+                    publish.check_source("12", selected)
+
+    def test_incomplete_or_tampered_gameplay(self):
+        game = GAMES[0]
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            folder = root / "smoke-logs" / NEO
+            folder.mkdir(parents=True)
+            pins = {game: "20.2.93"}
+            row = dict(game=game, java=int(fabric(game)["java_version"]), passed=True, pin=pins[game], probe=HASH)
+            for side, markers in evidence.MARKERS.items():
+                raw = "\n".join(markers).encode()
+                (folder / f"{game}-{side}.log").write_bytes(raw)
+                row[side] = hashlib.sha512(raw).hexdigest()
+            report = dict(checks=[row], profile=NEO, loader="neoforge", file="a.jar", sha512=HASH, release=True, batch=0)
+            def check():
+                evidence.check_logs(root, NEO, "neoforge", "a.jar", HASH, pins)
+            with self.assertRaises(ValueError):
+                check()
+            path = folder / "report-0.json"
+            path.write_text(json.dumps(report))
+            check()
+            for key, value in [("release", False), ("sha512", "bad"), ("checks", [])]:
+                path.write_text(json.dumps(dict(report, **{key: value})))
+                with self.assertRaises(ValueError):
+                    check()
+            path.write_text(json.dumps(report))
+            (folder / f"{game}-client.log").write_text("edited")
+            with self.assertRaises(ValueError):
+                check()
