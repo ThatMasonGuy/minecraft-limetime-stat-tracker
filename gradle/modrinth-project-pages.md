@@ -92,7 +92,9 @@ Realms cannot reliably expose their internal world identity to the client. In
 that case, Lifetime Stat Tracker uses a safe aggregate server entry.
 
 For accurate per-world tracking on servers with resets, multiple worlds, or
-proxy routing, install the mod on the server as well. Players without the mod can still join.
+proxy routing, install the mod on the server as well. Players without the mod normally can join. On
+NeoForge 26.4 and 26.4.1 beta servers we saw vanilla login errors after a
+modded player joined. Tracking also works on a client with a vanilla server.
 
 ## Feedback and feature requests
 

@@ -25,8 +25,10 @@ at rehearsal. The same file there targets the seven stable games.
 
 - Install the tracker on the client. The dedicated server entry point is
   optional and identifies worlds. It stores no client history. Vanilla
-  players can connect without receiving tracker packets. A client on a
-  stock server uses the existing high-water aggregate.
+  players need no tracker packets. On NeoForge 26.4.0.34-beta and
+  26.4.1.0-beta a vanilla login after a modded session can fail inside
+  NetworkFilters during configuration. See [vanilla login evidence](gradle/smoke-tests.md#neoforge-vanilla-logins).
+  A client on a stock server uses the existing high-water aggregate.
 - Fabric Loader minima are 0.18.4 on 1.x and 0.19.2 on 26.x. Use a loader
   that also meets the matching Fabric API requirements. The actual tested
   loader, API and JDK for each game are in its [runtime properties](gradle/version-profiles/).

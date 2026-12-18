@@ -4,6 +4,8 @@ All notable project changes will be documented here.
 
 ## Unreleased
 
+- Make stock login and cross-loader save controls reproducible. A fresh vanilla client joined a 26.4.1 tracker server. After a NeoForge session the 26.4 and 26.4.1 beta servers can fail vanilla configuration. A second run on 26.4.1 reproduced the same duplicate vanilla_filter exception with an empty server mods directory. Recorded this upstream limitation in player notes. The 26.3 mixed session passed. Cross-loader reconnects preserved one jump and Stone Age on 1.20.2, 1.21.1 and 26.4.1. Rechecked the new control CLI, the focused 1.20.2 server Gradle task and 11 offline tests.
+
 - Isolate native extraction and temporary files for parallel game launches. Hosted run 50255276388 failed during native library loading in three concurrent batches. Fabric 1.20 and NeoForge 1.21.11 logged SIGBUS in ld-linux and Fabric 1.21.3 failed to locate liblwjgl_opengl.so. Each JVM now has a separate native extraction directory, OS temp, XDG cache and java.io.tmpdir. Verified separate native files, parallel 1.20 and 1.20.1 gameplay and 11 offline tests. No production code changed.
 
 - Document two-loader installation, maintenance and store recovery. Replaced obsolete single-loader guidance with exact games, pins, cut points, candidate builds, gameplay assertions, release inputs, recovery and a new-patch checklist. Archived the earlier backlog and preserved player commands, migration instructions and the listing feedback links. Verified local links and git diff --check. The hosted rehearsal and optional-client controls remain in progress.

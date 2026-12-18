@@ -160,7 +160,7 @@ def launch(folder, game, side, loader, port, jar, eula):
     home.mkdir(exist_ok=True)
     if side == "server":
         server_config(folder, port, eula)
-    if loader:
+    if loader and jar is not None:
         staged = Path(shutil.copy(jar, mods))
         if sha(staged) != sha(jar):
             raise ValueError("Staging changed the mod")
@@ -193,7 +193,7 @@ def launch(folder, game, side, loader, port, jar, eula):
                 process.terminate()
             if process.wait(timeout=60) and (loader or side == "server"):
                 raise RuntimeError(f"Unclean exit from {folder}")
-            if loader and sha(staged) != sha(jar):
+            if loader and jar is not None and sha(staged) != sha(jar):
                 raise ValueError("Mod changed while running")
         finally:
             if process.poll() is None:
@@ -231,7 +231,8 @@ def verify_server_save(folder):
         raise RuntimeError(f"Expected one jump, Stone Age and a recipe in {world}")
 
 
-def exercise(folder, game, jar, eula, loader="fabric", vanilla=False, restart=False, stock=False, server_only=False):
+def exercise(folder, game, jar, eula, loader="fabric", vanilla=False, restart=False, stock=False, server_only=False,
+             reconnect=None):
     with socket.socket() as port_socket:
         port_socket.bind(("127.0.0.1", 0))
         port = port_socket.getsockname()[1]
@@ -248,7 +249,8 @@ def exercise(folder, game, jar, eula, loader="fabric", vanilla=False, restart=Fa
             stock_client = stock and attempt == 1 + int(restart)
             client = folder / ("stock" if stock_client else "restart" if attempt else "client")
             start = log.stat().st_size
-            with launch(client, game, "client", None if stock_client else loader, port, jar, eula) as (p, out):
+            active, file = reconnect if attempt and reconnect else (loader, jar)
+            with launch(client, game, "client", None if stock_client else active, port, file, eula) as (p, out):
                 wait_for(server, log, NAME + " joined the game", offset=start, peer=p)
                 if stock_client:
                     time.sleep(4)

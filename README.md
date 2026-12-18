@@ -47,8 +47,13 @@ table. Use Java 25 on 26.x even when your NeoForge file also works on 1.21.
 4. Launch Minecraft and run `/lst` after joining a world.
 5. For a reliable world identity on multiplayer, the server owner can install
    the matching server loader's jar and its dependencies. An unmodified server
-   still works. Players without the mod can join a server running just the
-   tracker and its dependencies.
+   still works. Players without the mod can normally join.
+
+**NeoForge server caveat.** On Minecraft 26.4 and 26.4.1, a vanilla
+client can get a Network Protocol Error after a NeoForge player has
+joined. We reproduced the filter failure with no tracker installed on
+26.4.1. A client-only installation on a vanilla server still tracks
+stats. See the [connection checks](gradle/smoke-tests.md#neoforge-vanilla-logins).
 
 Both loaders use the same profile data. Keep your existing JSON files and
 backups. Some older Fabric builds recorded several counters under a single
