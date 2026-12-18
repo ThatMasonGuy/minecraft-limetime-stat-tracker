@@ -1,209 +1,119 @@
-# Smoke Test Matrix
+# Installed gameplay validation
 
-Stable Minecraft 26.3 and 26.4 passed exact packaged client and dedicated-server validation on 2026-12-11. Promoted 26.3-26.4 to supported release profiles for 2.8.3; scoped publish validation and upload remain pending. Evidence: 26.3: https://github.com/ThatMasonGuy/minecraft-limetime-stat-tracker/actions/runs/48721587078; 26.4: https://github.com/ThatMasonGuy/minecraft-limetime-stat-tracker/actions/runs/48721587078.
+## What counts as a pass
 
-`gradle/smoke-tests.json` records historical client launch smoke-test status for
-each release compatibility profile. Live validation now also runs a dedicated
-server smoke install set before CI validation or publishing can pass.
+A fresh client connects to a disposable dedicated server using the same
+packaged file. Neither process uses a development classpath. Each worker
+copies the jar, checks SHA-512 before and after use, and requires both
+processes to exit cleanly. A successful compile, a title screen or a player
+joining alone is insufficient.
 
-Status meanings:
+1. The console runs `lstserver identity`. The server reports `lstworld`,
+   advertises it and the client confirms its world handle. A modded client
+   on a vanilla server instead uses `aggregate`.
+2. The separate [input probe](../scripts/probe/ClientInput.java) presses jump
+   for one tick, releases it, invokes `lst current` and `lifetimestats` and
+   checks both replies. It does not write stats or synthesize their packets.
+3. The server grants Stone Age and gives an oak log. The client requests
+   stats after joining and again on the periodic tick. The test waits for
+   the actual game events and checks one jump in totals, snapshots and
+   per-world stats. The same profile must have one Stone Age entry, no
+   recipes and no additive death/rest timers.
+4. The client shuts down through Minecraft. The server records the player
+   leaving and receives `stop`. Read the four files again. Independently
+   confirm one jump, Stone Age and a real recipe unlock in the world save.
+5. The runner rejects missing markers, Mixin errors, wrong pins, changed
+   bytes, failed assertions and missing games. Failures retain diagnostics.
+   Offline Realms authentication warnings are expected for the synthetic
+   player. Never supply a real user's session or launcher credentials.
 
-- `pass`: this exact profile jar has launched on this exact Minecraft version.
-- `pending`: the profile builds, but this Minecraft version still needs a
-  client launch smoke test.
-- `fail`: this Minecraft version has been tested and currently fails.
+## Local setup
 
-Only profiles listed in `supported_minecraft_version_profiles` are publishable.
-`verifySmokeTestMatrix` fails if any supported profile/version is missing a
-passing smoke record. Profiles listed in `candidate_minecraft_version_profiles`
-must be present in the matrix, but may stay `pending` or `fail` while they are
-not publishable.
+Use x64 Windows or Linux, Python 3.11+, JDK 17, 21 and 25 and a display
+or Xvfb. Set the three `JAVA_HOME_<major>_X64` variables and launch Gradle
+with 25. Set `LST_EULA` to an accepted disposable server eula.txt or use
+`--eula <path>`. The runner requires a literal eula=true line. Keep at
+least several GB free for a focused game and ample space for a full run.
+Use `LST_MATRIX` for a dedicated, writable workspace on a disk supporting
+hard links. The default is build/matrix. Never use a live Minecraft folder.
 
-## Current Status
+[scripts/runtime.py](../scripts/runtime.py) checks the Mojang manifest,
+game jars, libraries, assets, Fabric Meta profiles and Maven checksums,
+or installs the pinned NeoForge server and client into the isolated cache.
+It verifies each runtime Java major. The batch runs on ephemeral loopback
+ports with offline test accounts. Both JVMs have isolated user.home,
+APPDATA, HOME and XDG_DATA_HOME. Separate clients share only the disposable
+profile within their test. World directories and launch arguments stay
+inside the test workspace. Game installs are reusable. Close clients and
+servers before clearing any disposable run directories.
 
-All four release profiles have passing packaged-jar client smoke records:
+## Local commands
 
-- `1.20-1.20.4`
-- `1.20.5-1.21.10`
-- `1.21.11`
-- `26.1-26.3-snapshot-1`
-
-GitHub Actions candidate smoke run `26934205756` passed the original promoted
-`26.1-26.2-pre-3` exact runtimes after focused run `26935246770` fixed the
-prerelease dependency metadata. On 2026-06-24, local
-`smokeTestSelected -Plifetimestattracker_smoke_profiles=26.1-26.3-snapshot-1`
-passed both client and dedicated-server launches for `26.1`, `26.1.1`,
-`26.1.2`, stable `26.2`, and `26.3-snapshot-1`. GitHub Actions Modrinth
-publish run `28090254589` repeated the full supported-profile client and
-dedicated-server smoke gate before uploading `2.8.2`.
-
-Each recorded pass used install set `lifetime-stat-tracker-client-only`, reached
-the client tick loop, force-loaded `ClientPacketListener` and
-`ClientAdvancements`, printed `LIFETIMESTATTRACKER_SMOKE_TEST_PASS`, and exited
-cleanly.
-
-Dedicated server smoke is a live Gradle gate: `ciValidation` and
-`publishValidation` run the server launch tasks as well as the client launch
-tasks. GitHub Actions Modrinth publish run `26943407860` proved this gate for
-release `2.7.1`, and the 2026-06-24 `2.8.2` publish run `28090254589`
-validated the active `26.1-26.3-snapshot-1` profile in GitHub Actions before
-upload.
-
-The `26.3-26.4` profile is now supported after both exact packaged runtime checks passed.
-
-## Runtime Profiles
-
-Every supported compatibility-group profile must have passing launcher smoke
-records for every exact Minecraft version listed in that profile's
-`modrinth_game_versions`.
-
-The exact runtime profiles, such as `gradle/version-profiles/1.20.1.properties`,
-are smoke-launch inputs only. They are not extra Modrinth release artifacts and
-must not be added to `supported_minecraft_version_profiles` or
-`candidate_minecraft_version_profiles` unless we intentionally change the
-release artifact map.
-
-## Smoke Invariant
-
-For Lifetime Stat Tracker, the matrix is simpler than Inventory Sort's matrix
-because there is one public mod jar. Each automated client smoke launch must:
-
-- install the packaged release jar
-- launch the exact Minecraft runtime
-- reach the client tick loop
-- force-load the stat and advancement mixin target classes
-- log a clear pass marker
-- exit cleanly
-
-The current smoke hook force-loads these mixin target classes:
-
-- `net.minecraft.client.multiplayer.ClientPacketListener`
-- `net.minecraft.client.multiplayer.ClientAdvancements`
-
-Each automated dedicated server smoke launch must:
-
-- install the packaged release jar
-- launch the exact dedicated Minecraft server runtime
-- use an isolated smoke run directory with accepted EULA and low-cost
-  `server.properties`
-- reach the server tick loop
-- execute the registered `/lstserver identity` command using the server console command source and assert result 1
-- resolve the advertised world identity through the server identity code path, asserting that both id and display name match the isolated configured smoke world
-- log `LIFETIMESTATTRACKER_SERVER_SMOKE_TEST_PASS`
-- exit cleanly
-
-## Smoke Coverage
-
-Current install sets:
-
-- `lifetime-stat-tracker-client-only`: client jar installed in the client mods
-  folder, no server-side jar.
-- `lifetime-stat-tracker-server-only`: jar installed on a dedicated Fabric
-  server, no client connection.
-
-Later optional install set:
-
-- `lifetime-stat-tracker-client-server`: client jar plus a local integrated or
-  dedicated Fabric server path that verifies the world identity payload.
-
-The client-only smoke test should still cover the most important launch risks:
-Mixin target method names, Mixin compatibility level, Fabric client commands,
-stat request packet availability, Fabric networking registration, and JSON
-initialization.
-
-The server-only smoke test covers the optional server component: server
-entrypoint loading, server payload registration, actual `/lstserver identity`
-execution, server path/world identity reflection, isolated EULA-safe dedicated
-launch, and clean shutdown. For 26.4's newer command box, the test uses the
-normal command manager and asserts the result callback. On 2026-12-11 the
-same 26.3-compiled diagnostic jar, assembled outside Loom solely to exercise
-the runtime, passed these checks on official 26.3 and 26.4 Fabric dedicated
-servers. The release matrix stays pending because this was not the exact
-Loom-packaged release artifact and no client launch was performed. It does not yet prove a full client-to-dedicated-server identity
-handshake.
-
-## Commands
+From the repo root, choose one existing supported selector or candidate.
+The examples use PowerShell. Use python3 and ./gradlew on Linux. Set
+SDL_VIDEO_FORCE_EGL=1 and LIBGL_ALWAYS_SOFTWARE=1 with Xvfb on headless
+Linux. See [the runner setup](../.github/actions/setup/action.yml).
 
 ```powershell
-.\gradlew.bat verifySmokeTestMatrix
-.\gradlew.bat smokeTestSupportedClients
-.\gradlew.bat smokeTestSupportedServers
-.\gradlew.bat smokeTestSupported
-.\gradlew.bat publishValidation
-.\gradlew.bat buildValidationVersions
-.\gradlew.bat smokeTestValidationClients
-.\gradlew.bat smokeTestValidationServers
-.\gradlew.bat smokeTestValidation
-.\gradlew.bat ciValidation
+python -B scripts/build.py 1.20.5-1.21.11
+python -B scripts/matrix.py 1.20.5-1.21.11 --games 1.20.5 1.21.11 --jobs 2
+python -B scripts/build.py neoforge-1.20.5-26.4.1
+python -B scripts/matrix.py neoforge-1.20.5-26.4.1 --games 1.21.1
+python -B scripts/matrix.py neoforge-1.20.5-26.4.1 --games 1.21.1 --side client
+python -B scripts/matrix.py neoforge-1.20.5-26.4.1 --games 1.21.1 --side server
 ```
 
-For focused local checks, use `smokeTestSelectedClients`,
-`smokeTestSelectedServers`, or aggregate `smokeTestSelected` with one or more
-filters:
+Omit `--games` for every game. Omit `--side` for paired gameplay. Client
+only means a modded client and an unmodified server. Server only means
+command and shutdown checks without a client. `--installed` is a shortcut
+for local troubleshooting after preparing the exact games. A side,
+game filter or cached-only shortcut cannot produce release evidence.
+
+For the exact release files use the same selector in both commands.
 
 ```powershell
-.\gradlew.bat smokeTestSelectedClients "-Plifetimestattracker_smoke_profiles=1.20.5-1.21.10" "-Plifetimestattracker_smoke_game_versions=1.21.10"
-.\gradlew.bat smokeTestSelectedServers "-Plifetimestattracker_smoke_profiles=1.21.11" "-Plifetimestattracker_smoke_game_versions=1.21.11"
-.\gradlew.bat smokeTestSelected "-Plifetimestattracker_smoke_profiles=1.21.11" "-Plifetimestattracker_smoke_game_versions=1.21.11" "-Plifetimestattracker_smoke_install_sets=lifetime-stat-tracker-server-only"
+python -B scripts/build.py neoforge-1.20.2-1.20.4 --release
+python -B scripts/matrix.py neoforge-1.20.2-1.20.4 --release --jobs 2
 ```
 
-Accepted install set ids are currently:
+Gradle's Fabric-only `smokeTestSelected` understands the
+`lifetimestattracker_smoke_profiles` and `lifetimestattracker_smoke_game_versions`
+comma-separated properties. Use `smokeTestSelectedClients` or
+`smokeTestSelectedServers` for focused sides. The two install set labels
+are `lifetime-stat-tracker-client-only` and `lifetime-stat-tracker-server-only`.
+`ciValidation` includes candidates on Fabric. `publishValidation` exercises
+supported Fabric profiles and never uploads. The manual candidate workflow
+supports both loaders, accepts exact game and profile filters and archives
+its logs. Only the two-store workflow can deliver artifacts.
 
-- `lifetime-stat-tracker-client-only`
-- `lifetime-stat-tracker-server-only`
+## Independent controls
 
-Nested smoke Gradle launches use `--no-daemon` by default. For local timing
-experiments, pass `-Plifetimestattracker_smoke_nested_no_daemon=false`.
+After preparing the game, launch a second fresh JVM against the same
+running server and check one jump remains one. With `--stock` a separate
+unmodified Mojang client must appear in the server's player list. This
+client has no input mod and is terminated after the connection check.
+It cannot prove client tracking. On NeoForge add `--neo <pin>`.
 
-Smoke logs are written under `build/smoke-logs/<profile>/<game_version>/<install_set>.log`.
-Run directories are isolated under `build/smoke-run/`.
-
-For Linux/headless CI:
-
-```bash
-./gradlew ciValidation -Plifetimestattracker_smoke_xvfb=true --no-daemon --console=plain
+```powershell
+$jar = (Get-ChildItem build/release/1.20.5-1.21.11/*-fabric-mc*.jar).FullName
+python -B scripts/gameplay.py 1.20.5 $jar --vanilla --restart
+python -B scripts/gameplay.py 1.20.5 $jar --stock
 ```
 
-## Headless compatibility probe (26.x)
+## Evidence and failure triage
 
-`tools/HeadlessCompatibilityProbe.java` exercises actual Minecraft runtime
-classes but does not start a world, run Fabric's mixin transformations, or
-validate the packaged jar. It bootstraps Minecraft's vanilla registries and
-checks the actual stat packet accessor, stable namespaced stat keys,
-advancement ID extraction, and all three world-identity wire codecs.
-
-Compile and run it with JDK 25 and trusted, version-matched official Minecraft
-client/runtime libraries, Fabric Loader, Fabric API module jars, and Mixin.
-Supply these colon-separated classpaths via `MC_263_CP` and `MC_264_CP` on
-Linux. The same anchor-compiled classes can then be tested against both stable
-runtimes without including both Minecraft jars simultaneously:
-
-```bash
-mkdir -p build/headless-probe
-find src/main/java src/client/java src/compat/26.x -name '*.java' > build/headless-probe/sources.txt
-printf '%s\n' tools/HeadlessCompatibilityProbe.java >> build/headless-probe/sources.txt
-javac -proc:none --release 25 -cp "$MC_263_CP" -d build/headless-probe @build/headless-probe/sources.txt
-java -cp "build/headless-probe:$MC_263_CP" HeadlessCompatibilityProbe
-java -cp "build/headless-probe:$MC_264_CP" HeadlessCompatibilityProbe
-```
-
-Success requires `LIFETIMESTATTRACKER_HEADLESS_COMPAT_PROBE_PASS`. This
-narrow probe is not a replacement for the packaged client and server smoke
-gates, nor for real gameplay checks of stat tracking, persistence and
-client/server identity handshake.
-
-For full candidate verification using Gradle and a working Linux virtual
-display:
-
-```bash
-./gradlew buildRelease -Pminecraft_version_profile=26.3-26.4 --no-daemon --console=plain
-./gradlew smokeTestSelected -Plifetimestattracker_smoke_profiles=26.3-26.4 -Plifetimestattracker_smoke_xvfb=true --no-daemon --console=plain
-```
-
-## Promotion Rule
-
-After a candidate profile passes client smoke testing on every version in
-`modrinth_game_versions`, update its matrix records to `pass`. To make that
-profile publishable, move it from `candidate_minecraft_version_profiles` to
-`supported_minecraft_version_profiles`, then run the full release validation,
-including live dedicated-server smoke coverage.
+- `build/smoke-logs/<selector>` holds per-game console logs and report.json.
+  Hosted release workers write report-N.json for deterministic batches of
+  up to four games. The whole set must cover the exact ordered list once.
+  Each record identifies the jar, its SHA-512, runtime, Java, API where
+  relevant, probe and log hashes. Partial runs write to focused/ and the
+  disposable run directory. Preserve logs before rerunning a failed game.
+- [smoke-tests.json](smoke-tests.json) records historical promotion evidence.
+  The release validator accepts only freshly assembled reports and logs.
+  [scripts/evidence.py](../scripts/evidence.py) independently checks jar
+  contents and log markers again before planning and before delivery.
+- On failure, record the first error and the side. Inspect client and
+  server console.log, crash reports, installer logs and runtime pins. Retry
+  a fresh isolated game without the tracker to separate a loader failure
+  from a tracker failure. Compare the staged hash, mappings, mixin targets,
+  loader-only callbacks and stack trace before splitting a profile.
