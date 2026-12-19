@@ -6,6 +6,8 @@ All notable project changes will be documented here.
 
 ## 2.9.0
 
+- Check Modrinth's 64-character title and 32-character version number limits for every selected file during preflight and plan generation. [Initial publish](https://github.com/ThatMasonGuy/minecraft-limetime-stat-tracker/actions/runs/50486105468) delivered the legacy Fabric jar to both stores before Modrinth rejected a 65-character title. Retain the two receipts and limit recovery to the other four files.
+
 - Finalize the player notes and installation guidance for all five files. Verify both store plans on the publishing commit and retain the tested artifacts and receipts.
 
 - Verify the 26.3 client launcher fix on Fabric and NeoForge. All 12 stress pairs passed at three workers on the original Windows jars. All 50 pairs passed again on Windows and hosted Ubuntu. [Two-store dry run 50481666627](https://github.com/ThatMasonGuy/minecraft-limetime-stat-tracker/actions/runs/50481666627) passed all 27 jobs at `67e0085`. Compared the original and validated files, 100 hosted logs and all ten dry-run plans. No live upload. [Evidence and controls](gradle/verification/2.9.0.md).

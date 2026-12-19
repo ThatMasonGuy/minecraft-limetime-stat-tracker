@@ -65,6 +65,43 @@ class ReleaseTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             publish.profiles(dict(CONFIG, candidate_minecraft_version_profiles=FAB), FAB)
 
+    def test_modrinth_lengths_for_all_supported_files(self):
+        for pid, profile in publish.profiles(CONFIG, "").items():
+            with self.subTest(pid=pid), patch.object(publish, "artifact", return_value=("file.jar", HASH, b"jar")):
+                data = publish.plan(CONFIG, profile, Path("build"), "release", "listed")[0]["metadata"]
+                self.assertLessEqual(len(data["name"]), 64)
+                self.assertLessEqual(len(data["version_number"]), 32)
+                self.assertIn(pid.removeprefix("neoforge-"), data["name"])
+                self.assertIn(publish.LOADERS[profile["loader"]], data["name"])
+
+    def test_modrinth_title_and_number_boundaries(self):
+        profile = dict(sample("fabric"), profile_id="1.20-1.20.4")
+        title, number = publish.version_fields("2.9.0", profile)
+        self.assertEqual(title, "Lifetime Stat Tracker 2.9.0 for Minecraft 1.20-1.20.4 (Fabric)")
+        self.assertEqual(number, "2.9.0+fabric-mc1.20-1.20.4")
+        title, _ = publish.version_fields("2.9.100", profile)
+        self.assertEqual(len(title), 64)
+        title, _ = publish.version_fields("2.9.1000", profile)
+        self.assertEqual(title, "Lifetime Stat Tracker 2.9.1000 for 1.20-1.20.4 (Fabric)")
+        _, number = publish.version_fields("2.9.0" + "0" * 6, profile)
+        self.assertEqual(len(number), 32)
+        with self.assertRaisesRegex(ValueError, "version number"):
+            publish.version_fields("2.9.0" + "0" * 7, profile)
+
+    @patch.object(publish, "preflight")
+    def test_preflight_checks_every_version_before_contacting_stores(self, catalogs):
+        # The first selector fits. A later number is too long, so no file should proceed.
+        config = dict(CONFIG, mod_version="2.9.00000")
+        with patch.object(publish, "properties", return_value=config), \
+                patch.object(publish, "profiles", return_value={"short": sample("fabric"),
+                            "long": dict(sample("neoforge"), profile_id="neoforge-1.20.5-26.4.1")}), \
+                patch.dict(os.environ, RELEASE_PROFILES="", DESTINATION="both", MODRINTH_RUN_ID="",
+                           VERSION_TYPE="release", REQUESTED_STATUS="listed"), \
+                patch("sys.argv", ["publish.py", "preflight"]):
+            with self.assertRaisesRegex(ValueError, "version number"):
+                publish.main()
+        catalogs.assert_not_called()
+
     def test_catalog(self):
         items = [dict(name=k, id=str(v), gameVersionTypeID=40) for k, v in IDS.items()]
         items.append(dict(name=GAMES[0], id=234, gameVersionTypeID=615))
