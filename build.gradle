@@ -54,9 +54,7 @@ ext.modrinth_game_versions = profileProperty('modrinth_game_versions', selectedM
 		.collect { it.trim() }
 		.findAll { !it.isEmpty() }
 if (minecraft_dependency == 'exact') {
-    ext.minecraft_dependency = modrinth_game_versions.collect { label ->
-        '=' + (label == '26.3-snapshot-1' ? '26.3-alpha.1' : label)
-    }
+	ext.minecraft_dependency = modrinth_game_versions.collect { '=' + it }
 }
 ext.unobfuscated_minecraft = profileProperty('unobfuscated_minecraft', 'false').toBoolean()
 ext.loom_plugin_id = unobfuscated_minecraft ? 'net.fabricmc.fabric-loom' : 'net.fabricmc.fabric-loom-remap'

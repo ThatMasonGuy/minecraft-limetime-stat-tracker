@@ -5,6 +5,7 @@ import hashlib
 import http.client
 import json
 import os
+import re
 import secrets
 import subprocess
 from pathlib import Path
@@ -35,6 +36,10 @@ def profiles(config, selected):
             raise ValueError(f"Invalid NeoForge profile {key}")
         supported[key] = dict(profile, loader="neoforge", profile_id=key, range=label,
                               modrinth_game_versions=",".join(profile["runtimes"]))
+    for pid, profile in supported.items():
+        games = profile["modrinth_game_versions"].split(",")
+        if any(not re.fullmatch(r"[0-9]+(?:\.[0-9]+){1,2}", game) for game in games):
+            raise ValueError(f"Only stable Minecraft releases can be published ({pid})")
     names = [s.strip() for s in selected.split(",")] if selected.strip() else list(supported)
     if selected.strip() in LOADERS:
         names = [key for key, p in supported.items() if p["loader"] == selected.strip()]
@@ -79,11 +84,6 @@ def request(store, path, content_type=None, body=None, *, public=False):
         conn.close()
 
 
-# CurseForge's mod upload catalog has no entry for this historical Fabric snapshot.
-# Keep the game in the jar, gameplay checks and Modrinth plan. Never drop a stable game.
-OPTIONAL_CF_SNAPSHOT = "26.3-snapshot-1"
-
-
 def curseforge_ids(catalog, versions, loaders=("fabric",)):
     labels = {"Client", "Server", *versions, *(LOADERS[loader] for loader in loaders)}
     found = {}
@@ -96,7 +96,7 @@ def curseforge_ids(catalog, versions, loaders=("fabric",)):
         if name in found:
             raise ValueError(f"Ambiguous CurseForge label {name}")
         found[name] = int(item["id"])
-    missing = labels - found.keys() - {OPTIONAL_CF_SNAPSHOT}
+    missing = labels - found.keys()
     if missing:
         raise ValueError(f"Missing CurseForge labels {sorted(missing)}")
     return found
@@ -104,7 +104,7 @@ def curseforge_ids(catalog, versions, loaders=("fabric",)):
 
 def curseforge_metadata(data, ids, fabric_api_id, profile):
     [loader] = data["loaders"]
-    games = [g for g in data["game_versions"] if g != OPTIONAL_CF_SNAPSHOT or g in ids]
+    games = data["game_versions"]
     if not games:
         raise ValueError("No CurseForge game IDs available")
     labels = [*games, LOADERS[loader], "Client", "Server"]
@@ -190,15 +190,13 @@ def preflight(selection, stores):
     games = [v for p in selection.values() for v in p["modrinth_game_versions"].split(",")]
     if "modrinth" in stores:
         catalog = request("modrinth", "/v2/tag/game_version", public=True)
-        missing = set(games) - {item["version"] for item in catalog}
+        missing = set(games) - {item["version"] for item in catalog if item["version_type"] == "release"}
         if missing:
-            raise ValueError(f"Missing Modrinth games {sorted(missing)}")
+            raise ValueError(f"Missing stable Modrinth games {sorted(missing)}")
     if "curseforge" in stores:
         loaders = {profile["loader"] for profile in selection.values()}
         ids = curseforge_ids(request("curseforge", "/api/game/versions"), games, loaders)
         print("Resolved CurseForge labels", ids)
-        if set(games) - ids.keys():
-            print(f"CurseForge omits {OPTIONAL_CF_SNAPSHOT} only. Still tested and listed on Modrinth.")
     with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as outputs:
         workers = [{"profile": pid, "batch": index} for pid, p in selection.items()
                    for index in range(len(batches(p["modrinth_game_versions"].split(","))))]
@@ -262,8 +260,7 @@ def deliver(config, jars, stores, ids, publish):
                 "metadata": metadata}
         if store == "curseforge":
             versions = next(data["game_versions"] for key, data, _, _ in jars if key == pid)
-            plan["game_labels"] = {g: ids[g] for g in versions if g in ids}
-            plan["omitted_game_versions"] = sorted(set(versions) - ids.keys())
+            plan["game_labels"] = {g: ids[g] for g in versions}
         (output / f"{store}-{pid}.json").write_text(json.dumps(plan, indent=2), encoding="utf-8")
         print(f"Planned {store} {pid} {filename} SHA512 {plan['sha512']}", flush=True)
     if not publish:

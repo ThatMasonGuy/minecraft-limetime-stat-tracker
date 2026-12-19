@@ -2,6 +2,7 @@
 
 import contextlib
 import hashlib
+import io
 import json
 import os
 from pathlib import Path
@@ -72,19 +73,33 @@ class ReleaseTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 publish.curseforge_ids(invalid, GAMES, publish.LOADERS)
 
-    def test_only_known_absent_snapshot_may_be_omitted(self):
-        snapshot = "26.3-snapshot-1"
-        items = [dict(name=k, id=str(v), gameVersionTypeID=40) for k, v in IDS.items()]
-        ids = publish.curseforge_ids(items, GAMES + [snapshot], publish.LOADERS)
-        data = make_plan("fabric")["metadata"]
-        data["game_versions"].append(snapshot)
-        cf = publish.curseforge_metadata(data, ids, 306612, FAB)
-        self.assertEqual(data["game_versions"][-1], snapshot)
-        self.assertEqual(cf["gameVersions"], [IDS[k] for k in [*GAMES, "Fabric", "Client", "Server"]])
-        ids[snapshot] = 105
-        self.assertIn(105, publish.curseforge_metadata(data, ids, 306612, FAB)["gameVersions"])
-        with self.assertRaises(ValueError):
-            publish.curseforge_ids(items, GAMES + ["26.4.1"], publish.LOADERS)
+    def test_release_profiles_reject_prereleases(self):
+        config = dict(CONFIG, supported_minecraft_version_profiles=FAB)
+        profile = fabric(FAB)
+        for label in ("26.5-snapshot-1", "26.5-pre-1", "26.5-rc-1"):
+            games = profile["modrinth_game_versions"] + "," + label
+            with self.subTest(label=label), patch("publish.properties", return_value=dict(
+                    profile, modrinth_game_versions=games)):
+                with self.assertRaisesRegex(ValueError, "stable Minecraft"):
+                    publish.profiles(config, "")
+
+    @patch("runtime.install")
+    @patch("runtime.download")
+    def test_require_mojang_release_before_install(self, download, install):
+        import runtime
+        download.return_value = json.dumps({"versions": [{"id": "26.5", "type": "snapshot"}]})
+        for loader in publish.LOADERS:
+            with self.assertRaisesRegex(ValueError, "stable Minecraft"):
+                runtime.prepare({"26.5": "pin"}, loader)
+        install.assert_not_called()
+
+    @patch("publish.request")
+    def test_modrinth_requires_stable_game_labels(self, request):
+        request.return_value = [dict(version=game, version_type="release") for game in GAMES]
+        request.return_value[-1]["version_type"] = "snapshot"
+        with self.assertRaisesRegex(ValueError, "Missing stable Modrinth games"):
+            publish.preflight({FAB: sample("fabric")}, ["modrinth", "curseforge"])
+        request.assert_called_once_with("modrinth", "/v2/tag/game_version", public=True)
 
     def test_stores_and_multipart(self):
         for loader in publish.LOADERS:
@@ -124,8 +139,53 @@ class ReleaseTests(unittest.TestCase):
                 self.assertEqual(data["sha512"], HASH)
                 self.assertIn(data["file"], ["neoforge.jar", "fabric.jar"])
                 if file.name.startswith("curseforge"):
+                    self.assertEqual(data["game_labels"], {game: IDS[game] for game in GAMES})
                     self.assertEqual(data["path"], "/api/projects/1866989/upload-file")
         request.assert_not_called()
+
+    @patch("publish.request")
+    @patch("publish.validated")
+    @patch("sys.argv", ["publish.py", "publish"])
+    def test_upload_requires_explicit_manual_main_dispatch(self, validated, request):
+        env = dict(RELEASE_PROFILES="", DESTINATION="both", MODRINTH_RUN_ID="", REQUESTED_STATUS="listed",
+                   VERSION_TYPE="release", DRY_RUN="false", GITHUB_REF="refs/heads/main",
+                   GITHUB_EVENT_NAME="workflow_dispatch")
+        for key, value in [("DRY_RUN", "true"), ("DRY_RUN", ""), ("GITHUB_REF", "refs/heads/other"),
+                           ("GITHUB_EVENT_NAME", "push")]:
+            with self.subTest(key=key, value=value), patch.dict(os.environ, {**env, key: value}):
+                with self.assertRaisesRegex(ValueError, "manual dispatch on main"):
+                    publish.main()
+        validated.assert_not_called()
+        request.assert_not_called()
+
+    @patch("publish.request")
+    @patch("publish.token", return_value="offline")
+    @patch.dict(os.environ, GITHUB_STEP_SUMMARY="")
+    def test_full_two_store_delivery_offline(self, token, request):
+        jars = []
+        labels = {"Client", "Server", *publish.LOADERS.values()}
+        for pid, profile in publish.profiles(CONFIG, "").items():
+            jar = f"tested bytes for {pid}".encode()
+            with patch("publish.artifact", return_value=(pid + ".jar", hashlib.sha512(jar).hexdigest(), jar)):
+                plan, _ = publish.plan(CONFIG, profile, Path("build"), "release", "listed")
+            jars.append((pid, plan["metadata"], plan["file"], jar))
+            labels.update(plan["metadata"]["game_versions"])
+        ids = {label: i for i, label in enumerate(sorted(labels), 1)}
+        request.side_effect = [[], *({"id": n + 1} for n in range(2 * len(jars)))]
+        with tempfile.TemporaryDirectory() as temp, contextlib.chdir(temp), contextlib.redirect_stdout(io.StringIO()):
+            publish.deliver(CONFIG, jars, ["modrinth", "curseforge"], ids, True)
+            receipts = Path("release-report/uploaded.txt").read_text().splitlines()
+        preflight, *posts = request.call_args_list
+        self.assertEqual(preflight.args, ("modrinth", "/v2/project/rJCvFZKh/version"))
+        self.assertEqual(len(posts), 2 * len(jars))
+        self.assertEqual(len(receipts), len(posts))
+        for i, (pid, _, filename, jar) in enumerate(jars):
+            for j, store in enumerate(("modrinth", "curseforge")):
+                post = posts[2 * i + j]
+                self.assertEqual(post.args[0], store)
+                self.assertIn(f'filename="{filename}"'.encode(), post.args[3])
+                self.assertIn(b"\r\n" + jar + b"\r\n", post.args[3])
+                self.assertIn(f"Published {store} {pid} ID {2 * i + j + 1}", receipts)
 
     @patch("publish.request")
     def test_prevalidate_everything(self, request):

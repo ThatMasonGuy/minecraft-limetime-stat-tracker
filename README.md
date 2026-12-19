@@ -34,9 +34,9 @@ in this branch. A file is available for download once it appears on the store.
 | 1.20.5 through 1.21.11 | Fabric or NeoForge | 21 |
 | 26.1 through 26.4.1 | Fabric or NeoForge | 25 |
 
-For [exact versions and dependency pins](COMPATIBILITY.md), including the
-older Fabric 26.3 snapshot and NeoForge beta builds, check the compatibility
-table. Use Java 25 on 26.x even when your NeoForge file also works on 1.21.
+2.9.0 supports stable Minecraft releases only. Some games require a beta
+NeoForge loader. See [exact versions and dependency pins](COMPATIBILITY.md).
+Use Java 25 on 26.x even when your NeoForge file also works on 1.21.
 
 ## Installation
 

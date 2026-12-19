@@ -168,5 +168,5 @@ Fabric Loader's profile inherits the Mojang classpath. Replace matching
 group and artifact coordinates, including ASM, before appending base
 libraries. A duplicate ASM error before mod discovery was a launcher
 error. Keep the loader's newer ASM. Do not infer a new compatibility
-boundary from that failure. Keep the exact game lists in the profiles,
-including the historical snapshot label and its Fabric version alias.
+boundary from that failure. Use exact stable game IDs from the profiles
+for installed tests, jar dependencies and both store plans.

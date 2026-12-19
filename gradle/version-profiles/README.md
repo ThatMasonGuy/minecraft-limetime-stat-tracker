@@ -15,7 +15,8 @@ disjoint. For publishing, make `profile_id` match the selector. The group
 owns one compile target (`minecraft_version`), a source overlay (`compat_group`),
 toolchain and compile pins. Its ordered `modrinth_game_versions` is the exact
 game list for the installed test, both store plans and `minecraft_dependency=exact`.
-The Fabric predicate for `26.3-snapshot-1` is `=26.3-alpha.1`.
+Use only stable Minecraft IDs. Each Fabric predicate is `=` followed by
+the unchanged game ID. Every requested store must match the entire list.
 
 Each listed game also has a properties file named after that game. It
 provides the installed Java, loader and Fabric API versions independently

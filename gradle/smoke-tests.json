@@ -115,50 +115,45 @@
     "26.1-26.4.1": {
       "profile_id": "26.1-26.4.1",
       "file": "lifetime-stat-tracker-fabric-mc26.1-26.4.1-2.9.0.jar",
-      "sha512": "d42d7662cd35e841371b78c3443faa9cb5b0e0a59fa1df876c134438c9db2c782224fbc314f13c6e6a7bb3627962abe7f849e3f2a6c70e24291f2e70088e0bcb",
+      "sha512": "2c980718ae3cd429513b866db34218bb856227a9b3343b8413a23968167337d0c91f458759232aecb9e0f964cd00f3db34403ff00c9d2692af8c9036dc63e830",
       "game_versions": {
         "26.1": {
           "status": "pass",
-          "tested_at": "2026-12-18",
-          "method": "Installed paired gameplay on Windows and GitHub Actions Ubuntu, run 50257832557"
+          "tested_at": "2026-12-19",
+          "method": "Installed paired gameplay on Windows, complete stable group"
         },
         "26.1.1": {
           "status": "pass",
-          "tested_at": "2026-12-18",
-          "method": "Installed paired gameplay on Windows and GitHub Actions Ubuntu, run 50257832557"
+          "tested_at": "2026-12-19",
+          "method": "Installed paired gameplay on Windows, complete stable group"
         },
         "26.1.2": {
           "status": "pass",
-          "tested_at": "2026-12-18",
-          "method": "Installed paired gameplay on Windows and GitHub Actions Ubuntu, run 50257832557"
+          "tested_at": "2026-12-19",
+          "method": "Installed paired gameplay on Windows, complete stable group"
         },
         "26.2": {
           "status": "pass",
-          "tested_at": "2026-12-18",
-          "method": "Installed paired gameplay on Windows and GitHub Actions Ubuntu, run 50257832557"
-        },
-        "26.3-snapshot-1": {
-          "status": "pass",
-          "tested_at": "2026-12-18",
-          "method": "Installed paired gameplay on Windows and GitHub Actions Ubuntu, run 50257832557"
+          "tested_at": "2026-12-19",
+          "method": "Installed paired gameplay on Windows, complete stable group"
         },
         "26.3": {
           "status": "pass",
-          "tested_at": "2026-12-18",
-          "method": "Installed paired gameplay on Windows and GitHub Actions Ubuntu, run 50257832557"
+          "tested_at": "2026-12-19",
+          "method": "Installed paired gameplay on Windows, complete stable group"
         },
         "26.4": {
           "status": "pass",
-          "tested_at": "2026-12-18",
-          "method": "Installed paired gameplay on Windows and GitHub Actions Ubuntu, run 50257832557"
+          "tested_at": "2026-12-19",
+          "method": "Installed paired gameplay on Windows, complete stable group"
         },
         "26.4.1": {
           "status": "pass",
-          "tested_at": "2026-12-18",
-          "method": "Installed paired gameplay on Windows and GitHub Actions Ubuntu, run 50257832557"
+          "tested_at": "2026-12-19",
+          "method": "Installed paired gameplay on Windows, complete stable group"
         }
       },
-      "windows_sha512": "70a13c430153dd83b7be6f2598f5447b4447605f25d0defc91ff1cf801ae60ed3d2204eaa823f2207594b84240b264acfbe35cd7e2701ef8141d038fbdf1d4ca"
+      "windows_sha512": "2c980718ae3cd429513b866db34218bb856227a9b3343b8413a23968167337d0c91f458759232aecb9e0f964cd00f3db34403ff00c9d2692af8c9036dc63e830"
     },
     "neoforge-1.20.2-1.20.4": {
       "profile_id": "neoforge-1.20.2-1.20.4",
@@ -296,13 +291,5 @@
       },
       "windows_sha512": "60d4037a00357392c456abb988872cf5d1abe5cf8a6b6c58d39326019a18503b8807d563910c5ae0ddd7738f53bcf6ed9df1678cfcfdf111bfcebdfbd509338e"
     }
-  },
-  "release_validation": {
-    "mod_version": "2.9.0",
-    "source_commit": "65da6391f53fa5d3aa26c02a09fe070a1b8b09e6",
-    "workflow": "https://github.com/ThatMasonGuy/minecraft-limetime-stat-tracker/actions/runs/50257832557",
-    "destination": "both",
-    "dry_run": true,
-    "results": "gradle/verification/2.9.0.md"
   }
 }

@@ -64,7 +64,7 @@ def check_fabric(archive, version, java, selector, games):
             and data["entrypoints"] == {"client": [PACKAGE + ".LifetimeStatTrackerClient"],
                                         "server": [PACKAGE + ".LifetimeStatTracker"]}
             and data["mixins"] == [{"config": MIXIN, "environment": "client"}], "Wrong Fabric identity")
-    predicates = ["=" + ("26.3-alpha.1" if v == "26.3-snapshot-1" else v) for v in games]
+    predicates = ["=" + v for v in games]
     require(data["depends"] == {"minecraft": predicates, "fabric-api": "*", "java": f">={java}",
                                 "fabricloader": ">=" + fabric(selector)["loader_version"]},
             "Unexpected Fabric dependencies")

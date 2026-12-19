@@ -7,7 +7,8 @@ recent CI before changing support. Keep existing enabled selectors intact
 while experimenting.
 
 1. Check [Mojang's manifest](https://piston-meta.mojang.com/mc/game/version_manifest_v2.json)
-   and the exact version JSON for the game ID and runtime JDK. Verify
+   and require `type=release` before adding the game. Check its version
+   JSON for the game ID and runtime JDK. Verify
    [Fabric Loader](https://meta.fabricmc.net/v2/versions/loader),
    [Fabric API](https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/maven-metadata.xml),
    [NeoForge](https://maven.neoforged.net/releases/net/neoforged/neoforge/maven-metadata.xml)
@@ -21,7 +22,7 @@ while experimenting.
    append the game to `modrinth_game_versions` and use exact predicates.
    Add the group to the candidate list and pending records to smoke-tests.json.
    For NeoForge copy the closest range in `modules/neoforge/profiles.json`,
-   set `release` false and extend `runtimes`. Test snapshot naming independently.
+   set `release` false and extend `runtimes`.
 3. Use `python -B scripts/build.py <selector>` then
    `python -B scripts/matrix.py <selector> --games <game>`. Run
    `--side client` against a stock server and repeat the vanilla connection

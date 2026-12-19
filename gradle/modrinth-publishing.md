@@ -7,6 +7,19 @@ release request and manual dispatch against main with dry_run=false.
 No local Gradle task publishes. Do not paste credentials into a command,
 artifact, log, issue, document or PR.
 
+## Run the full matrix in GitHub Actions
+
+After the workflow is on `main`, open **Actions → Publish Modrinth and
+CurseForge → Run workflow**. Select `main`, leave `destination` at `both`,
+and keep `release_profiles` and `modrinth_run_id` empty. The default run
+builds all supported jars, tests every game and saves both sets of plans.
+Check the run summary and `release-report-*` artifact before release.
+
+Once a release is authorized, use the same inputs on the reviewed commit
+with `dry_run` unchecked. This runs the full validation again and uploads
+the jars tested in that run. A failed check blocks delivery to both stores.
+Push and PR checks run offline tests and build all supported jars.
+
 ## Inputs and prerequisites
 
 | Input | Meaning |
@@ -68,11 +81,10 @@ default to recover a partially completed release.
 
 1. **Plan** runs the offline tests and validates selections and catalog
    labels. Unknown, repeated and candidate selectors fail. The release
-   workflow resolves every game before building. The one historical
-   exception is `26.3-snapshot-1`. If absent from the CurseForge mods
-   catalog it is omitted from that store's plan only. It remains in
-   Modrinth metadata, the Fabric jar and installed tests. No stable game
-   may be dropped. Both stores receive the same bytes.
+   workflow requires stable Minecraft releases and resolves the complete
+   list for each requested store before building. Missing or ambiguous
+   CurseForge labels and missing Modrinth release labels block the run.
+   Both stores receive the same game list and tested bytes per file.
 2. **Build** compiles each selected file exactly once. **Gameplay** downloads
    that file and tests batches of up to four games. See [assertions and
    local reproduction](smoke-tests.md). An incomplete batch blocks delivery.

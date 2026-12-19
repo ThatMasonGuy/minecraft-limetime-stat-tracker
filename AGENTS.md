@@ -74,8 +74,9 @@ Check production namespaces, command permissions, packet shapes, mixins,
 networking, registry lookups, advancement keys and world identity.
 
 The Fabric group properties and NeoForge runtime map own exact game lists.
-Do not infer a range from a filename. Prefer extending a working anchor.
-Split only with a demonstrated binary, metadata, toolchain or installed
+Use stable Minecraft releases only. Both stores must match the full game
+list for each jar. Do not infer a range from a filename. Prefer extending
+a working anchor. Split only with a demonstrated binary, metadata, toolchain or installed
 runtime boundary. Keep unproven additions in candidate groups and outside
 publish selection. Re-test the entire group on a single packaged file.
 Keep developer probes and disposable game files out of the release jar.

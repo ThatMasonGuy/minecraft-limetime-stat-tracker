@@ -37,10 +37,11 @@ least several GB free for a focused game and ample space for a full run.
 Use `LST_MATRIX` for a dedicated, writable workspace on a disk supporting
 hard links. The default is build/matrix. Never use a live Minecraft folder.
 
-[scripts/runtime.py](../scripts/runtime.py) checks the Mojang manifest,
-game jars, libraries, assets, Fabric Meta profiles and Maven checksums,
-or installs the pinned NeoForge server and client into the isolated cache.
-It verifies each runtime Java major. The batch runs on ephemeral loopback
+[scripts/runtime.py](../scripts/runtime.py) requires a stable release entry in
+Mojang's manifest before installation. It verifies the game jars, libraries,
+assets and runtime Java major. It resolves Fabric Meta profiles and checks
+Maven artifacts or installs the pinned NeoForge server and client in the
+isolated cache. The batch runs on ephemeral loopback
 ports with offline test accounts. Both JVMs have isolated user.home,
 APPDATA, HOME and XDG_DATA_HOME. Each process also has a private OS temp
 folder and LWJGL extraction path to prevent concurrent native library writes. Separate clients share only the disposable

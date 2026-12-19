@@ -120,6 +120,11 @@ def install(mc, nf):
 
 
 def prepare(games, loader="fabric", jobs=2):
+    manifest = json.loads(download("https://piston-meta.mojang.com/mc/game/version_manifest_v2.json"))
+    catalog = {entry["id"]: entry for entry in manifest["versions"] if entry["type"] == "release"}
+    missing = set(games) - catalog.keys()
+    if missing:
+        raise ValueError(f"Expected stable Minecraft releases, unknown or unstable games {sorted(missing)}")
     if loader == "neoforge":
         with ThreadPoolExecutor(max_workers=jobs) as pool:
             list(pool.map(lambda pair: install(*pair), games.items()))
@@ -133,8 +138,6 @@ def prepare(games, loader="fabric", jobs=2):
         if f"java.specification.version = {major}" not in settings:
             raise ValueError(f"Set JAVA_HOME_{major}_X64 to JDK {major} for {game}")
         checked.add(major)
-    manifest = json.loads(download("https://piston-meta.mojang.com/mc/game/version_manifest_v2.json"))
-    catalog = {entry["id"]: entry for entry in manifest["versions"]}
     downloads = {}
     for game in games:
         if loader == "fabric":
