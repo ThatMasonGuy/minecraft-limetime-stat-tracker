@@ -1,7 +1,9 @@
-# Modrinth Project Pages
+# Modrinth and CurseForge project copy for 2.9.0
 
-This file is the source-of-truth copy for public Modrinth project summaries and
-description pages. Update it before changing live Modrinth project metadata.
+Proposed copy for the next release. Store workflows never edit live listings.
+Use the compatibility fields on each store for game versions. The client is
+required for tracking and the server is optional. CurseForge project 1866989
+uses the same description. Only Fabric files depend on Fabric API.
 
 ## Lifetime Stat Tracker
 
@@ -29,7 +31,7 @@ singleplayer worlds from different game directories stay distinct.
 It works client-side for singleplayer, LAN, Realms, and multiplayer servers.
 For unmodded servers, it tracks a safe server-level aggregate so stats are not
 double-counted when the client cannot see the server's internal world identity.
-For accurate per-world tracking on Fabric servers with resets, multiple worlds,
+For accurate per-world tracking on Fabric or NeoForge servers with resets, multiple worlds,
 or proxy-style routing, install the mod on the server as well so the server can
 send the client a reliable world identity.
 
@@ -40,7 +42,7 @@ send the client a reliable world identity.
 - Tracks play time, deaths, distance, jumps, mob kills, and more
 - Tracks earned advancements while ignoring recipe unlock spam
 - Client-only support for singleplayer, Realms, LAN, and multiplayer
-- Optional server install for reliable per-world Fabric server identity
+- Optional server install for reliable per-world server identity
 - Manual tools for correcting ambiguous unmodded server tracking
 - Launcher-agnostic shared JSON storage scoped by player profile, with
   instance-aware singleplayer world handles and backups for destructive commands
@@ -52,12 +54,14 @@ send the client a reliable world identity.
 - Seasonal or reset-heavy singleplayer worlds
 - Singleplayer world archives
 - Long-running single-world servers
-- Fabric servers that install the mod server-side for cleaner per-world tracking
+- Fabric or NeoForge servers that install the mod server-side for cleaner per-world tracking
 
 ## Install note
 
-Install Fabric Loader, Fabric API, and the Lifetime Stat Tracker jar that
-matches your Minecraft version.
+Install the client jar matching your loader and Minecraft version.
+With Fabric Loader, also install Fabric API. With NeoForge, the tracker
+works on its own. Use only one tracker jar at a time. Your existing data
+stays in the same folder when you switch loaders.
 
 Lifetime Stat Tracker reads the stats Minecraft sends to your client and saves
 JSON history in a shared per-user Tempest Studios data folder outside
@@ -88,7 +92,8 @@ Realms cannot reliably expose their internal world identity to the client. In
 that case, Lifetime Stat Tracker uses a safe aggregate server entry.
 
 For accurate per-world tracking on servers with resets, multiple worlds, or
-proxy routing, install the mod on the Fabric server as well.
+proxy routing, install the mod on the server as well.
+The tracker is optional for other players.
 
 ## Feedback and feature requests
 

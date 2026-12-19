@@ -1,8 +1,8 @@
 # Lifetime Stat Tracker
 
-A Minecraft Fabric mod that tracks lifetime stats across worlds, servers, Realms, and deleted saves.
+A Minecraft Java Edition mod for Fabric and NeoForge that tracks lifetime stats across worlds, servers, Realms, and deleted saves.
 
-Unlike vanilla per-world stats, Lifetime Stat Tracker keeps cumulative totals in
+Lifetime Stat Tracker keeps cumulative totals in
 a shared per-user Tempest Studios data folder, separated by player profile, so
 one Minecraft account keeps one running total across launchers while
 singleplayer worlds from different game directories still stay distinct.
@@ -11,7 +11,8 @@ singleplayer worlds from different game directories still stay distinct.
 
 - **Lifetime Stat Tracker:** [Modrinth](https://modrinth.com/mod/lifetime-stat-tracker/versions) · [CurseForge](https://www.curseforge.com/minecraft/mc-mods/lifetime-stat-tracker/files)
 
-Choose the Fabric file for your exact Minecraft Java Edition version. Stable `26.3` and `26.4` are supported.
+Choose the file for your exact game version and loader on the store.
+Version **2.9.0** adds NeoForge and Minecraft 26.4.1 support.
 
 ## Features
 
@@ -25,25 +26,32 @@ Choose the Fabric file for your exact Minecraft Java Edition version. Stable `26
 
 ## Supported Environment
 
-- Minecraft: Stable `26.3` and `26.4` supported; see the Files/Versions pages for older builds.
-- Fabric Loader: `0.18.4+` for `1.20`/`1.21` profiles; `0.19.2+` for `26.x`
-- Fabric API: required; install the Fabric API build matching your Minecraft
-  version
-- Java: `17+` for `1.20-1.20.4`, `21+` for `1.20.5-1.21.11`, and `25+` for
-  `26.x`
-- Client install: supported
-- Server install: optional, improves per-world server identity
+| Minecraft Java Edition | Loader choices for 2.9.0 | Runtime Java |
+| --- | --- | --- |
+| 1.20 and 1.20.1 | Fabric | 17 |
+| 1.20.2 through 1.20.4 | Fabric or NeoForge | 17 |
+| 1.20.5 through 1.21.11 | Fabric or NeoForge | 21 |
+| 26.1 through 26.4.1 | Fabric or NeoForge | 25 |
+
+2.9.0 supports stable Minecraft releases only. Some games require a beta
+NeoForge loader. See [exact versions and dependency pins](COMPATIBILITY.md).
+Use Java 25 on 26.x even when your NeoForge file also works on 1.21.
 
 ## Installation
 
-1. Install Fabric Loader for your Minecraft version.
-2. Install the matching Fabric API in your `mods` folder.
-3. Download the Lifetime Stat Tracker jar that matches your Minecraft
-   compatibility range.
-4. Place the Lifetime Stat Tracker jar in your `mods` folder.
-5. For best multiplayer world separation, also install the mod on compatible
-   Fabric servers.
-6. Launch the game.
+1. Set up Fabric Loader or NeoForge for your game version.
+2. On Fabric, install the matching Fabric API. NeoForge requires no additional mod.
+3. Put one matching Lifetime Stat Tracker jar in your client's `mods` folder.
+   Remove the old jar when upgrading or changing loaders.
+4. Launch Minecraft and run `/lst` after joining a world.
+5. For a reliable world identity on multiplayer, the server owner can install
+   the matching server loader's jar and its dependencies. An unmodified server
+   still works. The tracker is optional for other players.
+
+Both loaders use the same profile data. Keep your existing JSON files and
+backups. Some older Fabric builds recorded several counters under a single
+unknown key. The fix separates new updates. The original counters cannot
+be recovered from that combined value.
 
 ## How Tracking Works
 
@@ -58,7 +66,7 @@ Linux:   $XDG_DATA_HOME/tempest-studios/lifetime-stat-tracker/ or ~/.local/share
 
 Inside that shared root, JSON files live under `profiles/<player profile>/`,
 using the current Minecraft profile id when available. Singleplayer world
-handles include the active Fabric game directory namespace, so two different
+handles include the active game directory namespace, so two different
 instances with a world named `world` do not collide inside the shared profile
 totals.
 
@@ -167,7 +175,7 @@ Client-only install works for:
 - Unmodded multiplayer servers
 - Realms
 
-Installing the mod on a Fabric server improves tracking:
+Installing the matching mod on a Fabric or NeoForge server improves tracking.
 
 - The server sends a world identity on join.
 - The server resends identity shortly after join.
@@ -227,35 +235,27 @@ Automatic per-world detection for unmodded proxy servers is out of scope. The sa
 
 ## Development
 
-Build with Gradle:
+Start Gradle with JDK 25 and install the 17 and 21 toolchains. Use Python
+3.11 or newer. From the repo root in PowerShell, run the supported builds
+and offline checks together.
 
-```bash
-./gradlew build
+```powershell
+.\gradlew.bat buildAllVersions --no-daemon --console=plain
+python -B scripts/build.py neoforge-1.20.2-1.20.4 --release
+python -B scripts/build.py neoforge-1.20.5-26.4.1 --release
+python -B -m unittest discover -s scripts
 ```
 
-On Windows:
-
-```text
-.\gradlew.bat build
-```
-
-The built jar is written to:
-
-```text
-build/libs/
-```
+On Linux use `./gradlew` and python3. Built files go to build/release under
+their profile selectors. These commands build local files only.
 
 ## Project Docs
 
-- `AGENTS.md` - fresh-agent workflow, verification ladder, and checkpoint rules
-- `TODO.md` - current state, migration roadmap, and compatibility backlog
-- `CHANGELOG.md` - repo-facing engineering history
-- `COMPATIBILITY.md` - compile-probed multi-version strategy and remaining smoke gates
-- `gradle/compatibility-release-playbook.md` - reusable compatibility-group pipeline plan
-- `gradle/version-profiles/README.md` - active profile metadata model
-- `gradle/smoke-tests.md` - planned launcher smoke-test gate
-- `gradle/modrinth-publishing.md` - planned guarded publishing rules
-- `gradle/modrinth-project-pages.md` - source copy for the Modrinth summary and description page
+- [Contributor workflow](AGENTS.md), [current checkpoint](TODO.md) and [engineering history](CHANGELOG.md)
+- [Compatibility table](COMPATIBILITY.md) and [profile reference](gradle/version-profiles/README.md)
+- [Porting decisions](gradle/neoforge-porting.md) and [installed gameplay tests](gradle/smoke-tests.md)
+- [Adding a patch](gradle/compatibility-release-playbook.md) and [store workflow](gradle/modrinth-publishing.md)
+- [Proposed store copy](gradle/modrinth-project-pages.md) and [2.9.0 notes](gradle/release-notes/2.9.0.md)
 
 ## License
 

@@ -1,161 +1,150 @@
-# Modrinth Publishing
+# Preparing files for Modrinth and CurseForge
 
-Modrinth publishing is implemented through guarded Gradle tasks and a manual
-GitHub Actions workflow.
+[The manual workflow](../.github/workflows/modrinth-publish.yml) owns both
+stores. It defaults to **dry_run=true** and **destination=both**. Running
+it on a branch can validate files. A real upload requires a separate
+release request and manual dispatch against main with dry_run=false.
+No local Gradle task publishes. Do not paste credentials into a command,
+artifact, log, issue, document or PR.
 
-## Publishing Model
+## Run the full matrix in GitHub Actions
 
-Publishing is driven by supported Minecraft version profiles only.
-Profiles in `candidate_minecraft_version_profiles` must be ignored until they
-are promoted to `supported_minecraft_version_profiles`.
+After the workflow is on `main`, open **Actions → Publish Modrinth and
+CurseForge → Run workflow**. Select `main`, leave `destination` at `both`,
+and keep `release_profiles` and `modrinth_run_id` empty. The default run
+builds all supported jars, tests every game and saves both sets of plans.
+Check the run summary and `release-report-*` artifact before release.
 
-Modrinth project id: `rJCvFZKh`.
+Once a release is authorized, use the same inputs on the reviewed commit
+with `dry_run` unchecked. This runs the full validation again and uploads
+the jars tested in that run. A failed check blocks delivery to both stores.
+Push and PR checks run offline tests and build all supported jars.
 
-Fabric API dependency project id: `P7dR8mSH`.
+## Inputs and prerequisites
 
-When only one supported profile exists, Modrinth `version_number` can be the mod
-version, such as `2.1.0`.
+| Input | Meaning |
+| --- | --- |
+| `dry_run` | Leave true for every rehearsal. No upload requests are made. |
+| `destination` | `both`, `modrinth` or `curseforge` |
+| `release_profiles` | Empty for all enabled ranges. Use `fabric`, `neoforge` or a comma-separated list of exact selectors. |
+| `version_type` | `release`, `beta` or `alpha` |
+| `requested_status` | `listed` for either store. `draft` and `unlisted` work only with Modrinth alone. |
+| `modrinth_run_id` | Empty for normal validation. Use the prior manual main run only for the CurseForge recovery described below. |
 
-When multiple supported profiles exist, append the profile id to keep Modrinth
-version entries unique, such as:
+The shared version, artifact name and store IDs live in
+[gradle.properties](../gradle.properties). Confirm the
+[Modrinth tracker](https://modrinth.com/mod/lifetime-stat-tracker) `rJCvFZKh`
+and [CurseForge tracker](https://www.curseforge.com/minecraft/mc-mods/lifetime-stat-tracker)
+`1866989` before release. Fabric files require Fabric API (Modrinth
+`P7dR8mSH`, CurseForge integer `306612`, slug `fabric-api`). NeoForge has
+no Fabric dependency. Client tracking is required for that player. The
+optional server integration supports both sides, so include the Client
+and Server category IDs. Keep installation requirements in the
+[project copy](modrinth-project-pages.md). Uploading a file does not edit
+a listing, gallery, icon, summary, categories or project settings.
 
-```text
-2.2.0+mc1.21.11
-2.2.0+mc1.21.9-1.21.11
-2.2.0+mc1.20-1.20.4
-```
+Before a dry run set `mod_version` and create
+`gradle/release-notes/<mod_version>.md` containing only player-facing
+changes. A loader-specific `gradle/release-notes/neoforge/<mod_version>.md`
+may override the shared text when necessary. Keep CI and porting details
+in CHANGELOG and TODO. Verify the names of the GitHub Actions secrets
+`MODRINTH_TOKEN` and `CURSEFORGE_TOKEN` without inspecting their values.
+Only the catalog lookup needs a CurseForge token during a dry run.
+Modrinth version labels are public. No build, installed test or validation
+job receives a store credential.
 
-## Gradle Tasks
+## Rehearsal examples
 
-```powershell
-.\gradlew.bat publishValidation
-.\gradlew.bat prepareModrinthUploads
-.\gradlew.bat publishModrinthDryRun
-.\gradlew.bat publishModrinth -Pmodrinth_confirm_publish=true
-```
-
-- `publishValidation` builds and smoke-tests supported profiles only, including
-  both client launch smoke and dedicated-server smoke.
-- `prepareModrinthUploads` runs validation, verifies upload metadata, and writes
-  `build/modrinth/upload-plan.json`.
-- `publishModrinthDryRun` performs the full validation path without
-  calling the Modrinth API.
-- `publishModrinth` performs the real upload and requires
-  `-Pmodrinth_confirm_publish=true`.
-
-The upload plan includes:
-
-- project id `rJCvFZKh`
-- loader `fabric`
-- exact game versions from the supported profile's `modrinth_game_versions`
-- required Fabric API dependency `P7dR8mSH`
-- release notes from `gradle/release-notes/<mod_version>.md`
-- the packaged jar from `build/release/<profile_id>/`
-
-## Secrets
-
-Real uploads require a Modrinth personal access token with version-create
-permission. Provide it through a non-repo location:
-
-```powershell
-$env:MODRINTH_TOKEN="..."
-.\gradlew.bat publishModrinth -Pmodrinth_confirm_publish=true
-```
-
-or a user-level Gradle property such as `%USERPROFILE%\.gradle\gradle.properties`:
-
-```properties
-modrinth_token=...
-```
-
-Do not store tokens in this repository.
-
-GitHub publishing should read the repository secret named `MODRINTH_TOKEN`.
-
-## GitHub Workflow
-
-Use the manual `modrinth publish` workflow in `.github/workflows/`.
-
-Inputs:
-
-- `dry_run`: keep this enabled to validate and print the upload plan without
-  publishing.
-- `version_type`: `release`, `beta`, or `alpha`.
-- `requested_status`: `listed`, `unlisted`, or `draft`.
-
-The workflow installs `xvfb`, runs supported-profile client smoke under a
-virtual display, runs dedicated-server smoke without `xvfb`, and captures
-`build/modrinth/upload-plan.json`, `build/release/`, `build/smoke-logs/`,
-`build/smoke-mod-lists/`, and `build/smoke-run/` as artifacts.
-
-## Git Tags And GitHub Releases
-
-After a real Modrinth publish succeeds, create an annotated Git tag for the
-released `mod_version`:
+Run locally first.
 
 ```powershell
-git tag -a "v2.7.0" <publish-workflow-head-sha> -m "Lifetime Stat Tracker 2.7.0"
-git push origin "v2.7.0"
+python -B -m unittest discover -s scripts
+python -B scripts/build.py --release
+.\gradlew.bat buildAllVersions --no-daemon --console=plain
+python -B scripts/build.py neoforge-1.20.2-1.20.4 --release
+python -B scripts/build.py neoforge-1.20.5-26.4.1 --release
 ```
 
-The tag must point at the exact commit used by the successful publish workflow.
-For a GitHub Actions publish, use the workflow run's `headSha`. Do not tag a
-later docs-only, project-page, or release-record commit as the released source.
-
-Then create one GitHub Release for that tag:
+Choose the matching manual run from these examples. Replace the branch as needed.
 
 ```powershell
-gh release create "v2.7.0" --verify-tag --title "Lifetime Stat Tracker 2.7.0" --notes "<release notes>"
+gh workflow run modrinth-publish.yml --ref codex/multiloader-stat-tracker -f dry_run=true -f destination=both
+gh workflow run modrinth-publish.yml --ref codex/multiloader-stat-tracker -f dry_run=true -f destination=modrinth -f release_profiles=neoforge
+gh workflow run modrinth-publish.yml --ref codex/multiloader-stat-tracker -f dry_run=true -f destination=both -f "release_profiles=26.1-26.4.1,neoforge-1.20.5-26.4.1"
 ```
 
-GitHub Releases are an archive and source checkpoint. Modrinth remains the
-primary download surface. Link the Modrinth project and the uploaded Modrinth
-version ids in the GitHub Release notes. When multiple supported Minecraft
-profiles are published for one `mod_version`, keep one GitHub Release and list
-each profile-suffixed Modrinth version under it.
+The first example tests all five files. The others limit scope. A patch
+release can select only one loader or one range. Never rely on the blank
+default to recover a partially completed release.
 
-## Release Notes
+## What the workflow proves
 
-Modrinth changelogs should come from a concise per-version release note file:
+1. **Plan** runs the offline tests and validates selections and catalog
+   labels. Unknown, repeated and candidate selectors fail. The release
+   workflow requires stable Minecraft releases and resolves the complete
+   list for each requested store before building. Missing or ambiguous
+   CurseForge labels and missing Modrinth release labels block the run.
+   Both stores receive the same game list and tested bytes per file.
+2. **Build** compiles each selected file exactly once. **Gameplay** downloads
+   that file and tests batches of up to four games. See [assertions and
+   local reproduction](smoke-tests.md). An incomplete batch blocks delivery.
+   Use the per-batch logs and failure diagnostics to investigate.
+3. **Validate** reassembles each profile without a Gradle invocation. It
+   verifies jar identity, Java target, loaders, dependencies, exact game
+   predicates, client mixins, required assets, SHA-512 and all runtime
+   reports and logs. `validated-<selector>` contains release/, smoke-logs/
+   and modrinth/upload-plan.json. The validation job name is part of
+   recovery provenance.
+4. **Release** downloads all selected validated archives and rechecks them
+   against the current inputs. It prepares *every* request before the
+   first possible upload. Compare `release-report-<attempt>` against the
+   downloaded jars. For each loader and range, expect the same file and
+   SHA-512 on both stores, the intended release channel, the correct ID,
+   version labels, sides, notes and dependencies. The Modrinth number is
+   `<version>+<loader>-mc<range>`. Filenames use
+   `lifetime-stat-tracker-<loader>-mc<range>-<version>.jar`.
+5. A dry run ends with plans. A real run checks credentials and duplicate
+   Modrinth numbers, uploads sequentially and records each returned ID in
+   the job summary and uploaded.txt. Store APIs do not provide an atomic
+   two-store transaction. A timeout can occur after a store accepted a file.
+   Inspect the store before any retry. Do not automatically retry a POST.
 
-```text
-gradle/release-notes/<mod_version>.md
-```
+## Retrying validation
 
-For example, `mod_version=2.2.0` should require:
+If a dependency download returns HTTP 429 during a dry-run build, first
+confirm the failure is in dependency resolution. Retry only the failed
+GitHub jobs after the cooldown. The other packaged jars remain available
+in that run. A native client crash requires checking the actual process
+log and the private extraction directories before assuming a mod crash.
+Never use this build retry procedure for an upload job.
 
-```text
-gradle/release-notes/2.2.0.md
-```
+## Recovery after a partial upload
 
-The publish tasks should fail if the release note file is missing or blank. This
-keeps Modrinth uploads focused on what changed in that release instead of
-reposting the entire project changelog.
+Record the exact workflow SHA, attempt, selected profiles, successful IDs,
+store visibility and hashes first. Verify pending or processing files in
+the store dashboard too. If a whole profile failed before either store
+accepted it, select only that missing profile in a new dry run. For a
+missing Modrinth upload use `destination=modrinth` and only missing
+profiles. Inspect any already delivered sibling's SHA-512 before proceeding.
+Never replace or duplicate an existing file to work around a mismatch.
 
-Update the active release note file as user-facing changes accumulate for the
-release being prepared. Examples include newly supported Minecraft versions,
-install notes, command changes, data migration notes, and user-visible fixes.
-Do not include internal-only build rewiring, CI plumbing, docs cleanup, or
-implementation details unless they change what users should know before
-installing the release.
+If Modrinth lists the correct file and CurseForge still needs it, select
+`destination=curseforge`, `requested_status=listed`, the original channel,
+the missing selectors and `modrinth_run_id=<source run>`. Leave dry_run
+true for the rehearsal. The source must be a completed success or failure
+of this repository's manual workflow on main with successful matching
+validation jobs. Only limited publisher and release-documentation changes
+are allowed. The workflow retrieves the original validated artifacts and
+compares every selected primary filename, version, game set, loader and
+hash with the listed Modrinth files. No rebuild occurs. A missing,
+expired, unlisted or mismatched source stops recovery. Preserve validated
+artifacts and receipts before retention expires.
 
-Use `CHANGELOG.md` for broad repo history and
-`gradle/release-notes/<version>.md` for the exact Modrinth-facing notes.
+## Later release housekeeping
 
-## Project Page Copy
-
-Modrinth project summaries and long descriptions are tracked in:
-
-```text
-gradle/modrinth-project-pages.md
-```
-
-Update this file before changing live Modrinth project metadata. The publishing
-tasks upload version files and per-version changelogs only; they do not update
-the project summary, project body, gallery, categories, or other page-level
-metadata.
-
-For local project metadata updates, provide `MODRINTH_TOKEN` from a non-repo
-location such as `.env`, PowerShell environment variables, or a user-level
-secret store. Do not print or commit token values. Save before/after API
-snapshots under ignored `build/modrinth/` artifacts when updating the live page.
+After an explicitly authorized successful Modrinth publish, tag the exact
+published commit with the annotated tag `v<mod_version>`. Push that tag
+and create one GitHub Release for that version, linking the Modrinth
+project and every published version ID. Preserve receipts for both stores.
+Do not tag a later documentation change. A rehearsal alone never triggers
+any of these actions.

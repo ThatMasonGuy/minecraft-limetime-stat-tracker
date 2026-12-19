@@ -1,145 +1,57 @@
-# Compatibility Release Playbook
+# Adding a Minecraft patch
 
-This playbook adapts the compatibility, CI, and publishing strategy from
-Inventory Sort to Lifetime Stat Tracker. It should guide implementation without
-requiring this repo to copy Inventory Sort's module layout.
+Start with [the current support table](../COMPATIBILITY.md), the latest
+checkpoint in [TODO](../TODO.md) and the [porting record](neoforge-porting.md).
+Check the current branch, default remote branch, uncommitted files and
+recent CI before changing support. Keep existing enabled selectors intact
+while experimenting.
 
-## Core Idea
+1. Check [Mojang's manifest](https://piston-meta.mojang.com/mc/game/version_manifest_v2.json)
+   and require `type=release` before adding the game. Check its version
+   JSON for the game ID and runtime JDK. Verify
+   [Fabric Loader](https://meta.fabricmc.net/v2/versions/loader),
+   [Fabric API](https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/maven-metadata.xml),
+   [NeoForge](https://maven.neoforged.net/releases/net/neoforged/neoforge/maven-metadata.xml)
+   and both store labels. Record a beta-only loader explicitly. Do not
+   infer matches from similar filenames. If a dependency is unavailable,
+   leave that loader pending and keep the other loader independent.
+2. Add the exact game's `gradle/version-profiles/<game>.properties`. Keep
+   the nearest working group anchor, class target, Loom mode and source
+   overlay. A game runtime can require a newer Java than the compiled mod.
+   For Fabric copy the existing group to a candidate with a broadened ID,
+   append the game to `modrinth_game_versions` and use exact predicates.
+   Add the group to the candidate list and pending records to smoke-tests.json.
+   For NeoForge copy the closest range in `modules/neoforge/profiles.json`,
+   set `release` false and extend `runtimes`.
+3. Use `python -B scripts/build.py <selector>` then
+   `python -B scripts/matrix.py <selector> --games <game>`. Run
+   `--side client` against a stock server and repeat the vanilla connection
+   and reconnect controls for changed transports. A startup pass alone is
+   insufficient. See [the exact assertions](smoke-tests.md).
+4. If the new game fails, reproduce on a clean pinned installation. Compare
+   the loader log, class descriptors and packaging. Try a compatible pin,
+   another existing anchor or a narrow adapter first. Keep one gameplay
+   implementation. A different runtime JDK or changed command builder is
+   insufficient by itself to justify a new public jar. Record evidence
+   when bytecode, remapping, binary APIs or dependencies require a split.
+5. Rebuild once and run the candidate without game or side filters across
+   its entire list. Archive the files, hashes and logs. A metadata-only
+   change still changes jar bytes. Replace the old enabled range only after
+   a complete pass. Remove overlapping active selectors. Record the pass
+   date, exact games, method and SHA-512 in smoke-tests.json. Refresh
+   COMPATIBILITY.md, README, TODO, CHANGELOG and the player notes as needed.
+6. Run the supported Fabric build, both enabled NeoForge builds and offline
+   tests. Commit a focused checkpoint. Push and inspect CI. Open a draft PR
+   and run the manual [store rehearsal](modrinth-publishing.md). Confirm the
+   two downloaded plans reference identical tested hashes. For a patch
+   affecting just one loader or range, explicitly select those profiles.
+   Leave unchanged published files available at their previous version.
+   Use one mod version across any new files.
 
-Build one jar per **compatibility group**, not one jar per Minecraft patch. A
-compatibility group compiles against one anchor Minecraft version, then only
-claims the exact Minecraft versions that same jar has passed launcher smoke
-testing on.
+## Review before any later public release
 
-The default design constraint is the fewest unique build artifacts possible.
-Split builds only when one jar literally cannot cover the combined Minecraft
-range because of source compatibility, dependency metadata, binary runtime
-behavior, or smoke-test evidence. This keeps publishing honest while avoiding
-duplicate builds for patch versions that share the same API shape.
-
-## What Is Simpler Here
-
-Lifetime Stat Tracker has one public mod jar. It does not need Inventory Sort's
-Core/Sort/Search/Catalogue module split or multi-install public jar matrix.
-
-The first release pipeline can therefore focus on:
-
-- one mod id: `lifetime-stat-tracker`
-- one release jar per compatibility group
-- one client smoke install set
-- one dedicated-server smoke install set for optional server component launch
-  and world identity resolution
-- optional full client-to-dedicated-server identity handshake smoke later
-
-## What Is Still Risky
-
-The migration still touches version-sensitive APIs:
-
-- stat packet mixin and packet accessor methods
-- advancement progress internals
-- custom payload registration and codecs
-- client and server command APIs
-- stat request packet construction
-- server identity reflection
-- Java and Mixin compatibility levels
-- Minecraft `26.x` non-remap build behavior
-
-## Profile Model
-
-Each profile should describe:
-
-- `minecraft_version`: compile anchor used by Loom and mappings.
-- `profile_id`: release folder and Modrinth suffix.
-- `minecraft_dependency`: loader dependency range written into mod metadata.
-- `modrinth_game_versions`: exact game versions to list after smoke testing.
-- `compat_group`: optional source overlay folder for version-specific APIs.
-- `java_version`: Java toolchain and generated Mixin compatibility level.
-- Loader/build-tool versions.
-- A `26.x` non-remap flag if required.
-
-Candidate profiles should start aligned with source compatibility groups. Split
-profiles only when compile probes, binary runtime checks, dependency metadata,
-or smoke tests prove that one jar cannot honestly cover the proposed range.
-
-Keep two profile lists:
-
-- `candidate_minecraft_version_profiles`: builds or experiments that are not
-  publishable yet.
-- `supported_minecraft_version_profiles`: profiles that have compiled, passed
-  required client and dedicated-server launcher smoke testing for every listed
-  game version, and can be published.
-
-## Source Layout
-
-Keep shared behavior in the normal source tree. Add compatibility overlays only
-for API drift that cannot compile across the whole range.
-
-Suggested layout:
-
-```text
-src/main/java/
-src/client/java/
-src/compat/<compat_group>/main/java/
-src/compat/<compat_group>/client/java/
-src/compat/<compat_group>/main/resources/
-src/compat/<compat_group>/client/resources/
-```
-
-Prefer small adapters, wrappers, or replacement mixins over copying
-`LifetimeStatsManager`.
-
-## Verification Ladder
-
-Use a fast local loop and move expensive proof to CI:
-
-1. Current/default-profile build for normal development.
-2. Targeted profile build when touching a specific Minecraft version.
-3. Build all supported profiles when changing metadata, overlays, packaging, or
-   shared code with cross-version risk.
-4. Focused client or dedicated-server launcher smoke test for suspected runtime
-   issues.
-5. Full client-plus-server smoke matrix in GitHub Actions before publishing.
-
-The key invariant is that the packaged release jar launches as both a client mod
-and an optional dedicated-server mod under every Minecraft version listed in
-`modrinth_game_versions`.
-
-## Publishing Gate
-
-Publishing should only target supported profiles.
-
-Before publishing:
-
-1. Bump `mod_version`.
-2. Create or update `gradle/release-notes/<mod_version>.md` with user-facing
-   changes for that release.
-3. Build every supported profile.
-4. Verify release jar metadata and Modrinth upload metadata.
-5. Run client and dedicated-server launcher smoke tests for every listed game
-   version.
-6. Dry-run the Modrinth upload plan.
-7. Publish through a guarded manual workflow after review.
-
-Do not list a Minecraft version on Modrinth because it probably works. List it
-only after the exact packaged jar has launched on that version.
-
-## Local vs GitHub
-
-Local development should stay fast. The normal push/PR workflow should run a
-default-profile build and metadata checks. The manual publish workflow should
-install all required Java toolchains, run the expensive smoke matrix under a
-virtual display where needed for client launches, run server launches without
-`xvfb`, and publish only after that gate passes.
-
-## Release Notes
-
-Keep two changelog tracks:
-
-- `CHANGELOG.md`: broad repo history, including internal build, CI, migration,
-  and implementation details.
-- `gradle/release-notes/<mod_version>.md`: concise Modrinth-facing notes for
-  users installing that specific version.
-
-Update release notes as user-facing changes happen. Skip internal-only docs,
-CI, or refactor details unless they affect install, compatibility, commands, or
-visible behavior.
+Confirm the user requested release, the targets are on the intended commit,
+the notes are current and the workflow rehearsal is green. Run the guarded
+workflow on main only when authorized. Keep the source SHA, store IDs and
+receipts. Follow [the repository rules](../AGENTS.md) for the exact release
+tag and one GitHub Release. Do not update store listings as a side effect.

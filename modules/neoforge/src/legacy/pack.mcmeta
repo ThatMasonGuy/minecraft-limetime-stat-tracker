@@ -1,0 +1,7 @@
+{
+  "pack": {
+    "description": "Lifetime Stat Tracker",
+    "pack_format": 18,
+    "supported_formats": [18, 48]
+  }
+}

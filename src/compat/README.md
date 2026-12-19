@@ -13,7 +13,9 @@ src/compat/<compat_group>/client/java/
 src/compat/<compat_group>/client/resources/
 ```
 
-Keep shared logic in `src/main/java` and `src/client/java`. Add compatibility
+Keep shared logic in src/common/java and src/commonClient/java. Fabric
+entry points live in src/main/java and src/client/java. NeoForge compiles
+the matching packet accessors and its own transport. Add compatibility
 group code only when a Minecraft version range needs different class names,
 method signatures, mixin targets, packet APIs, command builders, or small API
 adapters.
@@ -27,12 +29,10 @@ src/compat/1.21.11/
 src/compat/26.x/
 ```
 
-Release profiles should align with these source groups by default. Split a
-release profile away from its source group only when compile probes, binary
-runtime checks, dependency metadata, or smoke tests prove that one jar cannot
-honestly cover the proposed range.
-The target is the fewest unique builds possible; compatibility overlays exist
-only for API shapes that cannot share source.
+An overlay can serve multiple release games. The 1.20.5-1.21.10
+overlay also builds the jar tested on 1.21.11. The direct 1.21.11
+profile remains useful for rapid development. See
+[compatibility](../../COMPATIBILITY.md) for the actual release groups.
 
 Recommended package ownership:
 
