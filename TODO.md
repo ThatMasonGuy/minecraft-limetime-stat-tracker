@@ -7,26 +7,32 @@
 from 1.20.2 through 26.4.1. There are no candidate groups. See the
 [exact compatibility table](COMPATIBILITY.md).
 
-Removed the Fabric snapshot, an unused pre-release profile and the
-CurseForge exception. Every selected store must recognize every game.
-Both loaders built locally. All 15 offline publisher tests passed,
-including simulated two-store uploads and the manual main-branch guard.
-A fresh Windows run passed all seven stable Fabric 26.x games after a
-26.3 client exit on the first attempt. The jar hash stayed the same.
+[Two-store dry run 50423380968](https://github.com/ThatMasonGuy/minecraft-limetime-stat-tracker/actions/runs/50423380968) passed at `40c6ed8` after one
+Maven Central rate limit. All 50 installed client and server pairs passed
+on both Windows and GitHub Actions Ubuntu. Verified all five packaged jars,
+100 hosted logs and ten complete store plans. All 15 offline tests passed.
+The live upload step was skipped. See [the verification record](gradle/verification/2.9.0.md)
+and [full hashes](gradle/smoke-tests.json). This commit records evidence.
 
 ## Next steps
 
-1. Run [the two-store workflow](.github/workflows/modrinth-publish.yml)
-   on the stable-only commit with `dry_run=true`, `destination=both`
-   and blank profile and recovery inputs. Check 50 installed pairs,
-   100 logs, five jars and ten plans. Record the run and hashes in
-   [verification](gradle/verification/2.9.0.md) and [the matrix](gradle/smoke-tests.json).
+1. Keep the PR in draft pending a separate release decision. No merge,
+   upload, tag, GitHub Release or listing edit is authorized.
 2. Recheck the [vanilla login sequence](gradle/smoke-tests.md#neoforge-vanilla-logins)
-   when newer NeoForge 26.4 and 26.4.1 builds become available.
-3. Keep the PR in draft pending a separate release decision. Follow the
-   [release guide](gradle/modrinth-publishing.md) for a fresh rehearsal at
-   the intended release commit. Do not merge, publish, tag or edit listings
-   without authorization.
+   when newer NeoForge 26.4 and 26.4.1 builds become available. If the
+   Windows 26.3 client exits again on either loader, capture the JVM or
+   OS failure details. Both groups passed on unchanged jars with two workers.
+3. At the intended release commit, repeat the [two-store rehearsal](gradle/modrinth-publishing.md)
+   with `dry_run=true`, `destination=both` and blank profile and recovery
+   inputs. Inspect the plans and confirm every stable game on both stores
+   before any authorized deployment.
+
+## Local files
+
+The ignored `build/verification-2.9.0` folder holds the evidence archives.
+The temporary `%TEMP%\lst-matrix-b382c16` test workspace remains on the
+original Windows machine. Automated approval blocked recursive cleanup.
+Never use this test workspace as evidence for a new release.
 
 ## History
 
