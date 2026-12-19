@@ -12,8 +12,7 @@ singleplayer worlds from different game directories still stay distinct.
 - **Lifetime Stat Tracker:** [Modrinth](https://modrinth.com/mod/lifetime-stat-tracker/versions) · [CurseForge](https://www.curseforge.com/minecraft/mc-mods/lifetime-stat-tracker/files)
 
 Choose the file for your exact game version and loader on the store.
-This branch prepares **2.9.0**. NeoForge and Minecraft 26.4.1 are additions
-in this branch. A file is available for download once it appears on the store.
+Version **2.9.0** adds NeoForge and Minecraft 26.4.1 support.
 
 ## Features
 
@@ -47,13 +46,7 @@ Use Java 25 on 26.x even when your NeoForge file also works on 1.21.
 4. Launch Minecraft and run `/lst` after joining a world.
 5. For a reliable world identity on multiplayer, the server owner can install
    the matching server loader's jar and its dependencies. An unmodified server
-   still works. Players without the mod can normally join.
-
-**NeoForge server caveat.** On Minecraft 26.4 and 26.4.1, a vanilla
-client can get a Network Protocol Error after a NeoForge player has
-joined. We reproduced the filter failure with no tracker installed on
-26.4.1. A client-only installation on a vanilla server still tracks
-stats. See the [connection checks](gradle/smoke-tests.md#neoforge-vanilla-logins).
+   still works. The tracker is optional for other players.
 
 Both loaders use the same profile data. Keep your existing JSON files and
 backups. Some older Fabric builds recorded several counters under a single

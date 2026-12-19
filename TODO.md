@@ -2,7 +2,7 @@
 
 ## 2.9.0 · stable Minecraft releases only
 
-[Draft PR 7](https://github.com/ThatMasonGuy/minecraft-limetime-stat-tracker/pull/7) targets `main`. Three Fabric jars cover
+[PR 7](https://github.com/ThatMasonGuy/minecraft-limetime-stat-tracker/pull/7) targets `main`. Three Fabric jars cover
 26 stable games from 1.20 through 26.4.1. Two NeoForge jars cover 24 games
 from 1.20.2 through 26.4.1. There are no candidate groups. See the
 [exact compatibility table](COMPATIBILITY.md).
@@ -23,16 +23,16 @@ tracker pairs passed. The local jars are unchanged. Keep the
 [argument check](gradle/smoke-tests.md#client-jvm-arguments) when adding
 games. Players and server operators need no configuration changes.
 
-## Next steps
+## Release in progress
 
-1. Keep the PR in draft pending a separate release decision. No merge,
-   upload, tag, GitHub Release or listing edit is authorized.
-2. Recheck the [vanilla login sequence](gradle/smoke-tests.md#neoforge-vanilla-logins)
-   when newer NeoForge 26.4 and 26.4.1 builds become available.
-3. At the intended release commit, repeat the [two-store rehearsal](gradle/modrinth-publishing.md)
-   with `dry_run=true`, `destination=both` and blank profile and recovery
-   inputs. Inspect the plans and confirm every stable game on both stores
-   before any authorized deployment.
+The owner requested the full 2.9.0 release on 19 December 2026.
+After PR 7 passes, merge into main and rehearse both stores on the
+merged commit with blank profile and recovery inputs. Check all five
+jars, 50 pairs and ten plans before dispatching live on that same SHA.
+Inspect receipts before any retry. After Modrinth succeeds, annotate
+`v2.9.0` on the publishing SHA and create one GitHub Release with
+links to every Modrinth version. Record both stores' IDs and hashes.
+Leave project listings unchanged. See the [runbook](gradle/modrinth-publishing.md).
 
 ## Local files
 

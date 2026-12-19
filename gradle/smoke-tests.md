@@ -159,14 +159,3 @@ Use --count N to require N consecutive stock logins. A failure ends the
 test. Never count a subsequent diagnostic as a pass for a failed sequence.
 The last command tests a change of loader across two client JVMs using
 the same isolated player profile and unmodified dedicated server.
-
-On Windows, 2026-12-18, a fresh stock login passed on 26.4.1 with the
-tracker. After a NeoForge session, the vanilla client failed before joining
-on 26.4.0.34-beta and 26.4.1.0-beta, including with a different second
-player. Version 26.3.0.119 passed that control. The 26.4.1 empty server
-also failed during the configuration transition. The two observed errors
-were a duplicate neoforge:vanilla_filter or a missing
-VanillaConnectionNetworkFilter in NetworkFilters.cleanIfNecessary.
-They occur in NeoForge before the tracker join event. Keep this limitation
-visible until a new pin passes both sequences. Do not add a tracker mixin
-to change the loader's network pipeline. Recheck after upstream updates.

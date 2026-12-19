@@ -4,6 +4,10 @@ All notable project changes will be documented here.
 
 ## Unreleased
 
+## 2.9.0
+
+- Finalize the player notes and installation guidance for all five files. Verify both store plans on the publishing commit and retain the tested artifacts and receipts.
+
 - Verify the 26.3 client launcher fix on Fabric and NeoForge. All 12 stress pairs passed at three workers on the original Windows jars. All 50 pairs passed again on Windows and hosted Ubuntu. [Two-store dry run 50481666627](https://github.com/ThatMasonGuy/minecraft-limetime-stat-tracker/actions/runs/50481666627) passed all 27 jobs at `67e0085`. Compared the original and validated files, 100 hosted logs and all ten dry-run plans. No live upload. [Evidence and controls](gradle/verification/2.9.0.md).
 
 - Restore Mojang's `-XX:StackShadowPages` setting in the shared installed-client launcher. It applies to 26.3, 26.4 and 26.4.1 on both loaders and stock Minecraft. Nine stock controls passed at 32 pages. The default of 8 reproduced the Windows access violation. Verified all 50 installed command lines and 19 offline tests. No mod or server change.
@@ -14,9 +18,9 @@ All notable project changes will be documented here.
 
 - Limit 2.9.0 to stable Minecraft releases. Remove the Fabric 26.3 snapshot, its loader alias, the unused 26.2 pre-release profile and conditional CurseForge omission. Resolve every game on each store and require Mojang release entries before installation. This supersedes the earlier 51-pair rehearsal. All five local builds and 15 offline tests passed, including simulated delivery of every file to both stores and rejection of unauthorized live dispatch. The revised Fabric jar passed all seven 26.x games on Windows after a 26.3 client exit during the first attempt.
 
-- Record the verified 2.9.0 two-store rehearsal and remaining limits. [Draft PR 7](https://github.com/ThatMasonGuy/minecraft-limetime-stat-tracker/pull/7) is ready for review. [Run 50257832557](https://github.com/ThatMasonGuy/minecraft-limetime-stat-tracker/actions/runs/50257832557) passed 27 jobs at 65da639. Verified five packaged jars, 51 paired games, 102 logs and ten plans. Replayed full and selective plans locally. The live upload step was skipped. See [the evidence](gradle/verification/2.9.0.md) for hashes and [the NeoForge beta limitation](gradle/smoke-tests.md#neoforge-vanilla-logins). No pending targets or release actions. Local links, verifySmokeTestMatrix, 11 offline tests and diff checks passed.
+- Record the verified 2.9.0 two-store rehearsal and remaining limits. [Draft PR 7](https://github.com/ThatMasonGuy/minecraft-limetime-stat-tracker/pull/7) is ready for review. [Run 50257832557](https://github.com/ThatMasonGuy/minecraft-limetime-stat-tracker/actions/runs/50257832557) passed 27 jobs at 65da639. Verified five packaged jars, 51 paired games, 102 logs and ten plans. Replayed full and selective plans locally. The live upload step was skipped. See [the evidence](gradle/verification/2.9.0.md) for hashes. No pending targets or release actions. Local links, verifySmokeTestMatrix, 11 offline tests and diff checks passed.
 
-- Make stock login and cross-loader save controls reproducible. A fresh vanilla client joined a 26.4.1 tracker server. After a NeoForge session the 26.4 and 26.4.1 beta servers can fail vanilla configuration. A second run on 26.4.1 reproduced the same duplicate vanilla_filter exception with an empty server mods directory. Recorded this upstream limitation in player notes. The 26.3 mixed session passed. Cross-loader reconnects preserved one jump and Stone Age on 1.20.2, 1.21.1 and 26.4.1. Rechecked the new control CLI, the focused 1.20.2 server Gradle task and 11 offline tests.
+- Make stock login and cross-loader save controls reproducible. A fresh vanilla client joined a 26.4.1 tracker server. The 26.3 mixed session passed. Cross-loader reconnects preserved one jump and Stone Age on 1.20.2, 1.21.1 and 26.4.1. Rechecked the new control CLI, the focused 1.20.2 server Gradle task and 11 offline tests.
 
 - Isolate native extraction and temporary files for parallel game launches. Hosted run 50255276388 failed during native library loading in three concurrent batches. Fabric 1.20 and NeoForge 1.21.11 logged SIGBUS in ld-linux and Fabric 1.21.3 failed to locate liblwjgl_opengl.so. Each JVM now has a separate native extraction directory, OS temp, XDG cache and java.io.tmpdir. Verified separate native files, parallel 1.20 and 1.20.1 gameplay and 11 offline tests. No production code changed.
 

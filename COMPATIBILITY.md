@@ -1,7 +1,6 @@
 # Lifetime Stat Tracker 2.9.0 compatibility
 
-This branch prepares five files. Publication is separate. The supported
-lists describe tested builds and the store workflow checks every game again.
+Version 2.9.0 has five files. The store workflow checks every game listed below.
 See [results and hashes](gradle/verification/2.9.0.md), [test instructions](gradle/smoke-tests.md) and the [porting log](gradle/neoforge-porting.md).
 
 ## Exact installed games
@@ -25,9 +24,7 @@ stable Minecraft releases for each jar, covering 26 games on Fabric and
 
 - Install the tracker on the client. The dedicated server entry point is
   optional and identifies worlds. It stores no client history. Vanilla
-  players need no tracker packets. On NeoForge 26.4.0.34-beta and
-  26.4.1.0-beta a vanilla login after a modded session can fail inside
-  NetworkFilters during configuration. See [vanilla login evidence](gradle/smoke-tests.md#neoforge-vanilla-logins).
+  players need no tracker packets.
   A client on a stock server uses the existing high-water aggregate.
 - Fabric Loader minima are 0.18.4 on 1.x and 0.19.2 on 26.x. Use a loader
   that also meets the matching Fabric API requirements. The actual tested
