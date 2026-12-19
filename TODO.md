@@ -1,18 +1,22 @@
 # Lifetime Stat Tracker handoff
 
-## 2.9.0 · stable Minecraft releases only
+## Released 2.9.0 on 19 December 2026
 
-[PR 7](https://github.com/ThatMasonGuy/minecraft-limetime-stat-tracker/pull/7) targets `main`. Three Fabric jars cover
-26 stable games from 1.20 through 26.4.1. Two NeoForge jars cover 24 games
-from 1.20.2 through 26.4.1. There are no candidate groups. See the
-[exact compatibility table](COMPATIBILITY.md).
+The annotated [`v2.9.0` tag and GitHub Release](https://github.com/ThatMasonGuy/minecraft-limetime-stat-tracker/releases/tag/v2.9.0)
+point to publishing commit `d532a734b60cb9df5c339f0abbedaa21a3d7f49c`.
+Three Fabric jars cover 26 stable Minecraft versions from 1.20 through
+26.4.1. Two NeoForge jars cover 24 from 1.20.2 through 26.4.1.
+There are no candidates. See the [exact version table](COMPATIBILITY.md).
 
-[Two-store dry run 50481666627](https://github.com/ThatMasonGuy/minecraft-limetime-stat-tracker/actions/runs/50481666627)
-passed all 27 jobs at `67e0085`. All 50 installed pairs passed on Windows
-with three workers and again on GitHub Actions Ubuntu. Verified 100
-hosted logs, five packaged and validated jar pairs, ten complete store
-plans and 19 offline tests. The live upload step was skipped. See the
-[verification record](gradle/verification/2.9.0.md) and [full hashes](gradle/smoke-tests.json).
+The [first publish](https://github.com/ThatMasonGuy/minecraft-limetime-stat-tracker/actions/runs/50486105468) at `3335ce9` passed
+50 installed pairs and delivered Fabric 1.20 through 1.20.4 to both
+stores. [PR 8](https://github.com/ThatMasonGuy/minecraft-limetime-stat-tracker/pull/8) fixed and tested the Modrinth title limit.
+The [four-file rehearsal](https://github.com/ThatMasonGuy/minecraft-limetime-stat-tracker/actions/runs/50487411659) and
+[final publish](https://github.com/ThatMasonGuy/minecraft-limetime-stat-tracker/actions/runs/50488201116) each passed 45 pairs.
+Modrinth lists all five files and CurseForge approved all five.
+All ten downloads matched their tested jars. See the
+[store IDs and release evidence](gradle/verification/2.9.0.md) and
+[full hashes](gradle/smoke-tests.json). Project descriptions were unchanged.
 
 ## Windows 26.3 resolved
 
@@ -23,23 +27,13 @@ tracker pairs passed. The local jars are unchanged. Keep the
 [argument check](gradle/smoke-tests.md#client-jvm-arguments) when adding
 games. Players and server operators need no configuration changes.
 
-## Partial 2.9.0 delivery
+## Next release
 
-[PR 7](https://github.com/ThatMasonGuy/minecraft-limetime-stat-tracker/pull/7) merged at `3335ce9`.
-The [main rehearsal](https://github.com/ThatMasonGuy/minecraft-limetime-stat-tracker/actions/runs/50485363121)
-passed. The [initial publish](https://github.com/ThatMasonGuy/minecraft-limetime-stat-tracker/actions/runs/50486105468)
-passed all 50 installed pairs and all validations. Both stores accepted
-`1.20-1.20.4` as Modrinth `lcPuwzDB` and CurseForge `10435463`. Do not
-repeat those uploads. The second Modrinth title exceeded 64 characters.
-The publisher now checks title and number lengths in preflight and plans.
-
-Rehearse and then publish only the four missing profiles on main with
-both stores selected and a blank recovery run ID. Use this exact list.
-
-`1.20.5-1.21.11,26.1-26.4.1,neoforge-1.20.2-1.20.4,neoforge-1.20.5-26.4.1`
-
-Verify all receipts and downloads, tag the publishing commit that
-completes the set, then record both source commits and all file IDs.
+No delivery or recovery is pending for 2.9.0. Keep both store receipts
+for each file and leave the tag on the commit that completed delivery.
+For the next change, follow the [patch playbook](gradle/compatibility-release-playbook.md)
+and [publishing guide](gradle/modrinth-publishing.md). Use a new version,
+new player notes and a fresh full rehearsal before publishing.
 
 ## Local files
 
