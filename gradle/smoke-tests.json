@@ -9,27 +9,27 @@
         "1.20": {
           "status": "pass",
           "tested_at": "2026-12-19",
-          "method": "Installed paired gameplay on Windows and GitHub Actions Ubuntu, run 50423380968"
+          "method": "Installed paired gameplay on Windows with three workers and GitHub Actions Ubuntu, run 50481666627"
         },
         "1.20.1": {
           "status": "pass",
           "tested_at": "2026-12-19",
-          "method": "Installed paired gameplay on Windows and GitHub Actions Ubuntu, run 50423380968"
+          "method": "Installed paired gameplay on Windows with three workers and GitHub Actions Ubuntu, run 50481666627"
         },
         "1.20.2": {
           "status": "pass",
           "tested_at": "2026-12-19",
-          "method": "Installed paired gameplay on Windows and GitHub Actions Ubuntu, run 50423380968"
+          "method": "Installed paired gameplay on Windows with three workers and GitHub Actions Ubuntu, run 50481666627"
         },
         "1.20.3": {
           "status": "pass",
           "tested_at": "2026-12-19",
-          "method": "Installed paired gameplay on Windows and GitHub Actions Ubuntu, run 50423380968"
+          "method": "Installed paired gameplay on Windows with three workers and GitHub Actions Ubuntu, run 50481666627"
         },
         "1.20.4": {
           "status": "pass",
           "tested_at": "2026-12-19",
-          "method": "Installed paired gameplay on Windows and GitHub Actions Ubuntu, run 50423380968"
+          "method": "Installed paired gameplay on Windows with three workers and GitHub Actions Ubuntu, run 50481666627"
         }
       },
       "windows_sha512": "1662ac7f285df257ea79d8bee5aa11bec225e3d767965a98064174f1cb42e18bab108b0016cbe74d24a208ba9001a27e0f8cf4b11de68bccfd6232a4fb62f698"
@@ -42,72 +42,72 @@
         "1.20.5": {
           "status": "pass",
           "tested_at": "2026-12-19",
-          "method": "Installed paired gameplay on Windows and GitHub Actions Ubuntu, run 50423380968"
+          "method": "Installed paired gameplay on Windows with three workers and GitHub Actions Ubuntu, run 50481666627"
         },
         "1.20.6": {
           "status": "pass",
           "tested_at": "2026-12-19",
-          "method": "Installed paired gameplay on Windows and GitHub Actions Ubuntu, run 50423380968"
+          "method": "Installed paired gameplay on Windows with three workers and GitHub Actions Ubuntu, run 50481666627"
         },
         "1.21": {
           "status": "pass",
           "tested_at": "2026-12-19",
-          "method": "Installed paired gameplay on Windows and GitHub Actions Ubuntu, run 50423380968"
+          "method": "Installed paired gameplay on Windows with three workers and GitHub Actions Ubuntu, run 50481666627"
         },
         "1.21.1": {
           "status": "pass",
           "tested_at": "2026-12-19",
-          "method": "Installed paired gameplay on Windows and GitHub Actions Ubuntu, run 50423380968"
+          "method": "Installed paired gameplay on Windows with three workers and GitHub Actions Ubuntu, run 50481666627"
         },
         "1.21.2": {
           "status": "pass",
           "tested_at": "2026-12-19",
-          "method": "Installed paired gameplay on Windows and GitHub Actions Ubuntu, run 50423380968"
+          "method": "Installed paired gameplay on Windows with three workers and GitHub Actions Ubuntu, run 50481666627"
         },
         "1.21.3": {
           "status": "pass",
           "tested_at": "2026-12-19",
-          "method": "Installed paired gameplay on Windows and GitHub Actions Ubuntu, run 50423380968"
+          "method": "Installed paired gameplay on Windows with three workers and GitHub Actions Ubuntu, run 50481666627"
         },
         "1.21.4": {
           "status": "pass",
           "tested_at": "2026-12-19",
-          "method": "Installed paired gameplay on Windows and GitHub Actions Ubuntu, run 50423380968"
+          "method": "Installed paired gameplay on Windows with three workers and GitHub Actions Ubuntu, run 50481666627"
         },
         "1.21.5": {
           "status": "pass",
           "tested_at": "2026-12-19",
-          "method": "Installed paired gameplay on Windows and GitHub Actions Ubuntu, run 50423380968"
+          "method": "Installed paired gameplay on Windows with three workers and GitHub Actions Ubuntu, run 50481666627"
         },
         "1.21.6": {
           "status": "pass",
           "tested_at": "2026-12-19",
-          "method": "Installed paired gameplay on Windows and GitHub Actions Ubuntu, run 50423380968"
+          "method": "Installed paired gameplay on Windows with three workers and GitHub Actions Ubuntu, run 50481666627"
         },
         "1.21.7": {
           "status": "pass",
           "tested_at": "2026-12-19",
-          "method": "Installed paired gameplay on Windows and GitHub Actions Ubuntu, run 50423380968"
+          "method": "Installed paired gameplay on Windows with three workers and GitHub Actions Ubuntu, run 50481666627"
         },
         "1.21.8": {
           "status": "pass",
           "tested_at": "2026-12-19",
-          "method": "Installed paired gameplay on Windows and GitHub Actions Ubuntu, run 50423380968"
+          "method": "Installed paired gameplay on Windows with three workers and GitHub Actions Ubuntu, run 50481666627"
         },
         "1.21.9": {
           "status": "pass",
           "tested_at": "2026-12-19",
-          "method": "Installed paired gameplay on Windows and GitHub Actions Ubuntu, run 50423380968"
+          "method": "Installed paired gameplay on Windows with three workers and GitHub Actions Ubuntu, run 50481666627"
         },
         "1.21.10": {
           "status": "pass",
           "tested_at": "2026-12-19",
-          "method": "Installed paired gameplay on Windows and GitHub Actions Ubuntu, run 50423380968"
+          "method": "Installed paired gameplay on Windows with three workers and GitHub Actions Ubuntu, run 50481666627"
         },
         "1.21.11": {
           "status": "pass",
           "tested_at": "2026-12-19",
-          "method": "Installed paired gameplay on Windows and GitHub Actions Ubuntu, run 50423380968"
+          "method": "Installed paired gameplay on Windows with three workers and GitHub Actions Ubuntu, run 50481666627"
         }
       },
       "windows_sha512": "4ad072df7d793fc523c9ef899c7afa3fcaeba8bb81826576049054c92cff37b4c33cf7698a43b2fdcd2325dafb98053b68a956e097b16cc605b0e516360cfd2b"
@@ -115,42 +115,42 @@
     "26.1-26.4.1": {
       "profile_id": "26.1-26.4.1",
       "file": "lifetime-stat-tracker-fabric-mc26.1-26.4.1-2.9.0.jar",
-      "sha512": "b8662bdeecaee1bd8f8244653042f3af811600a6adb62abdbf8c8eb16d5ab3560ebfe68e2385beba42ec5e464c2b05c0f2c7f337f8b0d46fd41e0ae4afa31708",
+      "sha512": "7586978225d3a8896e05b833e0fafd40affeace7098082f89b7b04af75db67e2eed5ce3b72dc43de8a74f33e1dcbea0130c12a5bf9e78fa91146cf255d165a23",
       "game_versions": {
         "26.1": {
           "status": "pass",
           "tested_at": "2026-12-19",
-          "method": "Installed paired gameplay on Windows and GitHub Actions Ubuntu, run 50423380968"
+          "method": "Installed paired gameplay on Windows with three workers and GitHub Actions Ubuntu, run 50481666627"
         },
         "26.1.1": {
           "status": "pass",
           "tested_at": "2026-12-19",
-          "method": "Installed paired gameplay on Windows and GitHub Actions Ubuntu, run 50423380968"
+          "method": "Installed paired gameplay on Windows with three workers and GitHub Actions Ubuntu, run 50481666627"
         },
         "26.1.2": {
           "status": "pass",
           "tested_at": "2026-12-19",
-          "method": "Installed paired gameplay on Windows and GitHub Actions Ubuntu, run 50423380968"
+          "method": "Installed paired gameplay on Windows with three workers and GitHub Actions Ubuntu, run 50481666627"
         },
         "26.2": {
           "status": "pass",
           "tested_at": "2026-12-19",
-          "method": "Installed paired gameplay on Windows and GitHub Actions Ubuntu, run 50423380968"
+          "method": "Installed paired gameplay on Windows with three workers and GitHub Actions Ubuntu, run 50481666627"
         },
         "26.3": {
           "status": "pass",
           "tested_at": "2026-12-19",
-          "method": "Installed paired gameplay on Windows and GitHub Actions Ubuntu, run 50423380968"
+          "method": "Installed paired gameplay on Windows with three workers and GitHub Actions Ubuntu, run 50481666627"
         },
         "26.4": {
           "status": "pass",
           "tested_at": "2026-12-19",
-          "method": "Installed paired gameplay on Windows and GitHub Actions Ubuntu, run 50423380968"
+          "method": "Installed paired gameplay on Windows with three workers and GitHub Actions Ubuntu, run 50481666627"
         },
         "26.4.1": {
           "status": "pass",
           "tested_at": "2026-12-19",
-          "method": "Installed paired gameplay on Windows and GitHub Actions Ubuntu, run 50423380968"
+          "method": "Installed paired gameplay on Windows with three workers and GitHub Actions Ubuntu, run 50481666627"
         }
       },
       "windows_sha512": "2c980718ae3cd429513b866db34218bb856227a9b3343b8413a23968167337d0c91f458759232aecb9e0f964cd00f3db34403ff00c9d2692af8c9036dc63e830"
@@ -163,17 +163,17 @@
         "1.20.2": {
           "status": "pass",
           "tested_at": "2026-12-19",
-          "method": "Installed paired gameplay on Windows and GitHub Actions Ubuntu, run 50423380968"
+          "method": "Installed paired gameplay on Windows with three workers and GitHub Actions Ubuntu, run 50481666627"
         },
         "1.20.3": {
           "status": "pass",
           "tested_at": "2026-12-19",
-          "method": "Installed paired gameplay on Windows and GitHub Actions Ubuntu, run 50423380968"
+          "method": "Installed paired gameplay on Windows with three workers and GitHub Actions Ubuntu, run 50481666627"
         },
         "1.20.4": {
           "status": "pass",
           "tested_at": "2026-12-19",
-          "method": "Installed paired gameplay on Windows and GitHub Actions Ubuntu, run 50423380968"
+          "method": "Installed paired gameplay on Windows with three workers and GitHub Actions Ubuntu, run 50481666627"
         }
       },
       "windows_sha512": "a2b35fed8e4d8194129fc74bbe12cd6d327598997044e67fa13e4f088f94b3ab6d4b981371b8236976f4d01c65f0602e2d5857041300184ef188bf3eb6afc548"
@@ -186,107 +186,107 @@
         "1.20.5": {
           "status": "pass",
           "tested_at": "2026-12-19",
-          "method": "Installed paired gameplay on Windows and GitHub Actions Ubuntu, run 50423380968"
+          "method": "Installed paired gameplay on Windows with three workers and GitHub Actions Ubuntu, run 50481666627"
         },
         "1.20.6": {
           "status": "pass",
           "tested_at": "2026-12-19",
-          "method": "Installed paired gameplay on Windows and GitHub Actions Ubuntu, run 50423380968"
+          "method": "Installed paired gameplay on Windows with three workers and GitHub Actions Ubuntu, run 50481666627"
         },
         "1.21": {
           "status": "pass",
           "tested_at": "2026-12-19",
-          "method": "Installed paired gameplay on Windows and GitHub Actions Ubuntu, run 50423380968"
+          "method": "Installed paired gameplay on Windows with three workers and GitHub Actions Ubuntu, run 50481666627"
         },
         "1.21.1": {
           "status": "pass",
           "tested_at": "2026-12-19",
-          "method": "Installed paired gameplay on Windows and GitHub Actions Ubuntu, run 50423380968"
+          "method": "Installed paired gameplay on Windows with three workers and GitHub Actions Ubuntu, run 50481666627"
         },
         "1.21.2": {
           "status": "pass",
           "tested_at": "2026-12-19",
-          "method": "Installed paired gameplay on Windows and GitHub Actions Ubuntu, run 50423380968"
+          "method": "Installed paired gameplay on Windows with three workers and GitHub Actions Ubuntu, run 50481666627"
         },
         "1.21.3": {
           "status": "pass",
           "tested_at": "2026-12-19",
-          "method": "Installed paired gameplay on Windows and GitHub Actions Ubuntu, run 50423380968"
+          "method": "Installed paired gameplay on Windows with three workers and GitHub Actions Ubuntu, run 50481666627"
         },
         "1.21.4": {
           "status": "pass",
           "tested_at": "2026-12-19",
-          "method": "Installed paired gameplay on Windows and GitHub Actions Ubuntu, run 50423380968"
+          "method": "Installed paired gameplay on Windows with three workers and GitHub Actions Ubuntu, run 50481666627"
         },
         "1.21.5": {
           "status": "pass",
           "tested_at": "2026-12-19",
-          "method": "Installed paired gameplay on Windows and GitHub Actions Ubuntu, run 50423380968"
+          "method": "Installed paired gameplay on Windows with three workers and GitHub Actions Ubuntu, run 50481666627"
         },
         "1.21.6": {
           "status": "pass",
           "tested_at": "2026-12-19",
-          "method": "Installed paired gameplay on Windows and GitHub Actions Ubuntu, run 50423380968"
+          "method": "Installed paired gameplay on Windows with three workers and GitHub Actions Ubuntu, run 50481666627"
         },
         "1.21.7": {
           "status": "pass",
           "tested_at": "2026-12-19",
-          "method": "Installed paired gameplay on Windows and GitHub Actions Ubuntu, run 50423380968"
+          "method": "Installed paired gameplay on Windows with three workers and GitHub Actions Ubuntu, run 50481666627"
         },
         "1.21.8": {
           "status": "pass",
           "tested_at": "2026-12-19",
-          "method": "Installed paired gameplay on Windows and GitHub Actions Ubuntu, run 50423380968"
+          "method": "Installed paired gameplay on Windows with three workers and GitHub Actions Ubuntu, run 50481666627"
         },
         "1.21.9": {
           "status": "pass",
           "tested_at": "2026-12-19",
-          "method": "Installed paired gameplay on Windows and GitHub Actions Ubuntu, run 50423380968"
+          "method": "Installed paired gameplay on Windows with three workers and GitHub Actions Ubuntu, run 50481666627"
         },
         "1.21.10": {
           "status": "pass",
           "tested_at": "2026-12-19",
-          "method": "Installed paired gameplay on Windows and GitHub Actions Ubuntu, run 50423380968"
+          "method": "Installed paired gameplay on Windows with three workers and GitHub Actions Ubuntu, run 50481666627"
         },
         "1.21.11": {
           "status": "pass",
           "tested_at": "2026-12-19",
-          "method": "Installed paired gameplay on Windows and GitHub Actions Ubuntu, run 50423380968"
+          "method": "Installed paired gameplay on Windows with three workers and GitHub Actions Ubuntu, run 50481666627"
         },
         "26.1": {
           "status": "pass",
           "tested_at": "2026-12-19",
-          "method": "Installed paired gameplay on Windows and GitHub Actions Ubuntu, run 50423380968"
+          "method": "Installed paired gameplay on Windows with three workers and GitHub Actions Ubuntu, run 50481666627"
         },
         "26.1.1": {
           "status": "pass",
           "tested_at": "2026-12-19",
-          "method": "Installed paired gameplay on Windows and GitHub Actions Ubuntu, run 50423380968"
+          "method": "Installed paired gameplay on Windows with three workers and GitHub Actions Ubuntu, run 50481666627"
         },
         "26.1.2": {
           "status": "pass",
           "tested_at": "2026-12-19",
-          "method": "Installed paired gameplay on Windows and GitHub Actions Ubuntu, run 50423380968"
+          "method": "Installed paired gameplay on Windows with three workers and GitHub Actions Ubuntu, run 50481666627"
         },
         "26.2": {
           "status": "pass",
           "tested_at": "2026-12-19",
-          "method": "Installed paired gameplay on Windows and GitHub Actions Ubuntu, run 50423380968"
+          "method": "Installed paired gameplay on Windows with three workers and GitHub Actions Ubuntu, run 50481666627"
         },
         "26.3": {
           "status": "pass",
           "tested_at": "2026-12-19",
-          "method": "Installed paired gameplay on Windows and GitHub Actions Ubuntu, run 50423380968"
+          "method": "Installed paired gameplay on Windows with three workers and GitHub Actions Ubuntu, run 50481666627"
         },
         "26.4": {
           "status": "pass",
           "tested_at": "2026-12-19",
-          "method": "Installed paired gameplay on Windows and GitHub Actions Ubuntu, run 50423380968"
+          "method": "Installed paired gameplay on Windows with three workers and GitHub Actions Ubuntu, run 50481666627"
         },
         "26.4.1": {
           "status": "pass",
           "tested_at": "2026-12-19",
-          "method": "Installed paired gameplay on Windows and GitHub Actions Ubuntu, run 50423380968"
+          "method": "Installed paired gameplay on Windows with three workers and GitHub Actions Ubuntu, run 50481666627"
         }
       },
       "windows_sha512": "60d4037a00357392c456abb988872cf5d1abe5cf8a6b6c58d39326019a18503b8807d563910c5ae0ddd7738f53bcf6ed9df1678cfcfdf111bfcebdfbd509338e"
@@ -294,8 +294,8 @@
   },
   "release_validation": {
     "mod_version": "2.9.0",
-    "source_commit": "40c6ed8b9b7d3c6acea2f7b812767e169751da1c",
-    "workflow": "https://github.com/ThatMasonGuy/minecraft-limetime-stat-tracker/actions/runs/50423380968",
+    "source_commit": "67e0085ccca5f2c14d69265e11730768a3207bce",
+    "workflow": "https://github.com/ThatMasonGuy/minecraft-limetime-stat-tracker/actions/runs/50481666627",
     "destination": "both",
     "dry_run": true,
     "results": "gradle/verification/2.9.0.md"

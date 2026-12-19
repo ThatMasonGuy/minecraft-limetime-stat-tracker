@@ -4,6 +4,8 @@ All notable project changes will be documented here.
 
 ## Unreleased
 
+- Verify the 26.3 client launcher fix on Fabric and NeoForge. All 12 stress pairs passed at three workers on the original Windows jars. All 50 pairs passed again on Windows and hosted Ubuntu. [Two-store dry run 50481666627](https://github.com/ThatMasonGuy/minecraft-limetime-stat-tracker/actions/runs/50481666627) passed all 27 jobs at `67e0085`. Compared the original and validated files, 100 hosted logs and all ten dry-run plans. No live upload. [Evidence and controls](gradle/verification/2.9.0.md).
+
 - Restore Mojang's `-XX:StackShadowPages` setting in the shared installed-client launcher. It applies to 26.3, 26.4 and 26.4.1 on both loaders and stock Minecraft. Nine stock controls passed at 32 pages. The default of 8 reproduced the Windows access violation. Verified all 50 installed command lines and 19 offline tests. No mod or server change.
 
 - Reproduce the Windows 26.3 access violation in stock Minecraft and an isolated NeoForge client without Lifetime Stat Tracker. Map the native failure to a HotSpot stack probe and identify a difference between Mojang's client arguments and the test launcher. [Investigation record](gradle/verification/2.9.0.md#windows-263-crash-investigation).
