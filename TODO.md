@@ -14,13 +14,15 @@ on both Windows and GitHub Actions Ubuntu. Verified all five packaged jars,
 The live upload step was skipped. See [the verification record](gradle/verification/2.9.0.md)
 and [full hashes](gradle/smoke-tests.json). This commit records evidence.
 
-## 26.3 investigation in progress
+## 26.3 client launcher fixed, validation in progress
 
-Reproduced the Windows access violation in stock 26.3 and NeoForge
-without the tracker. [Native stack evidence](gradle/verification/2.9.0.md#windows-263-crash-investigation)
-points to a missing Mojang client option. Compare 8 and 32 shadow
-pages under identical three-pair loads. Then verify the shared launcher
-on both packaged loaders before another two-store rehearsal.
+[Isolated the Windows fault](gradle/verification/2.9.0.md#windows-263-crash-investigation)
+without the tracker. Stock, Fabric and NeoForge clients now inherit
+Mojang's stack setting. All nine stock controls using that setting,
+19 offline tests and all 50 installed command checks passed. The first
+three simultaneous tracker pairs passed on the same jars across both
+loaders. Finish the repeated 26.3 pairs, full three-worker Windows
+groups and both-store rehearsal. Verify the actual logs and hashes.
 
 ## Next steps
 

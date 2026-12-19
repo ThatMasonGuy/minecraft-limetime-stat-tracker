@@ -104,6 +104,15 @@ maxFps:30
 renderDistance:2
 mipmapLevels:0
 """)
+    # Inherit Mojang's unconditional client stack setting on all three launch paths.
+    # The Windows HotSpot default can fault in native shader work on 26.3.
+    shadow = "-XX:StackShadowPages="
+    for arg in info["arguments"]["jvm"]:
+        if isinstance(arg, str) and arg.startswith(shadow):
+            if not arg.removeprefix(shadow).isdecimal() or any(x.startswith(shadow) and x != arg for x in jvm):
+                raise ValueError(f"Invalid or conflicting StackShadowPages for {game}")
+            if arg not in jvm:
+                jvm.append(arg)
     if game.startswith("26."):
         jvm += ["--enable-native-access=ALL-UNNAMED", "--add-exports", "java.base/jdk.internal.misc=ALL-UNNAMED"]
     return [*jvm, "-cp", os.pathsep.join(paths), main, *extra, "--version", game, "--gameDir", folder, "--assetsDir",

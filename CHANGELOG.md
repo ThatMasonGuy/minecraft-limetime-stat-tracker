@@ -4,6 +4,8 @@ All notable project changes will be documented here.
 
 ## Unreleased
 
+- Restore Mojang's `-XX:StackShadowPages` setting in the shared installed-client launcher. It applies to 26.3, 26.4 and 26.4.1 on both loaders and stock Minecraft. Nine stock controls passed at 32 pages. The default of 8 reproduced the Windows access violation. Verified all 50 installed command lines and 19 offline tests. No mod or server change.
+
 - Reproduce the Windows 26.3 access violation in stock Minecraft and an isolated NeoForge client without Lifetime Stat Tracker. Map the native failure to a HotSpot stack probe and identify a difference between Mojang's client arguments and the test launcher. [Investigation record](gradle/verification/2.9.0.md#windows-263-crash-investigation).
 
 - Verify all five stable-only jars for 2.9.0. [Dry run 50423380968](https://github.com/ThatMasonGuy/minecraft-limetime-stat-tracker/actions/runs/50423380968) passed at `40c6ed8` after a selective retry for a Maven Central HTTP 429. Verified 50 installed pairs on Windows and again on Ubuntu, 100 hosted logs, ten complete plans and the original and validated file hashes. Both loaders passed full two-worker retests after Windows 26.3 exits. Stock and loader-only controls passed. Both stores list the same games per file. The real upload step was skipped. [Evidence and remaining limits](gradle/verification/2.9.0.md).

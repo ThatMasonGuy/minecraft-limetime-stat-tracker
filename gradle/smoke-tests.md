@@ -49,6 +49,22 @@ profile within their test. World directories and launch arguments stay
 inside the test workspace. Game installs are reusable. Close clients and
 servers before clearing any disposable run directories.
 
+## Client JVM arguments
+
+The stock, Fabric and NeoForge clients inherit the unconditional
+`-XX:StackShadowPages` value from Mojang's verified `game.json`.
+On 26.3, 26.4 and 26.4.1 this is `32`. With the Windows HotSpot default
+of 8, even a stock 26.3 client can exit with `0xC0000005`. See the
+[crash investigation](verification/2.9.0.md#windows-263-crash-investigation).
+Do not add the flag to mod jars, server launches or global Java options.
+
+When adding a game, compare `vanilla/<game>/game.json` under `LST_MATRIX`
+with the generated `<run>/<game>/client/launch.args`. Check the JVM
+arguments before `-cp`. Preserve the isolation paths and the installed
+loader classpath. If a loader supplies a conflicting stack value, check
+its metadata before changing the launcher. Re-run both affected profiles
+at the original concurrency after any failure.
+
 ## Local commands
 
 From the repo root, choose one existing supported selector or candidate.
