@@ -152,18 +152,32 @@ def release_notes(config, loader="fabric"):
     return notes
 
 
+def version_fields(version, profile):
+    # Modrinth v2 validates version_number and version_title independently.
+    loader = profile["loader"]
+    label = profile["profile_id"].removeprefix("neoforge-")
+    number = f"{version}+{loader}-mc{label}"
+    if len(number) > 32:
+        raise ValueError(f"Modrinth version number exceeds 32 characters: {number}")
+    title = f"Lifetime Stat Tracker {version} for Minecraft {label} ({LOADERS[loader]})"
+    if len(title) > 64:
+        # Preserve the full version, loader and range, including both endpoints.
+        title = f"Lifetime Stat Tracker {version} for {label} ({LOADERS[loader]})"
+    if len(title) > 64:
+        raise ValueError(f"Modrinth version title exceeds 64 characters: {title}")
+    return title, number
+
+
 def plan(config, profile, folder, channel, status):
+    title, number = version_fields(config["mod_version"], profile)
     filename, digest, jar = artifact(config, profile, folder)
-    version = config["mod_version"]
     loader = profile["loader"]
     pid = profile["profile_id"]
-    label = pid.removeprefix("neoforge-")
     deps = []
     if loader == "fabric":
         deps.append({"project_id": config["modrinth_fabric_api_project_id"], "dependency_type": "required"})
     data = {
-        "name": f"Lifetime Stat Tracker {version} for Minecraft {label} ({LOADERS[loader]})",
-        "version_number": f"{version}+{loader}-mc{label}",
+        "name": title, "version_number": number,
         "project_id": config["modrinth_project_id"],
         "game_versions": profile["modrinth_game_versions"].split(","), "loaders": [loader],
         "dependencies": deps, "changelog": release_notes(config, loader),
@@ -313,6 +327,8 @@ def main():
             "rJCvFZKh", "P7dR8mSH", "1866989", "306612"):
         raise ValueError("Store project or dependency IDs changed. Verify before release.")
     if args.command == "preflight":
+        for profile in selection.values():
+            version_fields(config["mod_version"], profile)
         release_notes(config)
         if any(p["loader"] == "neoforge" for p in selection.values()):
             release_notes(config, "neoforge")

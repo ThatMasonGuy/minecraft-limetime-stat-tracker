@@ -23,16 +23,23 @@ tracker pairs passed. The local jars are unchanged. Keep the
 [argument check](gradle/smoke-tests.md#client-jvm-arguments) when adding
 games. Players and server operators need no configuration changes.
 
-## Release in progress
+## Partial 2.9.0 delivery
 
-The owner requested the full 2.9.0 release on 19 December 2026.
-After PR 7 passes, merge into main and rehearse both stores on the
-merged commit with blank profile and recovery inputs. Check all five
-jars, 50 pairs and ten plans before dispatching live on that same SHA.
-Inspect receipts before any retry. After Modrinth succeeds, annotate
-`v2.9.0` on the publishing SHA and create one GitHub Release with
-links to every Modrinth version. Record both stores' IDs and hashes.
-Leave project listings unchanged. See the [runbook](gradle/modrinth-publishing.md).
+[PR 7](https://github.com/ThatMasonGuy/minecraft-limetime-stat-tracker/pull/7) merged at `3335ce9`.
+The [main rehearsal](https://github.com/ThatMasonGuy/minecraft-limetime-stat-tracker/actions/runs/50485363121)
+passed. The [initial publish](https://github.com/ThatMasonGuy/minecraft-limetime-stat-tracker/actions/runs/50486105468)
+passed all 50 installed pairs and all validations. Both stores accepted
+`1.20-1.20.4` as Modrinth `lcPuwzDB` and CurseForge `10435463`. Do not
+repeat those uploads. The second Modrinth title exceeded 64 characters.
+The publisher now checks title and number lengths in preflight and plans.
+
+Rehearse and then publish only the four missing profiles on main with
+both stores selected and a blank recovery run ID. Use this exact list.
+
+`1.20.5-1.21.11,26.1-26.4.1,neoforge-1.20.2-1.20.4,neoforge-1.20.5-26.4.1`
+
+Verify all receipts and downloads, tag the publishing commit that
+completes the set, then record both source commits and all file IDs.
 
 ## Local files
 

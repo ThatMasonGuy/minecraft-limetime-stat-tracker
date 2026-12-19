@@ -109,6 +109,16 @@ default to recover a partially completed release.
    two-store transaction. A timeout can occur after a store accepted a file.
    Inspect the store before any retry. Do not automatically retry a POST.
 
+## Version limits
+
+Modrinth [checks version title and number lengths](https://github.com/modrinth/code/blob/main/apps/labrinth/src/routes/v2/version_creation.rs).
+The planner checks every selected file before building and again when
+validating the packages. Titles over 64 characters drop the word
+`Minecraft`. If a title still exceeds 64 characters or a version number
+exceeds 32, fix the metadata before dispatch. Never truncate an identifier
+or a game range. A dry run checks plans locally and does not submit a
+version to either store.
+
 ## Retrying validation
 
 If a dependency download returns HTTP 429 during a dry-run build, first
