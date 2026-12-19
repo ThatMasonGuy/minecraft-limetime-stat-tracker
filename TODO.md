@@ -14,14 +14,20 @@ on both Windows and GitHub Actions Ubuntu. Verified all five packaged jars,
 The live upload step was skipped. See [the verification record](gradle/verification/2.9.0.md)
 and [full hashes](gradle/smoke-tests.json). This commit records evidence.
 
+## 26.3 investigation in progress
+
+Reproduced the Windows access violation in stock 26.3 and NeoForge
+without the tracker. [Native stack evidence](gradle/verification/2.9.0.md#windows-263-crash-investigation)
+points to a missing Mojang client option. Compare 8 and 32 shadow
+pages under identical three-pair loads. Then verify the shared launcher
+on both packaged loaders before another two-store rehearsal.
+
 ## Next steps
 
 1. Keep the PR in draft pending a separate release decision. No merge,
    upload, tag, GitHub Release or listing edit is authorized.
 2. Recheck the [vanilla login sequence](gradle/smoke-tests.md#neoforge-vanilla-logins)
-   when newer NeoForge 26.4 and 26.4.1 builds become available. If the
-   Windows 26.3 client exits again on either loader, capture the JVM or
-   OS failure details. Both groups passed on unchanged jars with two workers.
+   when newer NeoForge 26.4 and 26.4.1 builds become available.
 3. At the intended release commit, repeat the [two-store rehearsal](gradle/modrinth-publishing.md)
    with `dry_run=true`, `destination=both` and blank profile and recovery
    inputs. Inspect the plans and confirm every stable game on both stores

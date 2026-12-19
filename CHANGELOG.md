@@ -4,6 +4,8 @@ All notable project changes will be documented here.
 
 ## Unreleased
 
+- Reproduce the Windows 26.3 access violation in stock Minecraft and an isolated NeoForge client without Lifetime Stat Tracker. Map the native failure to a HotSpot stack probe and identify a difference between Mojang's client arguments and the test launcher. [Investigation record](gradle/verification/2.9.0.md#windows-263-crash-investigation).
+
 - Verify all five stable-only jars for 2.9.0. [Dry run 50423380968](https://github.com/ThatMasonGuy/minecraft-limetime-stat-tracker/actions/runs/50423380968) passed at `40c6ed8` after a selective retry for a Maven Central HTTP 429. Verified 50 installed pairs on Windows and again on Ubuntu, 100 hosted logs, ten complete plans and the original and validated file hashes. Both loaders passed full two-worker retests after Windows 26.3 exits. Stock and loader-only controls passed. Both stores list the same games per file. The real upload step was skipped. [Evidence and remaining limits](gradle/verification/2.9.0.md).
 
 - Limit 2.9.0 to stable Minecraft releases. Remove the Fabric 26.3 snapshot, its loader alias, the unused 26.2 pre-release profile and conditional CurseForge omission. Resolve every game on each store and require Mojang release entries before installation. This supersedes the earlier 51-pair rehearsal. All five local builds and 15 offline tests passed, including simulated delivery of every file to both stores and rejection of unauthorized live dispatch. The revised Fabric jar passed all seven 26.x games on Windows after a 26.3 client exit during the first attempt.
