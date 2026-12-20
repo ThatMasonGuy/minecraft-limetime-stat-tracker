@@ -4,6 +4,10 @@ All notable project changes will be documented here.
 
 ## Unreleased
 
+- Added a [Modrinth project page command](gradle/modrinth-project-pages.md#sync-the-listings)
+  to compare the public listing with the shared Markdown. An explicit
+  `--apply` writes only changed summary or body text and verifies the result.
+
 ## 2.9.0 · 19 December 2026
 
 - Updated the [project descriptions](gradle/modrinth-project-pages.md) on 20 December. Both stores now show the Fabric and NeoForge ranges, dependencies, client and server setup, profile continuity and in-game commands. Verified both public listings.

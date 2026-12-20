@@ -6,10 +6,28 @@ Keep the summary and description in sync on [Modrinth](https://modrinth.com/mod/
 and version notes. Edit the two listings separately when requested.
 Check [supported games](../COMPATIBILITY.md) before changing a range.
 
-Copy the summary and the body between Description and Live Update Record.
-Use Markdown on Modrinth and the same formatted text on CurseForge. Verify
-the public pages after saving. The project icon is
+The project icon is
 `src/main/resources/assets/lifetime-stat-tracker/icon.png`.
+
+## Sync the listings
+
+1. Edit the Summary and Description below. Keep the three section markers
+   Summary, Description and Live Update Record intact. Review the diff
+   and commit the copy to this repository.
+2. From the repo root run `python -B scripts/sync_modrinth_page.py`.
+   This public check needs no token. It exits zero on a match and reports
+   which fields differ otherwise.
+3. For a requested change, run `python -B scripts/sync_modrinth_page.py --apply`.
+   The command checks the project ID and slug, [patches the changed text](https://docs.modrinth.com/api/operations/modifyproject/)
+   and checks the public result. It reads `MODRINTH_TOKEN` from the
+   environment or the ignored root `.env` only when writing. If the public
+   page lags, repeat the read-only check before deciding whether to retry.
+4. In the [CurseForge author portal](https://authors.curseforge.com/#/projects/1866989/general),
+   use General for the summary and Description for the formatted body.
+   Copy only the text between Description and Live Update Record, including
+   the links. Check the rendered headings, commands and links.
+5. Compare both public listings with the file on GitHub and record the
+   result below. The release workflow and normal CI leave listings alone.
 
 ## Summary
 

@@ -11,7 +11,7 @@ Read these files before making changes.
 5. `gradle/version-profiles/README.md` for builds, candidates, overlays and Java.
 6. `gradle/smoke-tests.md` for installed gameplay and evidence.
 7. `gradle/modrinth-publishing.md` for store plans, guarded delivery and recovery.
-8. `gradle/modrinth-project-pages.md` for proposed public project copy.
+8. `gradle/modrinth-project-pages.md` for the shared public store copy.
 9. `gradle/compatibility-release-playbook.md` for extending support.
 10. `gradle/neoforge-porting.md` for implementation choices and proven regressions.
 
@@ -90,6 +90,13 @@ CI, shim and migration details out of those notes. Keep store description
 copy in `gradle/modrinth-project-pages.md`. The guarded workflow handles
 files and version notes only. Use GitHub Actions for real uploads. Never
 print secret values. Check partial delivery before retrying.
+
+For an authorized project description update, edit the shared Markdown
+first. Use the [Modrinth CLI procedure](gradle/modrinth-project-pages.md#sync-the-listings)
+from the repository root. Run `python -B scripts/sync_modrinth_page.py`
+to compare, add `--apply` only for a requested change, then verify both
+public listings against the copy on GitHub. Keep CurseForge in sync
+through its author editor. Record the date and result in the same file.
 
 After an authorized successful Modrinth publish, create an annotated
 `v<mod_version>` tag on the exact publishing workflow commit. Do not tag
