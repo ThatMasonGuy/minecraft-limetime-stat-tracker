@@ -1,102 +1,60 @@
-# Modrinth and CurseForge project copy for 2.9.0
+# Lifetime Stat Tracker project listings
 
-Proposed copy for the next release. Store workflows never edit live listings.
-Use the compatibility fields on each store for game versions. The client is
-required for tracking and the server is optional. CurseForge project 1866989
-uses the same description. Only Fabric files depend on Fabric API.
+Keep the summary and description in sync on [Modrinth](https://modrinth.com/mod/lifetime-stat-tracker)
+(`rJCvFZKh`) and [CurseForge](https://www.curseforge.com/minecraft/mc-mods/lifetime-stat-tracker)
+(`1866989`). The [file workflow](modrinth-publishing.md) publishes jars
+and version notes. Edit the two listings separately when requested.
+Check [supported games](../COMPATIBILITY.md) before changing a range.
 
-## Lifetime Stat Tracker
+Copy the summary and the body between Description and Live Update Record.
+Use Markdown on Modrinth and the same formatted text on CurseForge. Verify
+the public pages after saving. The project icon is
+`src/main/resources/assets/lifetime-stat-tracker/icon.png`.
 
-- Modrinth project name: `Lifetime Stat Tracker`
-- Project ID: `rJCvFZKh`
-- Icon: `src/main/resources/assets/lifetime-stat-tracker/icon.png`
-- Summary:
+## Summary
 
-Track Minecraft player stats like play time, deaths, distance, and mob kills across worlds, servers, and Realms.
+Track play time, deaths, distance walked and mob kills across Minecraft worlds, servers and Realms on Fabric or NeoForge.
 
-### Description Markdown
+## Description
 
-````markdown
-Lifetime Stat Tracker records your Minecraft Java player stats across worlds,
-servers, and Realms. See your lifetime play time, deaths, distance walked, and
-mob kills alongside stats for each tracked world or server.
+How much time have you spent in each survival world? Run `/lst time` to see your total play time and a breakdown by world. Lifetime Stat Tracker also counts your jumps, deaths, mob kills and distance walked. Even if you delete a save, the stats you've tracked stay in your lifetime totals.
 
-Minecraft normally stores stats per world. If a world is renamed, replaced,
-deleted, or reset, that history can disappear. Lifetime Stat Tracker keeps a
-separate local record in a shared per-user Tempest Studios data folder outside
-`.minecraft`, with data separated by player profile. One Minecraft account can
-keep building the same running total across launchers, while same-named
-singleplayer worlds from different game directories stay distinct.
+## Install Lifetime Stat Tracker
 
-It works client-side for singleplayer, LAN, Realms, and multiplayer servers.
-For unmodded servers, it tracks a safe server-level aggregate so stats are not
-double-counted when the client cannot see the server's internal world identity.
-For accurate per-world tracking on Fabric or NeoForge servers with resets, multiple worlds,
-or proxy-style routing, install the mod on the server as well so the server can
-send the client a reliable world identity.
+Choose the **2.9.0** file for your loader and Minecraft Java Edition version. These ranges cover stable releases only.
 
-## Features
+- **Fabric** supports Minecraft 1.20 through 26.4.1. Install Fabric Loader and the matching version of Fabric API.
+- **NeoForge** supports Minecraft 1.20.2 through 26.4.1. You only need NeoForge and Lifetime Stat Tracker.
 
-- Persistent lifetime stats across worlds, saves, servers, Realms, and resets
-- Per-world and per-server stat breakdowns
-- Tracks play time, deaths, distance, jumps, mob kills, and more
-- Tracks earned advancements while ignoring recipe unlock spam
-- Client-only support for singleplayer, Realms, LAN, and multiplayer
-- Optional server install for reliable per-world server identity
-- Manual tools for correcting ambiguous unmodded server tracking
-- Launcher-agnostic shared JSON storage scoped by player profile, with
-  instance-aware singleplayer world handles and backups for destructive commands
+Put one tracker jar in your client's `mods` folder. If you switch loaders, replace the old jar. Your history carries over when you use the same Minecraft profile on the same computer.
 
-## Good for
+## Check your stats
 
-- Players who want long-term stat history
-- Hardcore and challenge worlds
-- Seasonal or reset-heavy singleplayer worlds
-- Singleplayer world archives
-- Long-running single-world servers
-- Fabric or NeoForge servers that install the mod server-side for cleaner per-world tracking
+Join a world and type a command in chat.
 
-## Install note
+- `/lst` shows your lifetime totals.
+- `/lst worlds` lists the worlds and servers you've tracked.
+- `/lst advancements` counts unique advancements and skips recipe unlocks.
 
-Install the client jar matching your loader and Minecraft version.
-With Fabric Loader, also install Fabric API. With NeoForge, the tracker
-works on its own. Use only one tracker jar at a time. Your existing data
-stays in the same folder when you switch loaders.
+## Multiplayer and Realms
 
-Lifetime Stat Tracker reads the stats Minecraft sends to your client and saves
-JSON history in a shared per-user Tempest Studios data folder outside
-`.minecraft`:
+The client mod works in singleplayer, on LAN, on multiplayer servers and on Realms. On a Realm or a server without the mod, the tracker keeps one combined record for that Realm or server.
 
-```text
-Windows: %APPDATA%\TempestStudios\Lifetime-Stat-Tracker\
-macOS:   ~/Library/Application Support/TempestStudios/Lifetime-Stat-Tracker/
-Linux:   $XDG_DATA_HOME/tempest-studios/lifetime-stat-tracker/ or ~/.local/share/tempest-studios/lifetime-stat-tracker/
-```
+For separate totals across server worlds or resets, the server owner can also install the file that matches the server's loader and Minecraft version. Fabric servers need Fabric API too. Other players can join without the mod.
 
-This keeps one lifetime history for the same Minecraft account across different
-launchers and launcher instances without merging different Minecraft accounts.
-JSON files are stored under `profiles/<player profile>/` inside the shared root.
-Singleplayer world handles include the active game directory namespace, so two
-different instances with a world named `world` do not collide.
+## Your history
 
-When upgrading from older storage layouts, the mod copies existing data into the
-active player-profile folder on first run if that folder is still empty. It
-checks unnamespaced shared-folder data first, then any instance-scoped `2.8.1`
-pre-release test data, then `2.8.0` app-data, then older
-`.minecraft/config/lifetime-stat-tracker/` data as a fallback. Each legacy
-source is auto-imported only once, and old files are left in place as a backup.
-
-The mod does not require a server install to be useful. Client-only installs
-work for singleplayer, LAN, Realms, and multiplayer, but unmodded servers and
-Realms cannot reliably expose their internal world identity to the client. In
-that case, Lifetime Stat Tracker uses a safe aggregate server entry.
-
-For accurate per-world tracking on servers with resets, multiple worlds, or
-proxy routing, install the mod on the server as well.
-The tracker is optional for other players.
+The tracker saves your stats locally outside `.minecraft`. Each player profile has its own history across launchers. The [command and storage guide](https://github.com/ThatMasonGuy/minecraft-limetime-stat-tracker#commands) explains how to correct a server entry and find your data files and backups.
 
 ## Feedback and feature requests
 
-Is your Minecraft version missing, or is there a feature you’d like to see?
-[Open a GitHub issue](https://github.com/ThatMasonGuy/minecraft-limetime-stat-tracker/issues/new). Include the mod name and Minecraft version so I can look into it.
-````
+Missing a Minecraft version or have an idea for Lifetime Stat Tracker? [Open a GitHub issue](https://github.com/ThatMasonGuy/minecraft-limetime-stat-tracker/issues/new) and include your Minecraft version and loader.
+
+## Live Update Record
+
+- 2026-12-20. Updated both summaries and descriptions for Fabric and
+  NeoForge. Verified the public Modrinth API returned the exact summary
+  and Markdown above. Checked the rendered CurseForge summary, body,
+  headings, commands and links against the same copy.
+- 2026-12-19. [Released 2.9.0](verification/2.9.0.md) on both stores.
+  The five files cover 26 stable games on Fabric and 24 on NeoForge.

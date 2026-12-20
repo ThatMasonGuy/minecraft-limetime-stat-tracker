@@ -255,7 +255,7 @@ their profile selectors. These commands build local files only.
 - [Compatibility table](COMPATIBILITY.md) and [profile reference](gradle/version-profiles/README.md)
 - [Porting decisions](gradle/neoforge-porting.md) and [installed gameplay tests](gradle/smoke-tests.md)
 - [Adding a patch](gradle/compatibility-release-playbook.md) and [store workflow](gradle/modrinth-publishing.md)
-- [Proposed store copy](gradle/modrinth-project-pages.md) and [2.9.0 notes](gradle/release-notes/2.9.0.md)
+- [Store descriptions](gradle/modrinth-project-pages.md) and [2.9.0 notes](gradle/release-notes/2.9.0.md)
 
 ## License
 

@@ -6,6 +6,8 @@ All notable project changes will be documented here.
 
 ## 2.9.0 · 19 December 2026
 
+- Updated the [project descriptions](gradle/modrinth-project-pages.md) on 20 December. Both stores now show the Fabric and NeoForge ranges, dependencies, client and server setup, profile continuity and in-game commands. Verified both public listings.
+
 - Released five files on [Modrinth](https://modrinth.com/mod/lifetime-stat-tracker/versions) and [CurseForge](https://www.curseforge.com/minecraft/mc-mods/lifetime-stat-tracker/files/all). Confirmed five listed versions on Modrinth and five approvals on CurseForge. Verified all ten downloads against the tested jars and tagged [v2.9.0](https://github.com/ThatMasonGuy/minecraft-limetime-stat-tracker/releases/tag/v2.9.0) at `d532a73`. [Release receipts and full verification](gradle/verification/2.9.0.md#published-files).
 
 - The [initial publish](https://github.com/ThatMasonGuy/minecraft-limetime-stat-tracker/actions/runs/50486105468) at `3335ce9` passed 50 installed pairs and delivered Fabric 1.20 through 1.20.4 to both stores. Modrinth rejected a 65-character title on the next file. Added preflight checks for its 64-character title and 32-character version number limits. The [new rehearsal](https://github.com/ThatMasonGuy/minecraft-limetime-stat-tracker/actions/runs/50487411659) and [completion run](https://github.com/ThatMasonGuy/minecraft-limetime-stat-tracker/actions/runs/50488201116) each passed 45 pairs for the other four files. Kept both original receipts and completed delivery without duplicates.
