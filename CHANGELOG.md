@@ -4,7 +4,13 @@ All notable project changes will be documented here.
 
 ## Unreleased
 
+- Added a [Modrinth project page command](gradle/modrinth-project-pages.md#sync-the-listings)
+  to compare the public listing with the shared Markdown. An explicit
+  `--apply` writes only changed summary or body text and verifies the result.
+
 ## 2.9.0 · 19 December 2026
+
+- Updated the [project descriptions](gradle/modrinth-project-pages.md) on 20 December. Both stores now show the Fabric and NeoForge ranges, dependencies, client and server setup, profile continuity and in-game commands. Verified both public listings.
 
 - Released five files on [Modrinth](https://modrinth.com/mod/lifetime-stat-tracker/versions) and [CurseForge](https://www.curseforge.com/minecraft/mc-mods/lifetime-stat-tracker/files/all). Confirmed five listed versions on Modrinth and five approvals on CurseForge. Verified all ten downloads against the tested jars and tagged [v2.9.0](https://github.com/ThatMasonGuy/minecraft-limetime-stat-tracker/releases/tag/v2.9.0) at `d532a73`. [Release receipts and full verification](gradle/verification/2.9.0.md#published-files).
 

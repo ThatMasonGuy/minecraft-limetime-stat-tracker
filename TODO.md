@@ -16,7 +16,20 @@ The [four-file rehearsal](https://github.com/ThatMasonGuy/minecraft-limetime-sta
 Modrinth lists all five files and CurseForge approved all five.
 All ten downloads matched their tested jars. See the
 [store IDs and release evidence](gradle/verification/2.9.0.md) and
-[full hashes](gradle/smoke-tests.json). Project descriptions were unchanged.
+[full hashes](gradle/smoke-tests.json).
+
+## Store descriptions · 20 December 2026
+
+Updated the [shared summary and description](gradle/modrinth-project-pages.md)
+on both stores after the release. The public Modrinth API returned the
+exact text from the file. CurseForge displayed the same summary, text,
+commands and links. Both pages now explain the stable Minecraft ranges,
+Fabric API, optional server support and switching loaders.
+
+For the next update, [edit the copy first](gradle/modrinth-project-pages.md#sync-the-listings)
+and run `python -B scripts/sync_modrinth_page.py` to compare it with
+Modrinth. The check passed against the public page. Six offline tests
+cover the command, including changes, readback and failure handling.
 
 ## Windows 26.3 resolved
 
