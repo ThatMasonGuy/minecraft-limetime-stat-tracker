@@ -7,6 +7,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
+import store_page
 import sync_modrinth_page as page
 
 
@@ -16,7 +17,8 @@ class ProjectPageTests(unittest.TestCase):
         self.project = config["modrinth_project_id"]
         self.path = f"/v2/project/{self.project}"
         self.text = page.COPY.read_text(encoding="utf-8")
-        self.live = dict(id=self.project, slug=config["archives_base_name"], **page.page_fields(self.text))
+        copy = store_page.page_fields(self.text)
+        self.live = dict(id=self.project, slug=config["archives_base_name"], description=copy.summary, body=copy.body)
         self.get = self.enterContext(patch.object(page, "request", return_value=self.live))
         self.http = self.enterContext(patch.object(page.http.client, "HTTPSConnection"))
         self.token = self.enterContext(patch.object(page, "project_token", return_value="test-only"))
@@ -31,7 +33,7 @@ class ProjectPageTests(unittest.TestCase):
                        self.text + "\n## Summary\n", self.text.replace(self.live["body"], ""),
                        self.text.replace(self.live["description"], "x" * 257)]:
             with self.assertRaises(ValueError):
-                page.page_fields(broken)
+                store_page.page_fields(broken)
 
     def test_check_and_unchanged_apply_use_only_public_reads(self):
         self.assertEqual(page.sync(apply=True), 0)
@@ -73,14 +75,15 @@ class ProjectPageTests(unittest.TestCase):
 
 class TokenTests(unittest.TestCase):
     def test_token_sources(self):
-        with tempfile.TemporaryDirectory() as folder, patch.object(page, "ROOT", Path(folder)), \
-                patch.dict(os.environ, {"MODRINTH_TOKEN": ""}):
+        with tempfile.TemporaryDirectory() as folder, patch.object(store_page, "ROOT", Path(folder)), \
+                patch.dict(os.environ, {"MODRINTH_TOKEN": "", "CURSEFORGE_TOKEN": ""}):
             with self.assertRaises(ValueError):
-                page.project_token()
-            (page.ROOT / ".env").write_text('MODRINTH_TOKEN="local-test"\n', encoding="utf-8")
-            self.assertEqual(page.project_token(), "local-test")
+                store_page.project_token("MODRINTH_TOKEN")
+            (store_page.ROOT / ".env").write_text('MODRINTH_TOKEN="local-test"\nCURSEFORGE_TOKEN=cf-test\n', encoding="utf-8")
+            self.assertEqual(store_page.project_token("MODRINTH_TOKEN"), "local-test")
+            self.assertEqual(store_page.project_token("CURSEFORGE_TOKEN"), "cf-test")
             os.environ["MODRINTH_TOKEN"] = "environment-test"
-            self.assertEqual(page.project_token(), "environment-test")
+            self.assertEqual(store_page.project_token("MODRINTH_TOKEN"), "environment-test")
             os.environ["MODRINTH_TOKEN"] = "invalid test"
             with self.assertRaisesRegex(ValueError, "^Invalid MODRINTH_TOKEN format$"):
-                page.project_token()
+                store_page.project_token("MODRINTH_TOKEN")

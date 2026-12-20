@@ -4,6 +4,11 @@ All notable project changes will be documented here.
 
 ## Unreleased
 
+- Added a [CurseForge project page command](gradle/modrinth-project-pages.md#sync-the-listings)
+  using the same Markdown as Modrinth. It checks the summary, formatting
+  and links, submits only the long description on request and reports an
+  unconfirmed result without repeating a write.
+
 - Added a [Modrinth project page command](gradle/modrinth-project-pages.md#sync-the-listings)
   to compare the public listing with the shared Markdown. An explicit
   `--apply` writes only changed summary or body text and verifies the result.

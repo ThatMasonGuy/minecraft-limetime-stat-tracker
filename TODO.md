@@ -26,10 +26,13 @@ exact text from the file. CurseForge displayed the same summary, text,
 commands and links. Both pages now explain the stable Minecraft ranges,
 Fabric API, optional server support and switching loaders.
 
-For the next update, [edit the copy first](gradle/modrinth-project-pages.md#sync-the-listings)
-and run `python -B scripts/sync_modrinth_page.py` to compare it with
-Modrinth. The check passed against the public page. Six offline tests
-cover the command, including changes, readback and failure handling.
+Both [CLI checks](gradle/modrinth-project-pages.md#sync-the-listings) matched
+the copy using the Modrinth API and cached public CurseForge data. All
+35 offline tests passed. The CurseForge author write and optional direct
+read were tested with simulated responses. Verify the first authorized
+description change by reading it back. CurseForge's short summary is
+check-only. Next, add manual dispatch for the two commands with the
+existing GitHub secrets.
 
 ## Windows 26.3 resolved
 

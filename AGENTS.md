@@ -92,11 +92,12 @@ files and version notes only. Use GitHub Actions for real uploads. Never
 print secret values. Check partial delivery before retrying.
 
 For an authorized project description update, edit the shared Markdown
-first. Use the [Modrinth CLI procedure](gradle/modrinth-project-pages.md#sync-the-listings)
-from the repository root. Run `python -B scripts/sync_modrinth_page.py`
-to compare, add `--apply` only for a requested change, then verify both
-public listings against the copy on GitHub. Keep CurseForge in sync
-through its author editor. Record the date and result in the same file.
+first. Follow the [store CLI procedure](gradle/modrinth-project-pages.md#sync-the-listings).
+Run `python -B scripts/sync_modrinth_page.py` and
+`python -B scripts/sync_curseforge_page.py` from the repository root.
+Use `--apply` only for requested changes. CurseForge's short summary is
+check-only. Verify both listings against GitHub and record the date and
+result in the same file. Allow for cached reads before considering a retry.
 
 After an authorized successful Modrinth publish, create an annotated
 `v<mod_version>` tag on the exact publishing workflow commit. Do not tag
