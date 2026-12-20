@@ -31,8 +31,12 @@ the copy using the Modrinth API and cached public CurseForge data. All
 35 offline tests passed. The CurseForge author write and optional direct
 read were tested with simulated responses. Verify the first authorized
 description change by reading it back. CurseForge's short summary is
-check-only. Next, add manual dispatch for the two commands with the
-existing GitHub secrets.
+check-only.
+
+The [manual listing workflow](.github/workflows/sync-store-pages.yml)
+passed actionlint and local dispatch checks. After it lands on `main`,
+run [the read-only dispatch](gradle/modrinth-project-pages.md#run-both-commands-from-github)
+to confirm both hosted checks. Keep writes separate from release uploads.
 
 ## Windows 26.3 resolved
 

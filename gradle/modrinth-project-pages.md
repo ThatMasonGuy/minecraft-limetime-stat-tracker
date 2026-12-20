@@ -30,6 +30,30 @@ The project icon is
    below. After a timeout or unverified write, run **only the checks**.
    Allow for caching and moderation before deciding whether to try again.
 
+### Run both commands from GitHub
+
+After the [manual workflow](../.github/workflows/sync-store-pages.yml)
+lands on `main`, run it with the GitHub CLI. It checks both stores by
+default. It has no push, PR or release trigger. To check a single store,
+replace `both` with `modrinth` or `curseforge`.
+
+```powershell
+gh workflow run sync-store-pages.yml --ref main -f destination=both -f apply=false
+gh run list --workflow sync-store-pages.yml --limit 1
+```
+
+Inspect the run with `gh run view <run-id> --log`. A difference makes
+the check fail. For a **requested update** of the reviewed copy on
+`main`, use a fresh dispatch with `-f apply=true`. The workflow checks
+the commit against current `main`, refuses write reruns and uses the
+existing GitHub author secrets in separate steps. The optional direct
+read key below can also be configured as a repository secret.
+
+The stores update independently. After a failure, check both stores again
+with `apply=false`. A stale CurseForge read can fail verification after a
+successful submission. Wait for fresh data before deciding on another
+write. If needed, target only the store that still needs a change.
+
 ### What the commands cover
 
 | Store | Checked | Writable with `--apply` | Author token |
