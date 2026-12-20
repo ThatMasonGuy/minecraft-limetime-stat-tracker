@@ -1,7 +1,11 @@
 # Preparing files for Modrinth and CurseForge
 
-[The manual workflow](../.github/workflows/modrinth-publish.yml) owns both
-stores. It defaults to **dry_run=true** and **destination=both**. Running
+[The file workflow](../.github/workflows/modrinth-publish.yml) publishes jars
+and version notes to both stores. For a project page change use the
+[CurseForge description commands](modrinth-project-pages.md#push-the-curseforge-description)
+or the [two-store listing check](modrinth-project-pages.md#run-both-commands-from-github).
+
+The file workflow defaults to **dry_run=true** and **destination=both**. Running
 it on a branch can validate files. A real upload requires a separate
 release request and manual dispatch against main with dry_run=false.
 No local Gradle task publishes. Do not paste credentials into a command,

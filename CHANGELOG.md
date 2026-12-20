@@ -4,6 +4,10 @@ All notable project changes will be documented here.
 
 ## Unreleased
 
+- Documented [CurseForge-only description updates](gradle/modrinth-project-pages.md#push-the-curseforge-description)
+  and recovery after a stale read. Verified the single-store and two-store
+  checks on `main` with writes disabled.
+
 - Added a separate [manual listing workflow](.github/workflows/sync-store-pages.yml)
   for either or both stores. It defaults to read-only checks and restricts
   writes to a fresh manual dispatch on the current main commit.

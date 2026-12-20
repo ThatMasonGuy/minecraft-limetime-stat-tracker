@@ -11,48 +11,86 @@ The project icon is
 
 ## Sync the listings
 
-1. Edit the Summary and Description below. Keep the three section markers
-   Summary, Description and Live Update Record intact. Review the diff
-   and commit the copy to this repository.
-2. Run both checks from the repo root. The default checks need no token.
-   Each returns zero on a match and reports which fields differ otherwise.
+Edit the Summary and Description below first. Keep the three section markers
+Summary, Description and Live Update Record intact. Review and commit the
+copy. The GitHub workflow reads the committed file on `main`. Local commands
+read your working tree, including uncommitted edits.
 
-   ```powershell
-   python -B scripts/sync_modrinth_page.py
-   python -B scripts/sync_curseforge_page.py
-   ```
+From the repository root, check both listings with Python 3.11 or newer.
+These checks need no author token. Each exits zero on a match and reports
+which fields differ otherwise.
 
-3. For an authorized change only, append `--apply` to the relevant command.
-   The scripts check the project identity and use the matching author token
-   from the environment or ignored root `.env` only for a changed field.
-   Keep tokens out of command arguments, logs and source control.
-4. Verify both listings against the committed copy and record the result
-   below. After a timeout or unverified write, run **only the checks**.
-   Allow for caching and moderation before deciding whether to try again.
+```powershell
+python -B scripts/sync_modrinth_page.py
+python -B scripts/sync_curseforge_page.py
+```
+
+### Push the CurseForge description
+
+Use the [manual listing workflow](../.github/workflows/sync-store-pages.yml)
+with the GitHub CLI signed in to this repository. It uses the existing
+`CURSEFORGE_TOKEN` Actions secret. A push to Git, a pull request or a jar
+release leaves the listing alone.
+
+**Check first.** Once the reviewed copy is on `main`, compare it with
+CurseForge project `1866989` without writing anything.
+
+```powershell
+gh workflow run sync-store-pages.yml --ref main -f destination=curseforge -f apply=false
+```
+
+Inspect the [run result](#verify-the-result) before proceeding. Stop on
+a match. For a requested change to the short summary, use
+[General in the author portal](https://authors.curseforge.com/#/projects/1866989/general).
+Resolve any identity or read error before trying to write.
+
+**Write only for a requested description change.** If the long description
+differs as expected, send the Markdown between Description and Live Update
+Record to CurseForge. This leaves Modrinth, the short summary, jars and
+version notes untouched.
+
+```powershell
+gh workflow run sync-store-pages.yml --ref main -f destination=curseforge -f apply=true
+```
+
+**Local alternative.** For the same authorized update from a clean checkout
+matching `origin/main`, use `python -B scripts/sync_curseforge_page.py --apply`
+instead of dispatching the workflow. The command reads `CURSEFORGE_TOKEN`
+from the environment or ignored root `.env` only if the body differs.
+Keep credentials out of arguments, logs and source control.
 
 ### Run both commands from GitHub
 
-After the [manual workflow](../.github/workflows/sync-store-pages.yml)
-lands on `main`, run it with the GitHub CLI. It checks both stores by
-default. It has no push, PR or release trigger. To check a single store,
-replace `both` with `modrinth` or `curseforge`.
+Check both stores together, or use `destination=modrinth` for Modrinth alone.
 
 ```powershell
 gh workflow run sync-store-pages.yml --ref main -f destination=both -f apply=false
-gh run list --workflow sync-store-pages.yml --limit 1
 ```
 
-Inspect the run with `gh run view <run-id> --log`. A difference makes
-the check fail. For a **requested update** of the reviewed copy on
-`main`, use a fresh dispatch with `-f apply=true`. The workflow checks
-the commit against current `main`, refuses write reruns and uses the
-existing GitHub author secrets in separate steps. The optional direct
-read key below can also be configured as a repository secret.
+For a requested update to the selected stores, change `apply=false` to
+`apply=true`. Each write needs a fresh dispatch on the current `main`
+commit. The workflow uses separate author secrets and updates Modrinth
+first. A failed Modrinth write stops the CurseForge step. Locally,
+`python -B scripts/sync_modrinth_page.py --apply` uses `MODRINTH_TOKEN`
+from the environment or ignored root `.env`.
 
-The stores update independently. After a failure, check both stores again
-with `apply=false`. A stale CurseForge read can fail verification after a
-successful submission. Wait for fresh data before deciding on another
-write. If needed, target only the store that still needs a change.
+### Verify the result
+
+Use the numeric ID from the URL printed by `gh workflow run`. Follow that
+exact run with `gh run watch <run-id> --exit-status`, then inspect
+`gh run view <run-id> --log` even if the check failed. Confirm the
+expected commit with `gh run view <run-id> --json headSha,conclusion,url`.
+
+- **Verified.** Look for `CurseForge 1866989 summary and rendered description match modrinth-project-pages.md`.
+  Confirm each selected store ran. After an update, recheck both listings
+  with `apply=false` and record the date, commit, run link and result below.
+- **Summary differs.** An authorized body change can succeed while the
+  check still fails on the summary. Recheck before taking further action.
+- **Timeout, rejection or unverified body.** Never replay a write to check
+  its status. Allow for moderation and up to an hour of CFWidget caching.
+  Repeat the read-only check or use the direct read key below. If a fresh
+  result still shows a difference, investigate before a new authorized
+  dispatch targeting only the affected store.
 
 ### What the commands cover
 
@@ -63,20 +101,21 @@ write. If needed, target only the store that still needs a change.
 
 CurseForge's [author API guide](https://support.curseforge.com/support/solutions/articles/9000197321-curseforge-upload-api)
 omits the [community-tested description endpoint](https://github.com/btwonion/mc-readme-sync/actions/runs/34520295906).
-The script sends the Markdown body as multipart metadata to
-`/api/projects/1866989/update-project` on `minecraft.curseforge.com` once.
-It checks the result even after a successful HTTP response. A differing
-short summary still fails verification. Use [General in the author portal](https://authors.curseforge.com/#/projects/1866989/general)
-for that field only when a summary change is requested.
+The [CurseForge helper](../scripts/sync_curseforge_page.py) sends one
+`POST` to `https://minecraft.curseforge.com/api/projects/1866989/update-project`.
+It uses the `X-Api-Token` header and one multipart field named `metadata`.
+The JSON contains the body in `description` and sets `descriptionType` to
+`markdown`. The helper refuses redirects and checks the rendered result
+after submission.
 
 By default [CFWidget](https://cfwidget.com/) supplies the public CurseForge
 data and can cache it for an hour. It receives no credentials. For direct
 [CurseForge reads](https://docs.curseforge.com/rest-api/#get-mod-description),
-set the optional environment variable `CURSEFORGE_CORE_API_KEY` to a separate
-read API key. The comparison handles the formatting used below, including
-level-two headings, paragraphs, bullets, bold text, inline code and link
-destinations. Keep each paragraph on one line and check any new formatting
-in the comparison tests before using it.
+set `CURSEFORGE_CORE_API_KEY` as an environment variable or GitHub Actions
+secret with a separate read key. The comparison handles level-two headings,
+paragraphs, bullets, bold text, inline code and link destinations. Keep
+each paragraph on one line and check any new formatting in the comparison
+tests before using it.
 
 ## Summary
 
@@ -119,6 +158,11 @@ Missing a Minecraft version or have an idea for Lifetime Stat Tracker? [Open a G
 
 ## Live Update Record
 
+- 2026-12-20. On `5a4ab56`, the [two-store check](https://github.com/ThatMasonGuy/minecraft-limetime-stat-tracker/actions/runs/50604403954)
+  and [CurseForge-only check](https://github.com/ThatMasonGuy/minecraft-limetime-stat-tracker/actions/runs/50604980984)
+  passed all 13 listing tests and matched the selected listings. The second
+  run skipped Modrinth. Both used `apply=false`. The first live CLI write
+  remains to be verified during a requested description change.
 - 2026-12-20. Both CLI checks matched the shared text using Modrinth's
   public API and CFWidget. Exercised the CurseForge write and direct read
   contracts offline. No author request was sent during these checks.
