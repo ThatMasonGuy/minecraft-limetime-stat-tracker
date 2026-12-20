@@ -26,17 +26,17 @@ exact text from the file. CurseForge displayed the same summary, text,
 commands and links. Both pages now explain the stable Minecraft ranges,
 Fabric API, optional server support and switching loaders.
 
-Both [CLI checks](gradle/modrinth-project-pages.md#sync-the-listings) matched
-the copy using the Modrinth API and cached public CurseForge data. All
-35 offline tests passed. The CurseForge author write and optional direct
-read were tested with simulated responses. Verify the first authorized
-description change by reading it back. CurseForge's short summary is
-check-only.
+[PR 10](https://github.com/ThatMasonGuy/minecraft-limetime-stat-tracker/pull/10)
+merged at `5a4ab56`. All 35 offline tests and five builds passed. The
+[two-store check](https://github.com/ThatMasonGuy/minecraft-limetime-stat-tracker/actions/runs/50604403954)
+matched the shared copy using Modrinth and CFWidget. The
+[CurseForge-only check](https://github.com/ThatMasonGuy/minecraft-limetime-stat-tracker/actions/runs/50604980984)
+also passed and skipped Modrinth. Both runs used `apply=false`.
 
-The [manual listing workflow](.github/workflows/sync-store-pages.yml)
-passed actionlint and local dispatch checks. After it lands on `main`,
-run [the read-only dispatch](gradle/modrinth-project-pages.md#run-both-commands-from-github)
-to confirm both hosted checks. Keep writes separate from release uploads.
+For the next requested update, follow the [CurseForge push guide](gradle/modrinth-project-pages.md#push-the-curseforge-description).
+The author write and optional direct read have only been tested offline.
+Verify the first live CLI write against fresh data and record the result
+in the listing file. CurseForge's short summary is check-only.
 
 ## Windows 26.3 resolved
 
