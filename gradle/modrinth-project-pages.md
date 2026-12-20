@@ -14,20 +14,69 @@ The project icon is
 1. Edit the Summary and Description below. Keep the three section markers
    Summary, Description and Live Update Record intact. Review the diff
    and commit the copy to this repository.
-2. From the repo root run `python -B scripts/sync_modrinth_page.py`.
-   This public check needs no token. It exits zero on a match and reports
-   which fields differ otherwise.
-3. For a requested change, run `python -B scripts/sync_modrinth_page.py --apply`.
-   The command checks the project ID and slug, [patches the changed text](https://docs.modrinth.com/api/operations/modifyproject/)
-   and checks the public result. It reads `MODRINTH_TOKEN` from the
-   environment or the ignored root `.env` only when writing. If the public
-   page lags, repeat the read-only check before deciding whether to retry.
-4. In the [CurseForge author portal](https://authors.curseforge.com/#/projects/1866989/general),
-   use General for the summary and Description for the formatted body.
-   Copy only the text between Description and Live Update Record, including
-   the links. Check the rendered headings, commands and links.
-5. Compare both public listings with the file on GitHub and record the
-   result below. The release workflow and normal CI leave listings alone.
+2. Run both checks from the repo root. The default checks need no token.
+   Each returns zero on a match and reports which fields differ otherwise.
+
+   ```powershell
+   python -B scripts/sync_modrinth_page.py
+   python -B scripts/sync_curseforge_page.py
+   ```
+
+3. For an authorized change only, append `--apply` to the relevant command.
+   The scripts check the project identity and use the matching author token
+   from the environment or ignored root `.env` only for a changed field.
+   Keep tokens out of command arguments, logs and source control.
+4. Verify both listings against the committed copy and record the result
+   below. After a timeout or unverified write, run **only the checks**.
+   Allow for caching and moderation before deciding whether to try again.
+
+### Run both commands from GitHub
+
+After the [manual workflow](../.github/workflows/sync-store-pages.yml)
+lands on `main`, run it with the GitHub CLI. It checks both stores by
+default. It has no push, PR or release trigger. To check a single store,
+replace `both` with `modrinth` or `curseforge`.
+
+```powershell
+gh workflow run sync-store-pages.yml --ref main -f destination=both -f apply=false
+gh run list --workflow sync-store-pages.yml --limit 1
+```
+
+Inspect the run with `gh run view <run-id> --log`. A difference makes
+the check fail. For a **requested update** of the reviewed copy on
+`main`, use a fresh dispatch with `-f apply=true`. The workflow checks
+the commit against current `main`, refuses write reruns and uses the
+existing GitHub author secrets in separate steps. The optional direct
+read key below can also be configured as a repository secret.
+
+The stores update independently. After a failure, check both stores again
+with `apply=false`. A stale CurseForge read can fail verification after a
+successful submission. Wait for fresh data before deciding on another
+write. If needed, target only the store that still needs a change.
+
+### What the commands cover
+
+| Store | Checked | Writable with `--apply` | Author token |
+| --- | --- | --- | --- |
+| [Modrinth](https://docs.modrinth.com/api/operations/modifyproject/) | Exact summary and Markdown | Changed summary and body | `MODRINTH_TOKEN` |
+| CurseForge | Summary and rendered description | Changed long description only | `CURSEFORGE_TOKEN` |
+
+CurseForge's [author API guide](https://support.curseforge.com/support/solutions/articles/9000197321-curseforge-upload-api)
+omits the [community-tested description endpoint](https://github.com/btwonion/mc-readme-sync/actions/runs/34520295906).
+The script sends the Markdown body as multipart metadata to
+`/api/projects/1866989/update-project` on `minecraft.curseforge.com` once.
+It checks the result even after a successful HTTP response. A differing
+short summary still fails verification. Use [General in the author portal](https://authors.curseforge.com/#/projects/1866989/general)
+for that field only when a summary change is requested.
+
+By default [CFWidget](https://cfwidget.com/) supplies the public CurseForge
+data and can cache it for an hour. It receives no credentials. For direct
+[CurseForge reads](https://docs.curseforge.com/rest-api/#get-mod-description),
+set the optional environment variable `CURSEFORGE_CORE_API_KEY` to a separate
+read API key. The comparison handles the formatting used below, including
+level-two headings, paragraphs, bullets, bold text, inline code and link
+destinations. Keep each paragraph on one line and check any new formatting
+in the comparison tests before using it.
 
 ## Summary
 
@@ -70,6 +119,9 @@ Missing a Minecraft version or have an idea for Lifetime Stat Tracker? [Open a G
 
 ## Live Update Record
 
+- 2026-12-20. Both CLI checks matched the shared text using Modrinth's
+  public API and CFWidget. Exercised the CurseForge write and direct read
+  contracts offline. No author request was sent during these checks.
 - 2026-12-20. Updated both summaries and descriptions for Fabric and
   NeoForge. Verified the public Modrinth API returned the exact summary
   and Markdown above. Checked the rendered CurseForge summary, body,
