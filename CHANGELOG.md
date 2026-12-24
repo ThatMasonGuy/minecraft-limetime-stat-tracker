@@ -4,6 +4,8 @@ All notable project changes will be documented here.
 
 ## Unreleased
 
+- Allow independent local verification of unmerged Forge candidate artifacts, including batch boundaries, gameplay markers and SHA-256 and SHA-512 digests.
+
 - Extend both guarded planners and offline delivery tests to Forge, including unique CurseForge labels and exact loader dependencies.
 
 - Checked profile keys, pin ordering, SRG targets, loader intervals,

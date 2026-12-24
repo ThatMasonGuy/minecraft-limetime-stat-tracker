@@ -1,5 +1,9 @@
 # Lifetime Stat Tracker handoff
 
+## Audit complete Forge candidate downloads before enabling a group
+
+The offline audit now checks per-batch files, archive structure, hashes and both logs against every pin. 43 tests passed. Awaiting the full hosted set at 35bf7f1 before promotion.
+
 ## Plan native Forge files through both guarded store paths
 
 Forge plans use each enabled group's exact games and no Fabric API. All 42 tests pass with both stores mocked, including all seven files. Next audit the two candidate jars and installed logs before promotion.

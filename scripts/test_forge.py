@@ -1,6 +1,10 @@
 """Offline checks for native profiles and the installed candidate workflow."""
 import json
+from pathlib import Path
+import tempfile
 import unittest
+
+from check_candidates import assemble
 
 import forge
 
@@ -25,6 +29,25 @@ class ForgeCandidates(unittest.TestCase):
             if key not in build.selectors():
                 with self.assertRaises(ValueError):
                     profile(key, release=True)
+
+    def test_only_complete_separate_batches_can_be_audited(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            pins = {str(i): "1" for i in range(5)}
+            for i, games in enumerate(batches(pins)):
+                folder = root / f"logs-forge-test-{i}"
+                folder.mkdir()
+                for game in games:
+                    for side in ("client", "server"):
+                        (folder / f"{game}-{side}.log").touch()
+                (folder / f"report-{i}.json").touch()
+            logs = assemble(root, root / "ok", "forge-test", pins)
+            self.assertEqual(len(list(logs.iterdir())), 12)
+            with self.assertRaisesRegex(ValueError, "extra batches"):
+                assemble(root, root / "partial", "forge-test", {"0": "1"})
+            (folder / "4-server.log").unlink()
+            with self.assertRaisesRegex(ValueError, "Incomplete batch"):
+                assemble(root, root / "missing", "forge-test", pins)
 
     def test_focused_and_invalid_selections(self):
         builds, workers = build.candidate_jobs("forge", "1.20.3", "client")
