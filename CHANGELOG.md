@@ -4,6 +4,8 @@ All notable project changes will be documented here.
 
 ## Unreleased
 
+- Record production checksums and batch evidence separately from candidate results. Pin the previous 2.9.0 evidence link to that version's smoke records.
+
 - Document Forge build setup, installed controls, profile extension, evidence downloads and two-store rehearsal alongside the existing workflows.
 
 - Allow only unpublished Forge extensions to repeat enabled games. Test duplicate promotion and keep future loader availability independent.

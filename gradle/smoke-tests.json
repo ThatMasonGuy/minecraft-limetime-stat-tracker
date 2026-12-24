@@ -3,471 +3,431 @@
   "profiles": {
     "1.20-1.20.4": {
       "profile_id": "1.20-1.20.4",
-      "file": "lifetime-stat-tracker-fabric-mc1.20-1.20.4-2.9.0.jar",
-      "sha512": "1662ac7f285df257ea79d8bee5aa11bec225e3d767965a98064174f1cb42e18bab108b0016cbe74d24a208ba9001a27e0f8cf4b11de68bccfd6232a4fb62f698",
+      "file": "lifetime-stat-tracker-fabric-mc1.20-1.20.4-2.10.0.jar",
+      "sha512": "164b2302c3a9b62cca7384fd402e30e240680195dba874421036a2e2d4437de01cf1c2595100cfadc4c6bd3f768195668130566dbdebd66332679d79db6af93b",
       "game_versions": {
         "1.20": {
           "status": "pass",
-          "tested_at": "2026-12-19",
-          "method": "Installed paired gameplay on Windows with three workers and GitHub Actions Ubuntu, runs 50485363121 and 50486105468"
+          "tested_at": "2026-12-25",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
         },
         "1.20.1": {
           "status": "pass",
-          "tested_at": "2026-12-19",
-          "method": "Installed paired gameplay on Windows with three workers and GitHub Actions Ubuntu, runs 50485363121 and 50486105468"
+          "tested_at": "2026-12-25",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
         },
         "1.20.2": {
           "status": "pass",
-          "tested_at": "2026-12-19",
-          "method": "Installed paired gameplay on Windows with three workers and GitHub Actions Ubuntu, runs 50485363121 and 50486105468"
+          "tested_at": "2026-12-25",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
         },
         "1.20.3": {
           "status": "pass",
-          "tested_at": "2026-12-19",
-          "method": "Installed paired gameplay on Windows with three workers and GitHub Actions Ubuntu, runs 50485363121 and 50486105468"
+          "tested_at": "2026-12-25",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
         },
         "1.20.4": {
           "status": "pass",
-          "tested_at": "2026-12-19",
-          "method": "Installed paired gameplay on Windows with three workers and GitHub Actions Ubuntu, runs 50485363121 and 50486105468"
+          "tested_at": "2026-12-25",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
         }
-      },
-      "windows_sha512": "1662ac7f285df257ea79d8bee5aa11bec225e3d767965a98064174f1cb42e18bab108b0016cbe74d24a208ba9001a27e0f8cf4b11de68bccfd6232a4fb62f698",
-      "source_commit": "3335ce91106ec5e6ec2e870b9036de0435c15a20",
-      "publish_run": 50486105468,
-      "rehearsal_run": 50485363121,
-      "dry_run_sha512": "1662ac7f285df257ea79d8bee5aa11bec225e3d767965a98064174f1cb42e18bab108b0016cbe74d24a208ba9001a27e0f8cf4b11de68bccfd6232a4fb62f698",
-      "modrinth_version_id": "lcPuwzDB",
-      "curseforge_file_id": 10435463
+      }
     },
     "1.20.5-1.21.11": {
       "profile_id": "1.20.5-1.21.11",
-      "file": "lifetime-stat-tracker-fabric-mc1.20.5-1.21.11-2.9.0.jar",
-      "sha512": "4ad072df7d793fc523c9ef899c7afa3fcaeba8bb81826576049054c92cff37b4c33cf7698a43b2fdcd2325dafb98053b68a956e097b16cc605b0e516360cfd2b",
+      "file": "lifetime-stat-tracker-fabric-mc1.20.5-1.21.11-2.10.0.jar",
+      "sha512": "7f5e2271fd72d23f1658a28bbb911b1f11ab5d02345deadda54d055be77f1b95966c9515899a635ea6eab98fc6fe7ae7fb1f3231b4528f0f567d1d5f5edf5263",
       "game_versions": {
         "1.20.5": {
           "status": "pass",
-          "tested_at": "2026-12-19",
-          "method": "Installed paired gameplay on Windows with three workers and GitHub Actions Ubuntu, runs 50487411659 and 50488201116"
+          "tested_at": "2026-12-25",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
         },
         "1.20.6": {
           "status": "pass",
-          "tested_at": "2026-12-19",
-          "method": "Installed paired gameplay on Windows with three workers and GitHub Actions Ubuntu, runs 50487411659 and 50488201116"
+          "tested_at": "2026-12-25",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
         },
         "1.21": {
           "status": "pass",
-          "tested_at": "2026-12-19",
-          "method": "Installed paired gameplay on Windows with three workers and GitHub Actions Ubuntu, runs 50487411659 and 50488201116"
+          "tested_at": "2026-12-25",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
         },
         "1.21.1": {
           "status": "pass",
-          "tested_at": "2026-12-19",
-          "method": "Installed paired gameplay on Windows with three workers and GitHub Actions Ubuntu, runs 50487411659 and 50488201116"
+          "tested_at": "2026-12-25",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
         },
         "1.21.2": {
           "status": "pass",
-          "tested_at": "2026-12-19",
-          "method": "Installed paired gameplay on Windows with three workers and GitHub Actions Ubuntu, runs 50487411659 and 50488201116"
+          "tested_at": "2026-12-25",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
         },
         "1.21.3": {
           "status": "pass",
-          "tested_at": "2026-12-19",
-          "method": "Installed paired gameplay on Windows with three workers and GitHub Actions Ubuntu, runs 50487411659 and 50488201116"
+          "tested_at": "2026-12-25",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
         },
         "1.21.4": {
           "status": "pass",
-          "tested_at": "2026-12-19",
-          "method": "Installed paired gameplay on Windows with three workers and GitHub Actions Ubuntu, runs 50487411659 and 50488201116"
+          "tested_at": "2026-12-25",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
         },
         "1.21.5": {
           "status": "pass",
-          "tested_at": "2026-12-19",
-          "method": "Installed paired gameplay on Windows with three workers and GitHub Actions Ubuntu, runs 50487411659 and 50488201116"
+          "tested_at": "2026-12-25",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
         },
         "1.21.6": {
           "status": "pass",
-          "tested_at": "2026-12-19",
-          "method": "Installed paired gameplay on Windows with three workers and GitHub Actions Ubuntu, runs 50487411659 and 50488201116"
+          "tested_at": "2026-12-25",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
         },
         "1.21.7": {
           "status": "pass",
-          "tested_at": "2026-12-19",
-          "method": "Installed paired gameplay on Windows with three workers and GitHub Actions Ubuntu, runs 50487411659 and 50488201116"
+          "tested_at": "2026-12-25",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
         },
         "1.21.8": {
           "status": "pass",
-          "tested_at": "2026-12-19",
-          "method": "Installed paired gameplay on Windows with three workers and GitHub Actions Ubuntu, runs 50487411659 and 50488201116"
+          "tested_at": "2026-12-25",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
         },
         "1.21.9": {
           "status": "pass",
-          "tested_at": "2026-12-19",
-          "method": "Installed paired gameplay on Windows with three workers and GitHub Actions Ubuntu, runs 50487411659 and 50488201116"
+          "tested_at": "2026-12-25",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
         },
         "1.21.10": {
           "status": "pass",
-          "tested_at": "2026-12-19",
-          "method": "Installed paired gameplay on Windows with three workers and GitHub Actions Ubuntu, runs 50487411659 and 50488201116"
+          "tested_at": "2026-12-25",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
         },
         "1.21.11": {
           "status": "pass",
-          "tested_at": "2026-12-19",
-          "method": "Installed paired gameplay on Windows with three workers and GitHub Actions Ubuntu, runs 50487411659 and 50488201116"
+          "tested_at": "2026-12-25",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
         }
-      },
-      "windows_sha512": "4ad072df7d793fc523c9ef899c7afa3fcaeba8bb81826576049054c92cff37b4c33cf7698a43b2fdcd2325dafb98053b68a956e097b16cc605b0e516360cfd2b",
-      "source_commit": "d532a734b60cb9df5c339f0abbedaa21a3d7f49c",
-      "publish_run": 50488201116,
-      "rehearsal_run": 50487411659,
-      "dry_run_sha512": "4ad072df7d793fc523c9ef899c7afa3fcaeba8bb81826576049054c92cff37b4c33cf7698a43b2fdcd2325dafb98053b68a956e097b16cc605b0e516360cfd2b",
-      "modrinth_version_id": "BFOaIWZq",
-      "curseforge_file_id": 10435753
+      }
     },
     "26.1-26.4.1": {
       "profile_id": "26.1-26.4.1",
-      "file": "lifetime-stat-tracker-fabric-mc26.1-26.4.1-2.9.0.jar",
-      "sha512": "7586978225d3a8896e05b833e0fafd40affeace7098082f89b7b04af75db67e2eed5ce3b72dc43de8a74f33e1dcbea0130c12a5bf9e78fa91146cf255d165a23",
+      "file": "lifetime-stat-tracker-fabric-mc26.1-26.4.1-2.10.0.jar",
+      "sha512": "6df7654b513b203b7895dec55b4706703e95cb967249696883e525340a54f54aa49cba9f61d4c0f5c8a0ec0fa469ef6b7c16aeff89eae2064e4e08ebaa207cab",
       "game_versions": {
         "26.1": {
           "status": "pass",
-          "tested_at": "2026-12-19",
-          "method": "Installed paired gameplay on Windows with three workers and GitHub Actions Ubuntu, runs 50487411659 and 50488201116"
+          "tested_at": "2026-12-25",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
         },
         "26.1.1": {
           "status": "pass",
-          "tested_at": "2026-12-19",
-          "method": "Installed paired gameplay on Windows with three workers and GitHub Actions Ubuntu, runs 50487411659 and 50488201116"
+          "tested_at": "2026-12-25",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
         },
         "26.1.2": {
           "status": "pass",
-          "tested_at": "2026-12-19",
-          "method": "Installed paired gameplay on Windows with three workers and GitHub Actions Ubuntu, runs 50487411659 and 50488201116"
+          "tested_at": "2026-12-25",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
         },
         "26.2": {
           "status": "pass",
-          "tested_at": "2026-12-19",
-          "method": "Installed paired gameplay on Windows with three workers and GitHub Actions Ubuntu, runs 50487411659 and 50488201116"
+          "tested_at": "2026-12-25",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
         },
         "26.3": {
           "status": "pass",
-          "tested_at": "2026-12-19",
-          "method": "Installed paired gameplay on Windows with three workers and GitHub Actions Ubuntu, runs 50487411659 and 50488201116"
+          "tested_at": "2026-12-25",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
         },
         "26.4": {
           "status": "pass",
-          "tested_at": "2026-12-19",
-          "method": "Installed paired gameplay on Windows with three workers and GitHub Actions Ubuntu, runs 50487411659 and 50488201116"
+          "tested_at": "2026-12-25",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
         },
         "26.4.1": {
           "status": "pass",
-          "tested_at": "2026-12-19",
-          "method": "Installed paired gameplay on Windows with three workers and GitHub Actions Ubuntu, runs 50487411659 and 50488201116"
+          "tested_at": "2026-12-25",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
         }
-      },
-      "windows_sha512": "2c980718ae3cd429513b866db34218bb856227a9b3343b8413a23968167337d0c91f458759232aecb9e0f964cd00f3db34403ff00c9d2692af8c9036dc63e830",
-      "source_commit": "d532a734b60cb9df5c339f0abbedaa21a3d7f49c",
-      "publish_run": 50488201116,
-      "rehearsal_run": 50487411659,
-      "dry_run_sha512": "7586978225d3a8896e05b833e0fafd40affeace7098082f89b7b04af75db67e2eed5ce3b72dc43de8a74f33e1dcbea0130c12a5bf9e78fa91146cf255d165a23",
-      "modrinth_version_id": "avFJMW8Z",
-      "curseforge_file_id": 10435755
+      }
     },
     "neoforge-1.20.2-1.20.4": {
       "profile_id": "neoforge-1.20.2-1.20.4",
-      "file": "lifetime-stat-tracker-neoforge-mc1.20.2-1.20.4-2.9.0.jar",
-      "sha512": "a2b35fed8e4d8194129fc74bbe12cd6d327598997044e67fa13e4f088f94b3ab6d4b981371b8236976f4d01c65f0602e2d5857041300184ef188bf3eb6afc548",
+      "file": "lifetime-stat-tracker-neoforge-mc1.20.2-1.20.4-2.10.0.jar",
+      "sha512": "abc798e48587470b365e76ac0f5329a07b715e1d4b0c57e94a1a552027e7740bebbc0fff466aa86130773e6086ed7864a0163704d58ec311a4525862ca66772f",
       "game_versions": {
         "1.20.2": {
           "status": "pass",
-          "tested_at": "2026-12-19",
-          "method": "Installed paired gameplay on Windows with three workers and GitHub Actions Ubuntu, runs 50487411659 and 50488201116"
+          "tested_at": "2026-12-25",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
         },
         "1.20.3": {
           "status": "pass",
-          "tested_at": "2026-12-19",
-          "method": "Installed paired gameplay on Windows with three workers and GitHub Actions Ubuntu, runs 50487411659 and 50488201116"
+          "tested_at": "2026-12-25",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
         },
         "1.20.4": {
           "status": "pass",
-          "tested_at": "2026-12-19",
-          "method": "Installed paired gameplay on Windows with three workers and GitHub Actions Ubuntu, runs 50487411659 and 50488201116"
+          "tested_at": "2026-12-25",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
         }
-      },
-      "windows_sha512": "a2b35fed8e4d8194129fc74bbe12cd6d327598997044e67fa13e4f088f94b3ab6d4b981371b8236976f4d01c65f0602e2d5857041300184ef188bf3eb6afc548",
-      "source_commit": "d532a734b60cb9df5c339f0abbedaa21a3d7f49c",
-      "publish_run": 50488201116,
-      "rehearsal_run": 50487411659,
-      "dry_run_sha512": "a2b35fed8e4d8194129fc74bbe12cd6d327598997044e67fa13e4f088f94b3ab6d4b981371b8236976f4d01c65f0602e2d5857041300184ef188bf3eb6afc548",
-      "modrinth_version_id": "aFPbklys",
-      "curseforge_file_id": 10435756
+      }
     },
     "neoforge-1.20.5-26.4.1": {
       "profile_id": "neoforge-1.20.5-26.4.1",
-      "file": "lifetime-stat-tracker-neoforge-mc1.20.5-26.4.1-2.9.0.jar",
-      "sha512": "60d4037a00357392c456abb988872cf5d1abe5cf8a6b6c58d39326019a18503b8807d563910c5ae0ddd7738f53bcf6ed9df1678cfcfdf111bfcebdfbd509338e",
+      "file": "lifetime-stat-tracker-neoforge-mc1.20.5-26.4.1-2.10.0.jar",
+      "sha512": "9a5989cb1ab27611c21f2bdeaab727e311db9f4d0bd5d6e30e10edd49f9868636448b878540800b86727423c66c8e8cadb7c3853b220fd7eb49b82e6f0c9be7b",
       "game_versions": {
         "1.20.5": {
           "status": "pass",
-          "tested_at": "2026-12-19",
-          "method": "Installed paired gameplay on Windows with three workers and GitHub Actions Ubuntu, runs 50487411659 and 50488201116"
+          "tested_at": "2026-12-25",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
         },
         "1.20.6": {
           "status": "pass",
-          "tested_at": "2026-12-19",
-          "method": "Installed paired gameplay on Windows with three workers and GitHub Actions Ubuntu, runs 50487411659 and 50488201116"
+          "tested_at": "2026-12-25",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
         },
         "1.21": {
           "status": "pass",
-          "tested_at": "2026-12-19",
-          "method": "Installed paired gameplay on Windows with three workers and GitHub Actions Ubuntu, runs 50487411659 and 50488201116"
+          "tested_at": "2026-12-25",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
         },
         "1.21.1": {
           "status": "pass",
-          "tested_at": "2026-12-19",
-          "method": "Installed paired gameplay on Windows with three workers and GitHub Actions Ubuntu, runs 50487411659 and 50488201116"
+          "tested_at": "2026-12-25",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
         },
         "1.21.2": {
           "status": "pass",
-          "tested_at": "2026-12-19",
-          "method": "Installed paired gameplay on Windows with three workers and GitHub Actions Ubuntu, runs 50487411659 and 50488201116"
+          "tested_at": "2026-12-25",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
         },
         "1.21.3": {
           "status": "pass",
-          "tested_at": "2026-12-19",
-          "method": "Installed paired gameplay on Windows with three workers and GitHub Actions Ubuntu, runs 50487411659 and 50488201116"
+          "tested_at": "2026-12-25",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
         },
         "1.21.4": {
           "status": "pass",
-          "tested_at": "2026-12-19",
-          "method": "Installed paired gameplay on Windows with three workers and GitHub Actions Ubuntu, runs 50487411659 and 50488201116"
+          "tested_at": "2026-12-25",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
         },
         "1.21.5": {
           "status": "pass",
-          "tested_at": "2026-12-19",
-          "method": "Installed paired gameplay on Windows with three workers and GitHub Actions Ubuntu, runs 50487411659 and 50488201116"
+          "tested_at": "2026-12-25",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
         },
         "1.21.6": {
           "status": "pass",
-          "tested_at": "2026-12-19",
-          "method": "Installed paired gameplay on Windows with three workers and GitHub Actions Ubuntu, runs 50487411659 and 50488201116"
+          "tested_at": "2026-12-25",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
         },
         "1.21.7": {
           "status": "pass",
-          "tested_at": "2026-12-19",
-          "method": "Installed paired gameplay on Windows with three workers and GitHub Actions Ubuntu, runs 50487411659 and 50488201116"
+          "tested_at": "2026-12-25",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
         },
         "1.21.8": {
           "status": "pass",
-          "tested_at": "2026-12-19",
-          "method": "Installed paired gameplay on Windows with three workers and GitHub Actions Ubuntu, runs 50487411659 and 50488201116"
+          "tested_at": "2026-12-25",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
         },
         "1.21.9": {
           "status": "pass",
-          "tested_at": "2026-12-19",
-          "method": "Installed paired gameplay on Windows with three workers and GitHub Actions Ubuntu, runs 50487411659 and 50488201116"
+          "tested_at": "2026-12-25",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
         },
         "1.21.10": {
           "status": "pass",
-          "tested_at": "2026-12-19",
-          "method": "Installed paired gameplay on Windows with three workers and GitHub Actions Ubuntu, runs 50487411659 and 50488201116"
+          "tested_at": "2026-12-25",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
         },
         "1.21.11": {
           "status": "pass",
-          "tested_at": "2026-12-19",
-          "method": "Installed paired gameplay on Windows with three workers and GitHub Actions Ubuntu, runs 50487411659 and 50488201116"
+          "tested_at": "2026-12-25",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
         },
         "26.1": {
           "status": "pass",
-          "tested_at": "2026-12-19",
-          "method": "Installed paired gameplay on Windows with three workers and GitHub Actions Ubuntu, runs 50487411659 and 50488201116"
+          "tested_at": "2026-12-25",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
         },
         "26.1.1": {
           "status": "pass",
-          "tested_at": "2026-12-19",
-          "method": "Installed paired gameplay on Windows with three workers and GitHub Actions Ubuntu, runs 50487411659 and 50488201116"
+          "tested_at": "2026-12-25",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
         },
         "26.1.2": {
           "status": "pass",
-          "tested_at": "2026-12-19",
-          "method": "Installed paired gameplay on Windows with three workers and GitHub Actions Ubuntu, runs 50487411659 and 50488201116"
+          "tested_at": "2026-12-25",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
         },
         "26.2": {
           "status": "pass",
-          "tested_at": "2026-12-19",
-          "method": "Installed paired gameplay on Windows with three workers and GitHub Actions Ubuntu, runs 50487411659 and 50488201116"
+          "tested_at": "2026-12-25",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
         },
         "26.3": {
           "status": "pass",
-          "tested_at": "2026-12-19",
-          "method": "Installed paired gameplay on Windows with three workers and GitHub Actions Ubuntu, runs 50487411659 and 50488201116"
+          "tested_at": "2026-12-25",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
         },
         "26.4": {
           "status": "pass",
-          "tested_at": "2026-12-19",
-          "method": "Installed paired gameplay on Windows with three workers and GitHub Actions Ubuntu, runs 50487411659 and 50488201116"
+          "tested_at": "2026-12-25",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
         },
         "26.4.1": {
           "status": "pass",
-          "tested_at": "2026-12-19",
-          "method": "Installed paired gameplay on Windows with three workers and GitHub Actions Ubuntu, runs 50487411659 and 50488201116"
+          "tested_at": "2026-12-25",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
         }
-      },
-      "windows_sha512": "60d4037a00357392c456abb988872cf5d1abe5cf8a6b6c58d39326019a18503b8807d563910c5ae0ddd7738f53bcf6ed9df1678cfcfdf111bfcebdfbd509338e",
-      "source_commit": "d532a734b60cb9df5c339f0abbedaa21a3d7f49c",
-      "publish_run": 50488201116,
-      "rehearsal_run": 50487411659,
-      "dry_run_sha512": "60d4037a00357392c456abb988872cf5d1abe5cf8a6b6c58d39326019a18503b8807d563910c5ae0ddd7738f53bcf6ed9df1678cfcfdf111bfcebdfbd509338e",
-      "modrinth_version_id": "LPVx0Mmt",
-      "curseforge_file_id": 10435757
+      }
     },
     "forge-1.20-1.20.4": {
       "profile_id": "forge-1.20-1.20.4",
-      "file": "lifetime-stat-tracker-forge-mc1.20-1.20.4-2.10.0-candidate.jar",
-      "sha512": "029c5f29f28ee779f02dcd07f086d19f8db4ef8b34bc76c03c549d52952f09f116e1c2a4220f37cf80cdcab578f44653c9afa45b6ae2885b3ccc2990fa3f753b",
+      "file": "lifetime-stat-tracker-forge-mc1.20-1.20.4-2.10.0.jar",
+      "sha512": "f01c793a98f9b1fca9f1233d3f75bd9338fa5990767f0bc74b129831dbca917da49b5b6614656b51c2b3c72a3e55c1d6fccd8ff4f195f19baa11e52a2cfbcee4",
       "game_versions": {
         "1.20": {
           "status": "pass",
           "tested_at": "2026-12-25",
-          "method": "Installed paired gameplay on GitHub Actions Ubuntu, candidate 51625481602"
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
         },
         "1.20.1": {
           "status": "pass",
           "tested_at": "2026-12-25",
-          "method": "Installed paired gameplay on GitHub Actions Ubuntu, candidate 51625481602"
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
         },
         "1.20.2": {
           "status": "pass",
           "tested_at": "2026-12-25",
-          "method": "Installed paired gameplay on GitHub Actions Ubuntu, candidate 51625481602"
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
         },
         "1.20.3": {
           "status": "pass",
           "tested_at": "2026-12-25",
-          "method": "Installed paired gameplay on GitHub Actions Ubuntu, candidate 51625481602"
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
         },
         "1.20.4": {
           "status": "pass",
           "tested_at": "2026-12-25",
-          "method": "Installed paired gameplay on GitHub Actions Ubuntu, candidate 51625481602"
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
         }
       }
     },
     "forge-1.20.6-26.4.1": {
       "profile_id": "forge-1.20.6-26.4.1",
-      "file": "lifetime-stat-tracker-forge-mc1.20.6-26.4.1-2.10.0-candidate.jar",
-      "sha512": "a0723588a3e9c9c78f7c73915a7baf66b8221d8e38f570875c0f10f130731d2a37c25dc8a7f2405c2bc52954739a728c550373516088c40ed5690dcb9d54862b",
+      "file": "lifetime-stat-tracker-forge-mc1.20.6-26.4.1-2.10.0.jar",
+      "sha512": "90d9e9f456c2280b4ff7d7701e659033f23526d86533523ea4ea69fc6ac23d96231bb46b9fa23973f5db1787d38e43e38325e49b2f9e6b809baf8ca66f1cc021",
       "game_versions": {
         "1.20.6": {
           "status": "pass",
           "tested_at": "2026-12-25",
-          "method": "Installed paired gameplay on GitHub Actions Ubuntu, candidate 51625481602"
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
         },
         "1.21": {
           "status": "pass",
           "tested_at": "2026-12-25",
-          "method": "Installed paired gameplay on GitHub Actions Ubuntu, candidate 51625481602"
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
         },
         "1.21.1": {
           "status": "pass",
           "tested_at": "2026-12-25",
-          "method": "Installed paired gameplay on GitHub Actions Ubuntu, candidate 51625481602"
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
         },
         "1.21.3": {
           "status": "pass",
           "tested_at": "2026-12-25",
-          "method": "Installed paired gameplay on GitHub Actions Ubuntu, candidate 51625481602"
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
         },
         "1.21.4": {
           "status": "pass",
           "tested_at": "2026-12-25",
-          "method": "Installed paired gameplay on GitHub Actions Ubuntu, candidate 51625481602"
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
         },
         "1.21.5": {
           "status": "pass",
           "tested_at": "2026-12-25",
-          "method": "Installed paired gameplay on GitHub Actions Ubuntu, candidate 51625481602"
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
         },
         "1.21.6": {
           "status": "pass",
           "tested_at": "2026-12-25",
-          "method": "Installed paired gameplay on GitHub Actions Ubuntu, candidate 51625481602"
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
         },
         "1.21.7": {
           "status": "pass",
           "tested_at": "2026-12-25",
-          "method": "Installed paired gameplay on GitHub Actions Ubuntu, candidate 51625481602"
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
         },
         "1.21.8": {
           "status": "pass",
           "tested_at": "2026-12-25",
-          "method": "Installed paired gameplay on GitHub Actions Ubuntu, candidate 51625481602"
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
         },
         "1.21.9": {
           "status": "pass",
           "tested_at": "2026-12-25",
-          "method": "Installed paired gameplay on GitHub Actions Ubuntu, candidate 51625481602"
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
         },
         "1.21.10": {
           "status": "pass",
           "tested_at": "2026-12-25",
-          "method": "Installed paired gameplay on GitHub Actions Ubuntu, candidate 51625481602"
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
         },
         "1.21.11": {
           "status": "pass",
           "tested_at": "2026-12-25",
-          "method": "Installed paired gameplay on GitHub Actions Ubuntu, candidate 51625481602"
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
         },
         "26.1": {
           "status": "pass",
           "tested_at": "2026-12-25",
-          "method": "Installed paired gameplay on GitHub Actions Ubuntu, candidate 51625481602"
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
         },
         "26.1.1": {
           "status": "pass",
           "tested_at": "2026-12-25",
-          "method": "Installed paired gameplay on GitHub Actions Ubuntu, candidate 51625481602"
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
         },
         "26.1.2": {
           "status": "pass",
           "tested_at": "2026-12-25",
-          "method": "Installed paired gameplay on GitHub Actions Ubuntu, candidate 51625481602"
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
         },
         "26.2": {
           "status": "pass",
           "tested_at": "2026-12-25",
-          "method": "Installed paired gameplay on GitHub Actions Ubuntu, candidate 51625481602"
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
         },
         "26.3": {
           "status": "pass",
           "tested_at": "2026-12-25",
-          "method": "Installed paired gameplay on GitHub Actions Ubuntu, candidate 51625481602"
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
         },
         "26.4": {
           "status": "pass",
           "tested_at": "2026-12-25",
-          "method": "Installed paired gameplay on GitHub Actions Ubuntu, candidate 51625481602"
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
         },
         "26.4.1": {
           "status": "pass",
           "tested_at": "2026-12-25",
-          "method": "Installed paired gameplay on GitHub Actions Ubuntu, candidate 51625481602"
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
         }
       }
     }
   },
   "release_validation": {
-    "mod_version": "2.9.0",
-    "source_commit": "d532a734b60cb9df5c339f0abbedaa21a3d7f49c",
-    "workflow": "https://github.com/ThatMasonGuy/minecraft-limetime-stat-tracker/actions/runs/50488201116",
+    "mod_version": "2.10.0",
+    "source_commit": "915904b015277734222edf5aebe61c29f1612aa8",
+    "workflow": "https://github.com/ThatMasonGuy/minecraft-limetime-stat-tracker/actions/runs/51628111778",
     "destination": "both",
-    "dry_run": false,
-    "results": "gradle/verification/2.9.0.md",
-    "rehearsal": "https://github.com/ThatMasonGuy/minecraft-limetime-stat-tracker/actions/runs/50487411659",
-    "tag": "v2.9.0",
-    "initial_source_commit": "3335ce91106ec5e6ec2e870b9036de0435c15a20",
-    "initial_rehearsal": "https://github.com/ThatMasonGuy/minecraft-limetime-stat-tracker/actions/runs/50485363121",
-    "initial_publish": "https://github.com/ThatMasonGuy/minecraft-limetime-stat-tracker/actions/runs/50486105468",
-    "windows_commit": "67e0085ccca5f2c14d69265e11730768a3207bce"
+    "dry_run": true,
+    "results": "gradle/verification/2.10.0.md",
+    "rehearsal": "https://github.com/ThatMasonGuy/minecraft-limetime-stat-tracker/actions/runs/51628111778"
   }
 }

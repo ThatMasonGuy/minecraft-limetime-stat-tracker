@@ -1,5 +1,9 @@
 # Lifetime Stat Tracker handoff
 
+## Record the verified 2.10.0 two-store rehearsal
+
+Audited 38 successful jobs in 51628111778. All 74 installed pairs, 148 logs, seven release files and fourteen store plans agreed. Rechecked all 44 tests. Live step skipped. Next finish the player docs and open the draft PR.
+
 ## Document the Forge build, gameplay controls and next patch procedure
 
 The Forge guide covers setup, both runtime boundaries, test-only shutdown helpers and exact next-game checks. Parsed 16 PowerShell examples and checked the diff. Rehearsal 51628111778 is in progress. Next compare production evidence and store plans.
