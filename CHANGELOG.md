@@ -4,6 +4,10 @@ All notable project changes will be documented here.
 
 ## Unreleased
 
+- Bound separate test-only cleanup to ServerStoppedEvent on Forge 51.0.33
+  and 59.0.5. Require the stopped marker and a clean exit. The tracker
+  jars neither depend on nor contain the helper.
+
 - Separated candidate packaging from installed workers. Retained the
   focused side and game paths. Check player permissions and reject
   outbound identity traffic in the stock peer controls.

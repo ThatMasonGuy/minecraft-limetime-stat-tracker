@@ -61,6 +61,33 @@ config="input.mixins.json"
                       compatibilityLevel="JAVA_17", client=["ClientInput"], injectors=dict(defaultRequire=1))))
 
 
+def stop_probe(folder, game, pin, install):
+    _, paths, _ = native_paths(install, game, pin, True)
+    bus = "net.minecraftforge.common.MinecraftForge.EVENT_BUS" if pin == "51.0.33" else "ServerStoppedEvent.BUS"
+    source = (ROOT / "scripts/probe/StopWatcher.java").read_text()
+    if pin == "59.0.5":
+        # This pin's GUI closes Forge's private watcher, but nogui omits it.
+        source = source.replace("FileWatcher.defaultInstance().stop()", "net.minecraftforge.fml.config.ConfigTracker.INSTANCE.forceUnload()")
+    (folder / "StopWatcher.java").write_text(source.replace("EVENT_BUS", bus))
+    args = ["-proc:none", "--release", "21", "-cp", os.pathsep.join(paths), "-d", ".", "StopWatcher.java"]
+    (folder / "javac.args").write_text("\n".join(json.dumps(arg) for arg in args))
+    subprocess.run([java_for(game).with_name("javac.exe" if WINDOWS else "javac"), "@javac.args"],
+                   cwd=folder, timeout=90, check=True)
+    with zipfile.ZipFile(folder / "mods/lst-shutdown.jar", "w") as jar:
+        jar.write(folder / "lstshutdown/StopWatcher.class", "lstshutdown/StopWatcher.class")
+        jar.writestr("META-INF/mods.toml", """modLoader="javafml"
+loaderVersion="[51,)"
+license="LGPL-3.0-or-later"
+[[mods]]
+modId="lst_shutdown"
+version="1.0"
+displayName="Disposable server shutdown"
+displayTest="IGNORE_ALL_VERSION"
+""")
+        jar.writestr("pack.mcmeta", json.dumps({"pack": {"description": "Shutdown test", "pack_format": 48,
+                       "supported_formats": [34, 88], "min_format": [34, 0], "max_format": [88, 0]}}))
+
+
 def command(folder, game, side, loader, port):
     raw = WORK / "vanilla" / game
     info = json.loads((raw / "game.json").read_bytes())
@@ -75,6 +102,8 @@ def command(folder, game, side, loader, port):
             shutil.copytree(libs, folder / "libraries", copy_function=os.link)
             args = "win_args.txt" if WINDOWS else "unix_args.txt"
             if forge:
+                if pin in ("51.0.33", "59.0.5") and any((folder / "mods").glob("*.jar")):
+                    stop_probe(folder, game, pin, install)
                 coord = f"{game}-{pin}"
                 shim = f"forge-{coord}-shim.jar"
                 if (install / shim).is_file():
@@ -218,6 +247,8 @@ def launch(folder, game, side, loader, port, jar, eula):
                 process.terminate()
             if process.wait(timeout=60) and (loader or side == "server"):
                 raise RuntimeError(f"Unclean exit from {folder}")
+            if (mods / "lst-shutdown.jar").exists() and b"LST_TEST_WATCHER_STOPPED" not in log.read_bytes():
+                raise RuntimeError(f"Missing server stopped event in {folder}")
             if loader and jar is not None and sha(staged) != sha(jar):
                 raise ValueError("Mod changed while running")
         finally:

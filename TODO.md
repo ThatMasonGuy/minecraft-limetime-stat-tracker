@@ -1,5 +1,12 @@
 # Lifetime Stat Tracker handoff
 
+## Close two lingering config watchers only in disposable servers
+
+1.21 and 1.21.9 hung after saving and stopping. Reproduced 1.21.9
+with an empty server. Both pinned games passed complete local gameplay and
+clean exit with a separate shutdown helper. 1.20.3 passed without it.
+38 tests passed. Next, rerun hosted candidates and check the archives.
+
 ## Build each candidate once and exercise Forge operator permissions
 
 Seven batches use the same two staged Forge files. 38 offline tests
