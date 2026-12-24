@@ -4,6 +4,8 @@ All notable project changes will be documented here.
 
 ## Unreleased
 
+- Allow only unpublished Forge extensions to repeat enabled games. Test duplicate promotion and keep future loader availability independent.
+
 - Enable the two exact Forge groups on complete paired gameplay evidence. Save candidate pins, run, SHA-256 and SHA-512 separately from production evidence.
 
 - Draft Forge installation and summary text for review while retaining the active synced fields. Both read-only CLI checks passed.

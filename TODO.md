@@ -1,5 +1,9 @@
 # Lifetime Stat Tracker handoff
 
+## Allow a wider unpublished Forge candidate alongside a supported range
+
+Both candidate and enabled lists enforce unique pins within their own list. A replacement can now be tested before retiring an enabled range. The seven supported selectors are unchanged and 44 tests passed. Next run the full rehearsal.
+
 ## Enable two Forge files after 24 verified candidate pairs
 
 Audited the GitHub run 51625481602 at 35bf7f1, seven reports and 48 logs against two candidate jars. The local jars match. Both enabled 2.10.0 files build and 43 tests pass. Next, exercise all seven release files in a fresh two-store dry run.

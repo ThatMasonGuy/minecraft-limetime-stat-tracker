@@ -19,14 +19,16 @@ def groups():
 
 
 def validate(data):
-    seen = set()
+    # An unpublished extension may retest the whole enabled range.
+    seen = {True: set(), False: set()}
     for label, group in data.items():
         if set(group) != {"anchor", "java", "release", "pack", "runtimes"} or type(group["release"]) is not bool:
             raise ValueError(f"Invalid Forge keys or release flag for {label}")
         pins = group["runtimes"]
-        if not pins or group["anchor"] not in pins or seen.intersection(pins):
+        covered = seen[group["release"]]
+        if not pins or group["anchor"] not in pins or covered.intersection(pins):
             raise ValueError(f"Missing Forge anchor or overlapping games for {label}")
-        seen.update(pins)
+        covered.update(pins)
         games = list(pins)
         if (any(not re.fullmatch(r"[0-9]+(?:\.[0-9]+){1,2}", g) for g in games)
                 or any(not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", pin) for pin in pins.values())):

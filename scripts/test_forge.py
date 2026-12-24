@@ -65,11 +65,21 @@ class ForgeCandidates(unittest.TestCase):
         self.assertEqual(forge_id("1.20.4", "49.2.13"), "1.20.4-forge-49.2.13")
 
     def test_coverage_matches_stable_catalog_except_documented_gaps(self):
-        available = {game for selector in build.selectors(True)
-                     if profile(selector)[0] == "fabric" for game in profile(selector)[1]}
-        games = [g for group in forge.groups().values() for g in group["runtimes"]]
-        self.assertEqual(set(games), available - {"1.20.5", "1.21.2"})
-        self.assertEqual(len(games), len(set(games)))
+        # Freeze the port baseline without requiring future loaders to
+        # release together. A candidate can repeat an enabled group's pins.
+        available = {p.stem for p in Path("gradle/version-profiles").glob("*.properties")
+                     if p.stem.replace(".", "").isdigit() and (1, 20) <= tuple(map(int, p.stem.split("."))) <= (26, 4, 1)}
+        games = {g for group in forge.groups().values() for g in group["runtimes"]}
+        self.assertEqual(games & available, available - {"1.20.5", "1.21.2"})
+
+    def test_candidate_can_recheck_a_published_range_without_double_promotion(self):
+        group = forge.groups()["1.20-1.20.4"]
+        earlier = dict(group, release=True, anchor="1.20.1", runtimes={"1.20.1": "47.4.32"})
+        groups = {"1.20.1": earlier, "1.20-1.20.4": dict(group, release=False)}
+        forge.validate(groups)
+        groups["1.20-1.20.4"]["release"] = True
+        with self.assertRaisesRegex(ValueError, "overlapping"):
+            forge.validate(groups)
 
     def test_invalid_profiles_and_duplicate_keys(self):
         with self.assertRaisesRegex(ValueError, "Duplicate"):
