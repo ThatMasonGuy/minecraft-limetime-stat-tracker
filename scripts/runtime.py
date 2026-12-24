@@ -108,7 +108,7 @@ def native_paths(base, game, pin, forge):
     return meta, paths, replaced
 
 
-def install(mc, nf, entry=None):
+def install(mc, nf, entry=None, compile_only=False):
     forge = entry is not None
     directory = WORK / ("forge" if forge else "installed") / mc
     directory.mkdir(parents=True, exist_ok=True)
@@ -143,6 +143,8 @@ def install(mc, nf, entry=None):
     }
     if forge and mc == "1.20.3":
         outputs["Server"] = directory / f"forge-{coord}-shim.jar"
+    if compile_only:
+        del outputs["Server"]
     for side, target in outputs.items():
         log = directory / (side + ".log")
         if target.exists() and log.exists() and "successfully" in log.read_bytes()[-500:].decode(errors="replace").lower():
@@ -156,7 +158,7 @@ def install(mc, nf, entry=None):
     print(f"Installed {mc} with {label}", flush=True)
 
 
-def prepare(games, loader="fabric", jobs=2):
+def prepare(games, loader="fabric", jobs=2, compile_only=False):
     manifest = json.loads(download("https://piston-meta.mojang.com/mc/game/version_manifest_v2.json"))
     catalog = {entry["id"]: entry for entry in manifest["versions"] if entry["type"] == "release"}
     missing = set(games) - catalog.keys()
@@ -174,7 +176,7 @@ def prepare(games, loader="fabric", jobs=2):
         checked.add(major)
     if loader in ("forge", "neoforge"):
         def provision(game):
-            install(game, games[game], catalog[game] if loader == "forge" else None)
+            install(game, games[game], catalog[game] if loader == "forge" else None, compile_only)
         with ThreadPoolExecutor(max_workers=jobs) as pool:
             list(pool.map(provision, games))
     downloads = {}
@@ -186,17 +188,18 @@ def prepare(games, loader="fabric", jobs=2):
         data = json.loads(fetch(version / "game.json", entry["url"], entry["sha1"]).read_bytes())
         if data["id"] != game or str(data["javaVersion"]["majorVersion"]) != fabric(game)["java_version"]:
             raise ValueError(f"Wrong game or JDK for {game}")
-        for side in ["client", "server"]:
+        for side in (["client"] if compile_only else ["client", "server"]):
             item = data["downloads"][side]
             downloads[version / f"{game}-{side}.jar"] = (item["url"], item["sha1"], LOOM / game / f"minecraft-{side}.jar")
-        index = data["assetIndex"]
-        key = f"assets/indexes/{index['id']}.json"
-        assets = json.loads(fetch(WORK / key, index["url"], index["sha1"], cache=LOOM / key).read_bytes())
-        for obj in assets["objects"].values():
-            digest = obj["hash"]
-            suffix = digest[:2] + "/" + digest
-            key = "assets/objects/" + suffix
-            downloads[WORK / key] = ("https://resources.download.minecraft.net/" + suffix, digest, LOOM / key)
+        if not compile_only:
+            index = data["assetIndex"]
+            key = f"assets/indexes/{index['id']}.json"
+            assets = json.loads(fetch(WORK / key, index["url"], index["sha1"], cache=LOOM / key).read_bytes())
+            for obj in assets["objects"].values():
+                digest = obj["hash"]
+                suffix = digest[:2] + "/" + digest
+                key = "assets/objects/" + suffix
+                downloads[WORK / key] = ("https://resources.download.minecraft.net/" + suffix, digest, LOOM / key)
         for lib in data["libraries"]:
             if wanted(lib):
                 item = lib["downloads"]["artifact"]

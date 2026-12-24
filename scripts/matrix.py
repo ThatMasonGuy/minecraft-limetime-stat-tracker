@@ -18,16 +18,16 @@ def profile(selector, release=False):
     name = config["archives_base_name"]
     version = config["mod_version"]
     output = ROOT / "build/release" / selector
-    if selector.startswith("neoforge-"):
-        label = selector.removeprefix("neoforge-")
-        module = ROOT / "modules/neoforge"
+    if selector.startswith(("neoforge-", "forge-")):
+        loader, _, label = selector.partition("-")
+        module = ROOT / "modules" / loader
         data = json.loads((module / "profiles.json").read_bytes())[label]
         if release and data.get("release") is not True:
             raise ValueError(f"Candidate {label} cannot be released")
         if not release:
             output = module / "build" / label / "libs"
             version += "-candidate"
-        return "neoforge", data["runtimes"], output / f"{name}-neoforge-mc{label}-{version}.jar"
+        return loader, data["runtimes"], output / f"{name}-{loader}-mc{label}-{version}.jar"
     supported = config["supported_minecraft_version_profiles"].split(",")
     if not release:
         supported += config["candidate_minecraft_version_profiles"].split(",")
@@ -36,6 +36,10 @@ def profile(selector, release=False):
     data = fabric(selector)
     games = data["modrinth_game_versions"].split(",")
     return "fabric", {game: fabric(game)["loader_version"] for game in games}, output / f"{name}-fabric-mc{selector}-{version}.jar"
+
+
+def runtime_pin(loader, pin):
+    return {"fabric": "fabric", "forge": f"forge-{pin}", "neoforge": pin}[loader]
 
 
 def batches(games, size=4):
@@ -85,7 +89,7 @@ def main():
         if loader == "fabric":
             result["api"] = fabric(game)["fabric_api_version"]
         try:
-            exercise(folder, game, jar, args.eula, "fabric" if loader == "fabric" else pins[game],
+            exercise(folder, game, jar, args.eula, runtime_pin(loader, pins[game]),
                      vanilla=args.side == "client", server_only=args.side == "server")
             if sha(jar) != digest:
                 raise ValueError("Jar changed during smoke")

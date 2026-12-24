@@ -1,5 +1,12 @@
 # Lifetime Stat Tracker handoff
 
+## Isolate Forge builds and candidate selection
+
+The installed 1.21.1 classpath compiled all shared sources. Inspected
+the candidate manifest, descriptor and pack. Release selection still lists
+only the five supported files. All 35 tests passed. Next, wire Forge
+events and optional messages before testing this candidate in game.
+
 ## Install Forge in the isolated gameplay runner
 
 Verified the 1.21.1 Forge installation and 3,946 shared files on Windows.

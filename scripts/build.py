@@ -5,7 +5,7 @@ import os
 import subprocess
 
 from matrix import profile
-from runtime import ROOT, WINDOWS, properties
+from runtime import ROOT, WINDOWS, WORK, native_paths, prepare, properties, wanted
 
 
 def selectors(candidates=False):
@@ -13,8 +13,23 @@ def selectors(candidates=False):
     fabric = config["supported_minecraft_version_profiles"].split(",")
     if candidates:
         fabric += config["candidate_minecraft_version_profiles"].split(",")
-    neo = json.loads((ROOT / "modules/neoforge/profiles.json").read_bytes())
-    return [p for p in fabric if p] + ["neoforge-" + p for p, row in neo.items() if candidates or row["release"]]
+    result = [p for p in fabric if p]
+    for loader in ("neoforge", "forge"):
+        groups = json.loads((ROOT / "modules" / loader / "profiles.json").read_bytes())
+        result.extend(f"{loader}-{p}" for p, row in groups.items() if candidates or row["release"] is True)
+    return result
+
+
+def forge_classpath(game, pin):
+    prepare({game: pin}, "forge", compile_only=True)
+    info = json.loads((WORK / "vanilla" / game / "game.json").read_bytes())
+    _, paths, replaced = native_paths(WORK / "forge" / game, game, pin, True)
+    paths.extend(str(WORK / "mc-libs" / lib["downloads"]["artifact"]["path"]) for lib in info["libraries"]
+                 if wanted(lib) and tuple(lib["name"].split(":")[:2]) not in replaced)
+    paths.append(str(WORK / "vanilla" / game / f"{game}-client.jar"))
+    target = WORK / "forge" / game / "compile.txt"
+    target.write_text("\n".join(dict.fromkeys(paths)), encoding="utf-8")
+    return target
 
 
 def compile_profile(name, release):
@@ -23,6 +38,13 @@ def compile_profile(name, release):
     loader, _, path = profile(name, release)
     if loader == "fabric":
         args = ["buildRelease", f"-Pminecraft_version_profile={name}"]
+    elif loader == "forge":
+        label = name.removeprefix("forge-")
+        data = json.loads((ROOT / "modules/forge/profiles.json").read_bytes())[label]
+        game = data["anchor"]
+        args = ["-p", "modules/forge", "build", "-Pforge_profile=" + label,
+                "-Pforge_release=" + str(release).lower(), "--max-workers=3",
+                "-Pforge_classpath=" + str(forge_classpath(game, data["runtimes"][game]))]
     else:
         args = ["-p", "modules/neoforge", "build", "-Pneo_profile=" + name.removeprefix("neoforge-"),
                 "-Pneo_release=" + str(release).lower()]

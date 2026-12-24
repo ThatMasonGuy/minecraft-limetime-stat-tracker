@@ -4,6 +4,9 @@ All notable project changes will be documented here.
 
 ## Unreleased
 
+- Added the independent Forge project, installed compile classpath, native
+  metadata and candidate selectors. Kept the Fabric and NeoForge builds independent.
+
 - Added an isolated Forge installer and client and server launch paths,
   including the 49.0.2 shim, verified downloads and the input probe manifest.
 

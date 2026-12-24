@@ -8,7 +8,7 @@ import tempfile
 import time
 
 from gameplay import NAME, exercise, launch, sha, wait_for, send
-from matrix import profile
+from matrix import profile, runtime_pin
 from runtime import WORK
 
 
@@ -16,7 +16,7 @@ def installation(selector, game, release):
     kind, pins, jar = profile(selector, release)
     if game not in pins:
         raise ValueError(f"{selector} does not cover {game}")
-    return ("fabric" if kind == "fabric" else pins[game]), jar
+    return runtime_pin(kind, pins[game]), jar
 
 
 def stock_login(folder, game, eula, loader, jar, after_loader, count):
@@ -26,7 +26,7 @@ def stock_login(folder, game, eula, loader, jar, after_loader, count):
     with launch(folder / "server", game, "server", loader, port, jar, eula) as (server, log):
         wait_for(server, log, "Done (")
         if jar is None and any((folder / "server/mods").glob("*.jar")):
-            raise RuntimeError("Expected an empty NeoForge mods folder")
+            raise RuntimeError("Expected an empty native loader mods folder")
         if after_loader:
             with launch(folder / "client", game, "client", loader, port, jar, eula) as (client, _):
                 wait_for(server, log, NAME + " joined the game", peer=client)
@@ -57,22 +57,22 @@ def main():
     cli.add_argument("game")
     cli.add_argument("--release", action="store_true")
     cli.add_argument("--switch-to", help="Second loader selector for reconnecting to a vanilla server")
-    cli.add_argument("--clean", action="store_true", help="Leave the NeoForge server mods directory empty")
+    cli.add_argument("--clean", action="store_true", help="Leave the native server mods directory empty")
     cli.add_argument("--after-loader", action="store_true", help="Join once with the selected loader before stock")
     cli.add_argument("--count", type=int, default=1, help="Number of required consecutive unmodified client logins")
     cli.add_argument("--eula", type=Path, default=os.environ.get("LST_EULA"), required="LST_EULA" not in os.environ)
     args = cli.parse_args()
     loader, jar = installation(args.selector, args.game, args.release)
     if args.clean and loader == "fabric":
-        cli.error("The empty loader control requires NeoForge. Fabric uses Fabric API.")
+        cli.error("The empty loader control requires Forge or NeoForge. Fabric uses Fabric API.")
     if args.count < 1 or (args.switch_to and (args.clean or args.after_loader or args.count != 1)):
         cli.error("Use a positive login count. Run the loader switch separately.")
     folder = Path(tempfile.mkdtemp(dir=WORK, prefix="control-"))
     print(folder, args.game, loader, "empty" if args.clean else sha(jar), flush=True)
     if args.switch_to:
         second = installation(args.switch_to, args.game, args.release)
-        if (loader == "fabric") == (second[0] == "fabric"):
-            cli.error("Choose the opposite loader for the second client")
+        if loader == second[0]:
+            cli.error("Choose the different loader for the second client")
         print("Reconnect", second[0], sha(second[1]), flush=True)
         exercise(folder, args.game, jar, args.eula, loader, vanilla=True, restart=True, reconnect=second)
         print("LOADER_SWITCH_PASS", args.game)
