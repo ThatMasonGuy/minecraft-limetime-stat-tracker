@@ -1,5 +1,9 @@
 # Lifetime Stat Tracker handoff
 
+## Prepare Forge listing copy separately from the current store fields
+
+Both read-only checks matched 2.9.0 after adding the proposed wording. All 43 tests passed. Locally audited all five SRG games on the same jar as the hosted checks. Next verify the newer workflow across all 24 pairs.
+
 ## Audit complete Forge candidate downloads before enabling a group
 
 The offline audit now checks per-batch files, archive structure, hashes and both logs against every pin. 43 tests passed. Awaiting the full hosted set at 35bf7f1 before promotion.

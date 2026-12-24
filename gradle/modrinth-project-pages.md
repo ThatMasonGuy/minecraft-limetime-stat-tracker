@@ -78,6 +78,23 @@ level-two headings, paragraphs, bullets, bold text, inline code and link
 destinations. Keep each paragraph on one line and check any new formatting
 in the comparison tests before using it.
 
+## Proposed 2.10.0 wording for review
+
+Keep the active copy below until the files are available and an update
+is requested. Then replace the one-line summary with the following text.
+The CurseForge summary needs a separate edit in General.
+
+> Track play time, deaths, distance walked and mob kills across Minecraft worlds, servers and Realms on Fabric, NeoForge or Forge.
+
+In the install section, replace the first paragraph and loader list with
+the following Markdown. Keep the rest of the description unchanged.
+
+> Choose the **2.10.0** file for your loader and Minecraft Java Edition version. These ranges cover stable releases only.
+>
+> - **Fabric** supports Minecraft 1.20 through 26.4.1. Install Fabric Loader and the matching version of Fabric API.
+> - **NeoForge** supports Minecraft 1.20.2 through 26.4.1. You only need NeoForge and Lifetime Stat Tracker.
+> - **Forge** supports Minecraft 1.20 through 26.4.1 except 1.20.5 and 1.21.2. Install Forge and the tracker. No extra library mod is needed.
+
 ## Summary
 
 Track play time, deaths, distance walked and mob kills across Minecraft worlds, servers and Realms on Fabric or NeoForge.
@@ -118,6 +135,10 @@ The tracker saves your stats locally outside `.minecraft`. Each player profile h
 Missing a Minecraft version or have an idea for Lifetime Stat Tracker? [Open a GitHub issue](https://github.com/ThatMasonGuy/minecraft-limetime-stat-tracker/issues/new) and include your Minecraft version and loader.
 
 ## Live Update Record
+
+- 2026-12-25. Both read-only CLI checks matched the active 2.9.0 summary
+  and description after adding the proposed wording outside the parsed
+  fields. The CurseForge check used CFWidget. No changes were submitted.
 
 - 2026-12-24. Before the Forge port, the local commands and the
   [hosted check](https://github.com/ThatMasonGuy/minecraft-limetime-stat-tracker/actions/runs/51491402767)
