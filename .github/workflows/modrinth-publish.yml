@@ -15,7 +15,7 @@ on:
         default: both
         options: [both, modrinth, curseforge]
       release_profiles:
-        description: Empty selects all. Use fabric, neoforge or comma-separated supported profile names.
+        description: Empty selects all. Use fabric, forge, neoforge or comma-separated supported profile names.
         required: false
         type: string
         default: ''
@@ -147,6 +147,7 @@ jobs:
           name: diagnostics-${{ matrix.profile }}-${{ matrix.batch }}
           path: |
             build/matrix/installed/*/*.log
+            build/matrix/forge/*/*.log
             build/matrix/matrix-*/*/*/crash-reports/*.txt
           if-no-files-found: ignore
           overwrite: true

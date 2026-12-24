@@ -1,5 +1,9 @@
 # Lifetime Stat Tracker handoff
 
+## Plan native Forge files through both guarded store paths
+
+Forge plans use each enabled group's exact games and no Fabric API. All 42 tests pass with both stores mocked, including all seven files. Next audit the two candidate jars and installed logs before promotion.
+
 ## Verify exact Forge selectors, metadata, mappings and installed logs
 
 Both 2.10.0 candidates passed archive inspection and all 41 offline

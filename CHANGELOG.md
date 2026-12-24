@@ -4,6 +4,8 @@ All notable project changes will be documented here.
 
 ## Unreleased
 
+- Extend both guarded planners and offline delivery tests to Forge, including unique CurseForge labels and exact loader dependencies.
+
 - Checked profile keys, pin ordering, SRG targets, loader intervals,
   resources and the two sides' logs. Verified the exact Forge game set
   against the stable Fabric list with two documented exclusions.
