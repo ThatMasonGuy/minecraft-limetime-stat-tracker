@@ -1,5 +1,9 @@
 # Lifetime Stat Tracker handoff
 
+## Enable two Forge files after 24 verified candidate pairs
+
+Audited the GitHub run 51625481602 at 35bf7f1, seven reports and 48 logs against two candidate jars. The local jars match. Both enabled 2.10.0 files build and 43 tests pass. Next, exercise all seven release files in a fresh two-store dry run.
+
 ## Prepare Forge listing copy separately from the current store fields
 
 Both read-only checks matched 2.9.0 after adding the proposed wording. All 43 tests passed. Locally audited all five SRG games on the same jar as the hosted checks. Next verify the newer workflow across all 24 pairs.

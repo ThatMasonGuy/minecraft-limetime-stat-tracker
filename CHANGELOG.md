@@ -4,6 +4,8 @@ All notable project changes will be documented here.
 
 ## Unreleased
 
+- Enable the two exact Forge groups on complete paired gameplay evidence. Save candidate pins, run, SHA-256 and SHA-512 separately from production evidence.
+
 - Draft Forge installation and summary text for review while retaining the active synced fields. Both read-only CLI checks passed.
 
 - Allow independent local verification of unmerged Forge candidate artifacts, including batch boundaries, gameplay markers and SHA-256 and SHA-512 digests.

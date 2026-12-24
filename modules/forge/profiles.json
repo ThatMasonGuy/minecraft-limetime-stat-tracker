@@ -2,7 +2,7 @@
   "1.20-1.20.4": {
     "anchor": "1.20.4",
     "java": 17,
-    "release": false,
+    "release": true,
     "pack": [
       15,
       26
@@ -18,7 +18,7 @@
   "1.20.6-26.4.1": {
     "anchor": "1.21.1",
     "java": 17,
-    "release": false,
+    "release": true,
     "pack": [
       32,
       129

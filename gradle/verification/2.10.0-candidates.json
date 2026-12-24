@@ -1,0 +1,57 @@
+{
+  "workflow": "https://github.com/ThatMasonGuy/minecraft-limetime-stat-tracker/actions/runs/51625481602",
+  "commit": "35bf7f16f4aa77d1fdd0b16a2e2003a726b0434a",
+  "attempt": 1,
+  "completed_utc": "2026-12-24T16:46:57Z",
+  "profiles": {
+    "forge-1.20-1.20.4": {
+      "file": "lifetime-stat-tracker-forge-mc1.20-1.20.4-2.10.0-candidate.jar",
+      "sha256": "d7b5d565f806ebbc80fd82e15e56817f047d1da0b4c00a8858156624b3bcd649",
+      "sha512": "029c5f29f28ee779f02dcd07f086d19f8db4ef8b34bc76c03c549d52952f09f116e1c2a4220f37cf80cdcab578f44653c9afa45b6ae2885b3ccc2990fa3f753b",
+      "runtimes": {
+        "1.20": "46.0.14",
+        "1.20.1": "47.4.32",
+        "1.20.2": "48.1.0",
+        "1.20.3": "49.0.2",
+        "1.20.4": "49.2.13"
+      },
+      "reports_sha256": {
+        "report-0.json": "6096b55464bc0d70a5b0dbe47a56e1eaa07138b0225e6808bb14b703136a5db4",
+        "report-1.json": "f7fcfad630ab53c8dc47d90d3088ff8eed563a40451d3baf727cb2ed072ea27e"
+      }
+    },
+    "forge-1.20.6-26.4.1": {
+      "file": "lifetime-stat-tracker-forge-mc1.20.6-26.4.1-2.10.0-candidate.jar",
+      "sha256": "f52a6f3572daf99aeeb9e44890060013269aa39e9cd08195f6c399607601b10d",
+      "sha512": "a0723588a3e9c9c78f7c73915a7baf66b8221d8e38f570875c0f10f130731d2a37c25dc8a7f2405c2bc52954739a728c550373516088c40ed5690dcb9d54862b",
+      "runtimes": {
+        "1.20.6": "50.2.17",
+        "1.21": "51.0.33",
+        "1.21.1": "52.1.22",
+        "1.21.3": "53.1.16",
+        "1.21.4": "54.1.22",
+        "1.21.5": "55.1.18",
+        "1.21.6": "56.0.9",
+        "1.21.7": "57.0.3",
+        "1.21.8": "58.1.26",
+        "1.21.9": "59.0.5",
+        "1.21.10": "60.1.18",
+        "1.21.11": "61.2.6",
+        "26.1": "62.0.9",
+        "26.1.1": "63.0.2",
+        "26.1.2": "64.1.8",
+        "26.2": "65.1.10",
+        "26.3": "66.1.13",
+        "26.4": "67.0.8",
+        "26.4.1": "68.0.2"
+      },
+      "reports_sha256": {
+        "report-0.json": "edb84f120842b32622ecf12f8fd969ec25b8e7acefb7c30e7528a546e88369e1",
+        "report-1.json": "8b3a33be718ab35b0434fdbbaf03ed59f8af1fb6841a1e478a07c3634b4b438a",
+        "report-2.json": "b8aa8f9c8b87712d8e8059bf65db2015bd0f3830cd16b97f6cfcbee1163c335b",
+        "report-3.json": "2f88cf9187fc758b8fccff47d3ac92b2ac19abbb8a33cc3a37cbc8e555e54809",
+        "report-4.json": "651dcc72f8552a66fb896b417c34c93298d9caffbf3a97ea58130c343d950742"
+      }
+    }
+  }
+}

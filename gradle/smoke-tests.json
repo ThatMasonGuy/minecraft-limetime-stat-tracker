@@ -320,6 +320,140 @@
       "dry_run_sha512": "60d4037a00357392c456abb988872cf5d1abe5cf8a6b6c58d39326019a18503b8807d563910c5ae0ddd7738f53bcf6ed9df1678cfcfdf111bfcebdfbd509338e",
       "modrinth_version_id": "LPVx0Mmt",
       "curseforge_file_id": 10435757
+    },
+    "forge-1.20-1.20.4": {
+      "profile_id": "forge-1.20-1.20.4",
+      "file": "lifetime-stat-tracker-forge-mc1.20-1.20.4-2.10.0-candidate.jar",
+      "sha512": "029c5f29f28ee779f02dcd07f086d19f8db4ef8b34bc76c03c549d52952f09f116e1c2a4220f37cf80cdcab578f44653c9afa45b6ae2885b3ccc2990fa3f753b",
+      "game_versions": {
+        "1.20": {
+          "status": "pass",
+          "tested_at": "2026-12-25",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, candidate 51625481602"
+        },
+        "1.20.1": {
+          "status": "pass",
+          "tested_at": "2026-12-25",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, candidate 51625481602"
+        },
+        "1.20.2": {
+          "status": "pass",
+          "tested_at": "2026-12-25",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, candidate 51625481602"
+        },
+        "1.20.3": {
+          "status": "pass",
+          "tested_at": "2026-12-25",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, candidate 51625481602"
+        },
+        "1.20.4": {
+          "status": "pass",
+          "tested_at": "2026-12-25",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, candidate 51625481602"
+        }
+      }
+    },
+    "forge-1.20.6-26.4.1": {
+      "profile_id": "forge-1.20.6-26.4.1",
+      "file": "lifetime-stat-tracker-forge-mc1.20.6-26.4.1-2.10.0-candidate.jar",
+      "sha512": "a0723588a3e9c9c78f7c73915a7baf66b8221d8e38f570875c0f10f130731d2a37c25dc8a7f2405c2bc52954739a728c550373516088c40ed5690dcb9d54862b",
+      "game_versions": {
+        "1.20.6": {
+          "status": "pass",
+          "tested_at": "2026-12-25",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, candidate 51625481602"
+        },
+        "1.21": {
+          "status": "pass",
+          "tested_at": "2026-12-25",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, candidate 51625481602"
+        },
+        "1.21.1": {
+          "status": "pass",
+          "tested_at": "2026-12-25",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, candidate 51625481602"
+        },
+        "1.21.3": {
+          "status": "pass",
+          "tested_at": "2026-12-25",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, candidate 51625481602"
+        },
+        "1.21.4": {
+          "status": "pass",
+          "tested_at": "2026-12-25",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, candidate 51625481602"
+        },
+        "1.21.5": {
+          "status": "pass",
+          "tested_at": "2026-12-25",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, candidate 51625481602"
+        },
+        "1.21.6": {
+          "status": "pass",
+          "tested_at": "2026-12-25",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, candidate 51625481602"
+        },
+        "1.21.7": {
+          "status": "pass",
+          "tested_at": "2026-12-25",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, candidate 51625481602"
+        },
+        "1.21.8": {
+          "status": "pass",
+          "tested_at": "2026-12-25",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, candidate 51625481602"
+        },
+        "1.21.9": {
+          "status": "pass",
+          "tested_at": "2026-12-25",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, candidate 51625481602"
+        },
+        "1.21.10": {
+          "status": "pass",
+          "tested_at": "2026-12-25",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, candidate 51625481602"
+        },
+        "1.21.11": {
+          "status": "pass",
+          "tested_at": "2026-12-25",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, candidate 51625481602"
+        },
+        "26.1": {
+          "status": "pass",
+          "tested_at": "2026-12-25",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, candidate 51625481602"
+        },
+        "26.1.1": {
+          "status": "pass",
+          "tested_at": "2026-12-25",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, candidate 51625481602"
+        },
+        "26.1.2": {
+          "status": "pass",
+          "tested_at": "2026-12-25",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, candidate 51625481602"
+        },
+        "26.2": {
+          "status": "pass",
+          "tested_at": "2026-12-25",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, candidate 51625481602"
+        },
+        "26.3": {
+          "status": "pass",
+          "tested_at": "2026-12-25",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, candidate 51625481602"
+        },
+        "26.4": {
+          "status": "pass",
+          "tested_at": "2026-12-25",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, candidate 51625481602"
+        },
+        "26.4.1": {
+          "status": "pass",
+          "tested_at": "2026-12-25",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, candidate 51625481602"
+        }
+      }
     }
   },
   "release_validation": {
