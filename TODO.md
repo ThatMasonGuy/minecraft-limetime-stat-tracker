@@ -1,5 +1,9 @@
 # Lifetime Stat Tracker handoff
 
+## Document the Forge build, gameplay controls and next patch procedure
+
+The Forge guide covers setup, both runtime boundaries, test-only shutdown helpers and exact next-game checks. Parsed 16 PowerShell examples and checked the diff. Rehearsal 51628111778 is in progress. Next compare production evidence and store plans.
+
 ## Allow a wider unpublished Forge candidate alongside a supported range
 
 Both candidate and enabled lists enforce unique pins within their own list. A replacement can now be tested before retiring an enabled range. The seven supported selectors are unchanged and 44 tests passed. Next run the full rehearsal.

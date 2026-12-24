@@ -40,7 +40,7 @@ hard links. The default is build/matrix. Never use a live Minecraft folder.
 [scripts/runtime.py](../scripts/runtime.py) requires a stable release entry in
 Mojang's manifest before installation. It verifies the game jars, libraries,
 assets and runtime Java major. It resolves Fabric Meta profiles and checks
-Maven artifacts or installs the pinned NeoForge server and client in the
+Maven artifacts or installs the pinned Forge or NeoForge server and client in the
 isolated cache. The batch runs on ephemeral loopback
 ports with offline test accounts. Both JVMs have isolated user.home,
 APPDATA, HOME and XDG_DATA_HOME. Each process also has a private OS temp
@@ -51,7 +51,7 @@ servers before clearing any disposable run directories.
 
 ## Client JVM arguments
 
-The stock, Fabric and NeoForge clients inherit the unconditional
+The stock, Fabric, NeoForge and Forge clients inherit the unconditional
 `-XX:StackShadowPages` value from Mojang's verified `game.json`.
 On 26.3, 26.4 and 26.4.1 this is `32`. With the Windows HotSpot default
 of 8, even a stock 26.3 client can exit with `0xC0000005`. See the
@@ -75,6 +75,8 @@ Linux. See [the runner setup](../.github/actions/setup/action.yml).
 ```powershell
 python -B scripts/build.py 1.20.5-1.21.11
 python -B scripts/matrix.py 1.20.5-1.21.11 --games 1.20.5 1.21.11 --jobs 2
+python -B scripts/build.py forge-1.20.6-26.4.1
+python -B scripts/matrix.py forge-1.20.6-26.4.1 --games 1.20.6 26.4.1
 python -B scripts/build.py neoforge-1.20.5-26.4.1
 python -B scripts/matrix.py neoforge-1.20.5-26.4.1 --games 1.21.1
 python -B scripts/matrix.py neoforge-1.20.5-26.4.1 --games 1.21.1 --side client
@@ -101,8 +103,34 @@ comma-separated properties. Use `smokeTestSelectedClients` or
 are `lifetime-stat-tracker-client-only` and `lifetime-stat-tracker-server-only`.
 `ciValidation` includes candidates on Fabric. `publishValidation` exercises
 supported Fabric profiles and never uploads. The manual candidate workflow
-supports both loaders, accepts exact game and profile filters and archives
-its logs. Only the two-store workflow can deliver artifacts.
+supports all three loaders, accepts exact game and profile filters and
+archives its logs. Only the two-store workflow can deliver artifacts.
+
+## Forge candidates
+
+The full workflow builds each jar once and distributes it to workers in
+batches of up to four games. A Forge pair must also show a denied player
+command before operator access, the successful command after promotion,
+a client request and a delayed response with the level ID from storage.
+On 51.0.33 and 59.0.5 check the [shutdown helper and limitation](forge-porting.md#runtime-boundaries).
+Only the dedicated server on those pins gets the extra test jar.
+
+```powershell
+$branch = git branch --show-current
+gh workflow run candidate-smoke-validation.yml --ref $branch -f smoke_profiles=forge -f smoke_install_sets=both
+gh run list --workflow candidate-smoke-validation.yml --branch $branch --limit 3
+$run = Read-Host 'Completed candidate run ID'
+gh run view $run --json headSha,conclusion,event,attempt,url
+gh run download $run -p 'candidate-forge-*' -p 'logs-forge-*' -D "build/forge-audit/$run"
+python -B scripts/check_candidates.py "build/forge-audit/$run"
+```
+
+Match the run to the intended commit before using its results. Use a
+fresh directory per attempt. For one selector, set `smoke_profiles`
+and `--profiles` to the same full selector. Compare the reported jar
+digests and exact games to [the profile map](../modules/forge/profiles.json).
+Review the [example candidate record](verification/2.10.0-candidates.json).
+Keep the separate release workflow mandatory after promotion.
 
 ## Independent controls
 
@@ -110,7 +138,7 @@ After preparing the game, launch a second fresh JVM against the same
 running server and check one jump remains one. With `--stock` a separate
 unmodified Mojang client must appear in the server's player list. This
 client has no input mod and is terminated after the connection check.
-It cannot prove client tracking. On NeoForge add `--neo <pin>`.
+It cannot prove client tracking. On NeoForge add `--neo <pin>`. On Forge use `--forge <pin>`.
 
 ```powershell
 $jar = (Get-ChildItem build/release/1.20.5-1.21.11/*-fabric-mc*.jar).FullName
@@ -121,7 +149,7 @@ python -B scripts/gameplay.py 1.20.5 $jar --stock
 ## Evidence and failure triage
 
 - `build/smoke-logs/<selector>` holds per-game console logs and report.json.
-  Hosted release workers write report-N.json for deterministic batches of
+  Hosted full-matrix workers write report-N.json for deterministic batches of
   up to four games. The whole set must cover the exact ordered list once.
   Each record identifies the jar, its SHA-512, runtime, Java, API where
   relevant, probe and log hashes. Partial runs write to focused/ and the

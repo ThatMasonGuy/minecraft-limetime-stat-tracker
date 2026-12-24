@@ -4,6 +4,8 @@ All notable project changes will be documented here.
 
 ## Unreleased
 
+- Document Forge build setup, installed controls, profile extension, evidence downloads and two-store rehearsal alongside the existing workflows.
+
 - Allow only unpublished Forge extensions to repeat enabled games. Test duplicate promotion and keep future loader availability independent.
 
 - Enable the two exact Forge groups on complete paired gameplay evidence. Save candidate pins, run, SHA-256 and SHA-512 separately from production evidence.

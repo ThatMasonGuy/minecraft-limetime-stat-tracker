@@ -26,7 +26,7 @@ Push and PR checks run offline tests and build all supported jars.
 | --- | --- |
 | `dry_run` | Leave true for every rehearsal. No upload requests are made. |
 | `destination` | `both`, `modrinth` or `curseforge` |
-| `release_profiles` | Empty for all enabled ranges. Use `fabric`, `neoforge` or a comma-separated list of exact selectors. |
+| `release_profiles` | Empty for all enabled ranges. Use `fabric`, `neoforge`, `forge` or a comma-separated list of exact selectors. |
 | `version_type` | `release`, `beta` or `alpha` |
 | `requested_status` | `listed` for either store. `draft` and `unlisted` work only with Modrinth alone. |
 | `modrinth_run_id` | Empty for normal validation. Use the prior manual main run only for the CurseForge recovery described below. |
@@ -36,7 +36,7 @@ The shared version, artifact name and store IDs live in
 [Modrinth tracker](https://modrinth.com/mod/lifetime-stat-tracker) `rJCvFZKh`
 and [CurseForge tracker](https://www.curseforge.com/minecraft/mc-mods/lifetime-stat-tracker)
 `1866989` before release. Fabric files require Fabric API (Modrinth
-`P7dR8mSH`, CurseForge integer `306612`, slug `fabric-api`). NeoForge has
+`P7dR8mSH`, CurseForge integer `306612`, slug `fabric-api`). NeoForge and Forge have
 no Fabric dependency. Client tracking is required for that player. The
 optional server integration supports both sides, so include the Client
 and Server category IDs. Keep installation requirements in the
@@ -45,8 +45,8 @@ a listing, gallery, icon, summary, categories or project settings.
 
 Before a dry run set `mod_version` and create
 `gradle/release-notes/<mod_version>.md` containing only player-facing
-changes. A loader-specific `gradle/release-notes/neoforge/<mod_version>.md`
-may override the shared text when necessary. Keep CI and porting details
+changes. For `forge` or `neoforge`, add a loader override at
+`gradle/release-notes/<loader>/<mod_version>.md` if needed. Keep CI and porting details
 in CHANGELOG and TODO. Verify the names of the GitHub Actions secrets
 `MODRINTH_TOKEN` and `CURSEFORGE_TOKEN` without inspecting their values.
 Only the catalog lookup needs a CurseForge token during a dry run.
@@ -63,17 +63,20 @@ python -B scripts/build.py --release
 .\gradlew.bat buildAllVersions --no-daemon --console=plain
 python -B scripts/build.py neoforge-1.20.2-1.20.4 --release
 python -B scripts/build.py neoforge-1.20.5-26.4.1 --release
+python -B scripts/build.py forge-1.20-1.20.4 --release
+python -B scripts/build.py forge-1.20.6-26.4.1 --release
 ```
 
 Choose the matching manual run from these examples. Replace the branch as needed.
 
 ```powershell
-gh workflow run modrinth-publish.yml --ref codex/multiloader-stat-tracker -f dry_run=true -f destination=both
-gh workflow run modrinth-publish.yml --ref codex/multiloader-stat-tracker -f dry_run=true -f destination=modrinth -f release_profiles=neoforge
-gh workflow run modrinth-publish.yml --ref codex/multiloader-stat-tracker -f dry_run=true -f destination=both -f "release_profiles=26.1-26.4.1,neoforge-1.20.5-26.4.1"
+gh workflow run modrinth-publish.yml --ref codex/lst-forge-support -f dry_run=true -f destination=both
+gh workflow run modrinth-publish.yml --ref codex/lst-forge-support -f dry_run=true -f destination=both -f release_profiles=forge
+gh workflow run modrinth-publish.yml --ref codex/lst-forge-support -f dry_run=true -f destination=modrinth -f release_profiles=neoforge
+gh workflow run modrinth-publish.yml --ref codex/lst-forge-support -f dry_run=true -f destination=both -f "release_profiles=26.1-26.4.1,neoforge-1.20.5-26.4.1"
 ```
 
-The first example tests all five files. The others limit scope. A patch
+The first example tests all seven files and prepares fourteen plans. The others limit scope. A patch
 release can select only one loader or one range. Never rely on the blank
 default to recover a partially completed release.
 
