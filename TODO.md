@@ -1,5 +1,11 @@
 # Lifetime Stat Tracker handoff
 
+## Install Forge in the isolated gameplay runner
+
+Verified the 1.21.1 Forge installation and 3,946 shared files on Windows.
+All 35 offline tests passed including stack inheritance on the Forge path.
+Next, build a native candidate, add the transport and prove gameplay.
+
 ## Record Forge baseline and verify both existing store listings
 
 Started from clean main `5a4ab56` on `codex/lst-forge-support`. PR #11

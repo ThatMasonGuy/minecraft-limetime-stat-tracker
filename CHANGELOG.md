@@ -4,6 +4,9 @@ All notable project changes will be documented here.
 
 ## Unreleased
 
+- Added an isolated Forge installer and client and server launch paths,
+  including the 49.0.2 shim, verified downloads and the input probe manifest.
+
 - Verified the 2.9.0 baseline before adding Forge. Checked the 26 stable
   manifests and their JDKs, Modrinth labels and 24 Forge installer checksums.
   The Maven index omits 1.20.5 and 1.21.2.

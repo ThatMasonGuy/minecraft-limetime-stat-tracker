@@ -38,14 +38,16 @@ class ClientArguments(unittest.TestCase):
             file.touch()
             (self.root / "mods").mkdir(exist_ok=True)
         elif loader:
-            label = f"neoforge-{loader}"
-            self.metadata(f"installed/{game}/versions/{label}/{label}.json", id=label, inheritsFrom=game,
+            forge = loader.startswith("forge-")
+            base = "forge" if forge else "installed"
+            label = f"{game}-{loader}" if forge else f"neoforge-{loader}"
+            self.metadata(f"{base}/{game}/versions/{label}/{label}.json", id=label, inheritsFrom=game,
                           mainClass="neo.Main", arguments={"jvm": list(neo), "game": []},
                           libraries=[{"name": "org.example:mixin:1", "downloads": {"artifact": {"path": mixin}}}])
         return gameplay.command(self.root, game, side, loader, 25565)
 
-    def test_both_loaders_and_stock_inherit_mojang_client_stack_setting(self):
-        for loader in (None, "fabric", "26.3.0.119"):
+    def test_all_loaders_and_stock_inherit_mojang_client_stack_setting(self):
+        for loader in (None, "fabric", "26.3.0.119", "forge-66.1.13"):
             with self.subTest(loader=loader):
                 args = self.command("26.3", loader, vanilla=[SHADOW, "-cp", "${classpath}"])
                 self.assertEqual(args.count(SHADOW), 1)

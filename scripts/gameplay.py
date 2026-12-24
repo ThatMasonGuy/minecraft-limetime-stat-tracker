@@ -13,7 +13,7 @@ import time
 import uuid
 import zipfile
 
-from runtime import ROOT, WORK, WINDOWS, fabric, java_for, wanted
+from runtime import ROOT, WORK, WINDOWS, fabric, java_for, native_paths, wanted
 
 JUMP = "minecraft:custom:minecraft:jump"
 ADV = "minecraft:story/mine_stone"
@@ -21,7 +21,7 @@ NAME = "StatTest"
 PLAYER = uuid.UUID(bytes=hashlib.md5(f"OfflinePlayer:{NAME}".encode()).digest(), version=3)
 
 
-def probe(folder, game, intermediary, mixin):
+def probe(folder, game, intermediary, mixin, forge=False):
     source = (ROOT / "scripts/probe/ClientInput.java").read_text()
     if intermediary:
         for field, mapped in {"net.minecraft.client.Minecraft": "net.minecraft.class_310", "tick": "method_1574",
@@ -33,6 +33,8 @@ def probe(folder, game, intermediary, mixin):
     subprocess.run([java_for(game).with_name("javac.exe" if WINDOWS else "javac"), "-proc:none", "--release", "17",
                     "-cp", mixin, "-d", ".", "ClientInput.java"], cwd=folder, check=True)
     with zipfile.ZipFile(folder / "mods/lst-input.jar", "w") as jar:
+        if forge:
+            jar.writestr("META-INF/MANIFEST.MF", "Manifest-Version: 1.0\nMixinConfigs: input.mixins.json\n\n")
         jar.write(folder / "lstprobe/ClientInput.class", "lstprobe/ClientInput.class")
         jar.writestr("pack.mcmeta", json.dumps({"pack": {"pack_format": 18, "description": "Input probe"}}))
         for name in ["mods.toml", "neoforge.mods.toml"]:
@@ -58,22 +60,29 @@ def command(folder, game, side, loader, port):
     main = info["mainClass"]
     paths, jvm, replaced, extra = [], [], set(), []
     if loader and loader != "fabric":
-        install = WORK / "installed" / game
+        forge = loader.startswith("forge-")
+        pin = loader.removeprefix("forge-")
+        install = WORK / ("forge" if forge else "installed") / game
         libs = install / "libraries"
         if side == "server":
             shutil.copytree(libs, folder / "libraries", copy_function=os.link)
             args = "win_args.txt" if WINDOWS else "unix_args.txt"
-            return [f"@libraries/net/neoforged/neoforge/{loader}/{args}", "nogui"]
-        label = f"neoforge-{loader}"
-        meta = json.loads((install / f"versions/{label}/{label}.json").read_bytes())
-        if meta["inheritsFrom"] != game or meta["id"] != label:
-            raise ValueError("Wrong NeoForge installation")
-        paths = [str(libs / lib["downloads"]["artifact"]["path"]) for lib in meta["libraries"]]
-        replaced = {tuple(lib["name"].split(":")[:2]) for lib in meta["libraries"]}
+            if forge:
+                coord = f"{game}-{pin}"
+                shim = f"forge-{coord}-shim.jar"
+                if (install / shim).is_file():
+                    shutil.copyfile(install / shim, folder / shim)
+                    if game == "1.20.3":
+                        return ["-jar", shim, "nogui"]
+                return [f"@libraries/net/minecraftforge/forge/{coord}/{args}", "nogui"]
+            return [f"@libraries/net/neoforged/neoforge/{pin}/{args}", "nogui"]
+        meta, paths, replaced = native_paths(install, game, pin, forge)
         main, extra = meta["mainClass"], meta["arguments"]["game"]
         jvm = [arg.replace("$"+"{library_directory}", str(libs)).replace("$"+"{classpath_separator}", os.pathsep)
                .replace("$"+"{version_name}", game + "-client") for arg in meta["arguments"]["jvm"]]
-        probe(folder, game, False, next(p for p in paths if Path(p).name.startswith(("mixin-", "sponge-mixin-"))))
+        if forge and game == "1.20.3":
+            jvm.append(f"-DlibraryDirectory={libs}")
+        probe(folder, game, False, next(p for p in paths if Path(p).name.startswith(("mixin-", "sponge-mixin-"))), forge)
     if loader == "fabric":
         meta = json.loads((WORK / f"fabric/{game}/{side}.json").read_bytes())
         if meta["loader"] != fabric(game)["loader_version"]:
@@ -104,7 +113,7 @@ maxFps:30
 renderDistance:2
 mipmapLevels:0
 """)
-    # Inherit Mojang's unconditional client stack setting on all three launch paths.
+    # Inherit Mojang's unconditional client stack setting on all launch paths.
     # The Windows HotSpot default can fault in native shader work on 26.3.
     shadow = "-XX:StackShadowPages="
     for arg in info["arguments"]["jvm"]:
@@ -292,11 +301,13 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("game")
     parser.add_argument("jar", type=Path)
-    parser.add_argument("--neo", help="Pinned installed NeoForge version")
+    native = parser.add_mutually_exclusive_group()
+    native.add_argument("--forge", help="Pinned installed Forge version")
+    native.add_argument("--neo", help="Pinned installed NeoForge version")
     parser.add_argument("--vanilla", action="store_true", help="Use an unmodified server")
     parser.add_argument("--restart", action="store_true")
     parser.add_argument("--stock", action="store_true", help="Also connect a vanilla client")
     parser.add_argument("--eula", type=Path, default=os.environ.get("LST_EULA"), required="LST_EULA" not in os.environ)
     args = parser.parse_args()
     exercise(Path(tempfile.mkdtemp(dir=WORK, prefix="check-")), args.game, args.jar, args.eula,
-             loader=args.neo or "fabric", vanilla=args.vanilla, restart=args.restart, stock=args.stock)
+             loader=f"forge-{args.forge}" if args.forge else args.neo or "fabric", vanilla=args.vanilla, restart=args.restart, stock=args.stock)
