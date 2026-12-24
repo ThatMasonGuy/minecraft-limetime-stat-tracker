@@ -4,6 +4,9 @@ All notable project changes will be documented here.
 
 ## Unreleased
 
+- Added ForgeGradle, the renamer and Mixin processing for the five
+  Java 17 games. Only the remapped jar goes to candidate or release staging.
+
 - Extended the unpublished named candidate to 19 pins. Bind event handlers
   once for Forge's two bus APIs and keep the Mixin level usable on Forge 50.
 

@@ -5,7 +5,7 @@ import os
 import subprocess
 
 from matrix import profile
-from runtime import ROOT, WINDOWS, WORK, native_paths, prepare, properties, wanted
+from runtime import ROOT, WINDOWS, WORK, fabric, native_paths, prepare, properties, wanted
 
 
 def selectors(candidates=False):
@@ -43,13 +43,15 @@ def compile_profile(name, release):
         data = json.loads((ROOT / "modules/forge/profiles.json").read_bytes())[label]
         game = data["anchor"]
         args = ["-p", "modules/forge", "build", "-Pforge_profile=" + label,
-                "-Pforge_release=" + str(release).lower(), "--max-workers=3",
-                "-Pforge_classpath=" + str(forge_classpath(game, data["runtimes"][game]))]
+                "-Pforge_release=" + str(release).lower(), "--max-workers=3"]
+        if fabric(game)["java_version"] != "17":
+            args.append("-Pforge_classpath=" + str(forge_classpath(game, data["runtimes"][game])))
     else:
         args = ["-p", "modules/neoforge", "build", "-Pneo_profile=" + name.removeprefix("neoforge-"),
                 "-Pneo_release=" + str(release).lower()]
     wrapper = ROOT / ("gradlew.bat" if WINDOWS else "gradlew")
-    subprocess.run([wrapper, *args, "--no-daemon", "--console=plain"], check=True, cwd=ROOT)
+    env = dict(os.environ, JAVA_TOOL_OPTIONS="-XX:ActiveProcessorCount=4") if loader == "forge" else None
+    subprocess.run([wrapper, *args, "--no-daemon", "--console=plain"], check=True, cwd=ROOT, env=env)
     if not path.is_file():
         raise FileNotFoundError(path)
 

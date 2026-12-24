@@ -25,7 +25,7 @@ def profile(selector, release=False):
         if release and data.get("release") is not True:
             raise ValueError(f"Candidate {label} cannot be released")
         if not release:
-            output = module / "build" / label / "libs"
+            output = module / "build" / label / ("candidates" if loader == "forge" else "libs")
             version += "-candidate"
         return loader, data["runtimes"], output / f"{name}-{loader}-mc{label}-{version}.jar"
     supported = config["supported_minecraft_version_profiles"].split(",")

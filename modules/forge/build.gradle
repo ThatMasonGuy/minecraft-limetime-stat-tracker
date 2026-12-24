@@ -3,6 +3,8 @@ import groovy.json.JsonSlurper
 
 plugins {
     id 'java'
+    id 'net.minecraftforge.gradle' version '7.0.42' apply false
+    id 'net.minecraftforge.renamer' version '1.1.8' apply false
 }
 
 def repo = file('../..')
@@ -19,16 +21,51 @@ group = shared.maven_group
 version = shared.mod_version + (enabled ? '' : '-candidate')
 base.archivesName = "$shared.archives_base_name-forge-mc$label"
 layout.buildDirectory = layout.projectDirectory.dir("build/$label")
-java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+def anchor = profile.anchor
+def game = new Properties()
+new File(repo, "gradle/version-profiles/${anchor}.properties").withInputStream { game.load(it) }
+def srg = game.java_version == '17'
+java.toolchain.languageVersion = JavaLanguageVersion.of(game.java_version.toInteger())
 compileJava.options.release = profile.java
 compileJava.options.encoding = 'UTF-8'
 
-def paths = providers.gradleProperty('forge_classpath').get()
-dependencies { compileOnly files(file(paths).readLines('UTF-8')) }
+def mixin = 'lifetime-stat-tracker.client.mixins.json'
+def refmap = 'lifetime-stat-tracker.client.refmap.json'
+if (srg) {
+    apply plugin: 'net.minecraftforge.gradle'
+    apply plugin: 'net.minecraftforge.renamer'
+    minecraft {
+        mappings channel: 'official', version: anchor
+        mavenizerArguments.addAll('--decompile-memory', '3G')
+    }
+    repositories {
+        minecraft.mavenizer(it)
+        maven fg.forgeMaven
+        maven fg.minecraftLibsMaven
+        mavenCentral()
+    }
+    dependencies {
+        implementation minecraft.dependency("net.minecraftforge:forge:$anchor-${profile.runtimes[anchor]}")
+        annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+    }
+    renamer.mappings.from minecraft.dependency.toSrgFile
+    renamer.enableMixinRefmaps {
+        config(mixin)
+        refMap = refmap
+    }
+    renamer.classes(tasks.named('jar', Jar)) {
+        archiveClassifier = 'srg'
+        mappings renamer.mixin.generatedMappings
+    }
+} else {
+    def paths = providers.gradleProperty('forge_classpath').get()
+    dependencies { compileOnly files(file(paths).readLines('UTF-8')) }
+}
 sourceSets.main.java {
     srcDir "$repo/src/common/java"
     srcDir "$repo/src/commonClient/java"
-    srcDir "$repo/src/compat/1.20.5-1.21.10/client/java"
+    def stats = srg ? '1.20-1.20.4' : '1.20.5-1.21.10'
+    srcDir "$repo/src/compat/$stats/client/java"
     exclude '**/ClientCommandCompat.java', '**/ClientNetworkPayloadCompat.java'
 }
 
@@ -39,7 +76,6 @@ def metadata = [
     forge_range: floors.collect { major, pins -> "[${pins.first()},${major.toInteger() + 1})" }.join(','),
     minecraft_range: profile.runtimes.keySet().collect { "[$it]" }.join(',')
 ]
-def mixin = 'lifetime-stat-tracker.client.mixins.json'
 def pack = layout.buildDirectory.file('generated/pack.mcmeta')
 def writePack = tasks.register('writePack') {
     inputs.property('pack', profile.pack)
@@ -47,6 +83,10 @@ def writePack = tasks.register('writePack') {
     doLast {
         def (low, high) = profile.pack
         def data = [description: 'Lifetime Stat Tracker', pack_format: low, supported_formats: [low, high]]
+        if (high >= 82) {
+            data.min_format = [low, 0]
+            data.max_format = [high, 0]
+        }
         pack.get().asFile.text = JsonOutput.toJson([pack: data])
     }
 }
@@ -58,10 +98,22 @@ processResources {
         include mixin, 'assets/lifetime-stat-tracker/icon.png'
     }
     filesMatching('META-INF/mods.toml') { expand(metadata) }
-    filesMatching(mixin) { expand(mixin_compatibility_level: "JAVA_$profile.java") }
+    filesMatching(mixin) {
+        if (srg) filter { line -> line.contains('"required"') ? '  "refmap": "' + refmap + '",\n' + line : line }
+        expand(mixin_compatibility_level: "JAVA_$profile.java")
+    }
 }
 jar {
     manifest.attributes('MixinConfigs': mixin)
     from(repo) { include 'LICENSE', 'LICENSE-GPL-3.0' }
-    if (enabled) destinationDirectory = new File(repo, "build/release/forge-$label")
+}
+def collect = tasks.register('collectForgeJar', Sync) {
+    def outputName = tasks.named('jar', Jar).flatMap { it.archiveFileName }
+    if (srg) from(tasks.named('renameJar').flatMap { it.output })
+    else from(tasks.named('jar', Jar).flatMap { it.archiveFile })
+    into(enabled ? new File(repo, "build/release/forge-$label") : layout.buildDirectory.dir('candidates'))
+    rename { outputName.get() }
+}
+tasks.named('build') {
+    dependsOn collect
 }

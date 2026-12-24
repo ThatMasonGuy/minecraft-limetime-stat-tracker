@@ -1,5 +1,12 @@
 # Lifetime Stat Tracker handoff
 
+## Build and stage SRG and official-name Forge jars separately
+
+Both Forge profiles build and 35 tests pass. Inspected the SRG output
+for the renamed listener and both refmap entries. The named build passed
+1.21.6. On 26.4.1 command construction rejected an ordinary predicate.
+Next, reuse the NeoForge suggestion policy and add the older SRG lookups.
+
 ## Bridge both Forge event buses in the named candidate
 
 The pilot passed client-only tracking and restart on stock 1.21.1,
