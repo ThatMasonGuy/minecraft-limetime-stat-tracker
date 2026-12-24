@@ -4,6 +4,9 @@ All notable project changes will be documented here.
 
 ## Unreleased
 
+- Reserved 2.10.0 for Forge support and added the shared player notes.
+  The existing five groups remain enabled.
+
 - Added Forge 46 through 49 input, tick, quit and command names to the
   disposable probe. Kept all probe code out of production jars.
 

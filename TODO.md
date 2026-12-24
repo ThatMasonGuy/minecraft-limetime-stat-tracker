@@ -1,5 +1,11 @@
 # Lifetime Stat Tracker handoff
 
+## Prepare 2.10.0 and its player notes
+
+Built all three Fabric and two NeoForge files and both Forge candidates
+under 2.10.0. The 35 offline tests passed. Next, distribute the candidate
+jars to the exact games and audit the logs before promotion.
+
 ## Drive the installed SRG client with mapped input names
 
 The separate test jar sent a single jump and both commands on 1.20.1
