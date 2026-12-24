@@ -1,5 +1,13 @@
 # Lifetime Stat Tracker handoff
 
+## Bridge both Forge event buses in the named candidate
+
+The pilot passed client-only tracking and restart on stock 1.21.1,
+plus stock client admission after a Forge login. A Java 17 candidate
+compiled against 1.21.1 passed 1.20.6. The new bus registration also
+compiles with the Post-only lookup required on 26.4.1. Full tests pending.
+Next, add the Java 17 SRG build for 1.20 through 1.20.4.
+
 ## Wire Forge commands, client tracking and optional world identity
 
 1.21.1 with Forge 52.1.22 passed paired gameplay on Windows using

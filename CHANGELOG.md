@@ -4,6 +4,9 @@ All notable project changes will be documented here.
 
 ## Unreleased
 
+- Extended the unpublished named candidate to 19 pins. Bind event handlers
+  once for Forge's two bus APIs and keep the Mixin level usable on Forge 50.
+
 - Connected the existing trackers to Forge. Kept client classes behind the
   physical side check and negotiated three directional, optional messages.
 
