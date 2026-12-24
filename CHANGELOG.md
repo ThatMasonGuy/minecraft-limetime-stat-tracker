@@ -4,6 +4,9 @@ All notable project changes will be documented here.
 
 ## Unreleased
 
+- Added Forge 46 through 49 input, tick, quit and command names to the
+  disposable probe. Kept all probe code out of production jars.
+
 - Compiled the original Forge channel bridge against the 1.20.1 universal
   API on the compile classpath only. Shared the same request and v1/v2
   codecs with the newer channel implementation.

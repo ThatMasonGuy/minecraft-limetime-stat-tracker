@@ -1,5 +1,11 @@
 # Lifetime Stat Tracker handoff
 
+## Drive the installed SRG client with mapped input names
+
+The separate test jar sent a single jump and both commands on 1.20.1
+and 1.20.4. All 35 offline tests passed. Next, prepare 2.10.0 and
+batch installed candidate checks in Actions.
+
 ## Support both Forge channel generations in one SRG jar
 
 Forge 47.4.32 and 49.2.13 passed the paired 1.20.1 and 1.20.4 checks

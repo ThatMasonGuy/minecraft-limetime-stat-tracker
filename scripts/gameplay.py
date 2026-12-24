@@ -23,7 +23,14 @@ PLAYER = uuid.UUID(bytes=hashlib.md5(f"OfflinePlayer:{NAME}".encode()).digest(),
 
 def probe(folder, game, intermediary, mixin, forge=False):
     source = (ROOT / "scripts/probe/ClientInput.java").read_text()
-    if intermediary:
+    if forge and fabric(game)["java_version"] == "17":
+        # SRG names in installed Forge 46 through 49. Only the test probe uses
+        # literal names here. The production mixins use their generated refmap.
+        for field, mapped in {"tick": "m_91398_", "stop": "m_91395_", "getConnection": "m_91403_",
+                              "sendCommand": "m_246623_", "options": "f_91066_", "keyJump": "f_92089_",
+                              "setDown": "m_7249_"}.items():
+            source = source.replace(f'"{field}"', f'"{mapped}"')
+    elif intermediary:
         for field, mapped in {"net.minecraft.client.Minecraft": "net.minecraft.class_310", "tick": "method_1574",
                               "stop": "method_1592", "getConnection": "method_1562", "sendCommand": "method_45730",
                               "options": "field_1690", "keyJump": "field_1903",
