@@ -1,5 +1,14 @@
 # Lifetime Stat Tracker handoff
 
+## Record Forge baseline and verify both existing store listings
+
+Started from clean main `5a4ab56` on `codex/lst-forge-support`. PR #11
+stays separate. All 35 tests, three Fabric and two NeoForge builds passed.
+The [listing check](https://github.com/ThatMasonGuy/minecraft-limetime-stat-tracker/actions/runs/51491402767)
+matched both stores. Forge offers 24 installers for the 26 stable games.
+Next, test the client and optional server on 1.21.1 with 52.1.22.
+Use only isolated profiles. Keep Forge out of release selection until audited.
+
 ## Released 2.9.0 on 19 December 2026
 
 The annotated [`v2.9.0` tag and GitHub Release](https://github.com/ThatMasonGuy/minecraft-limetime-stat-tracker/releases/tag/v2.9.0)

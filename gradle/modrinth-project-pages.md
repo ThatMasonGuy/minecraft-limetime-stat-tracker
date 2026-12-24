@@ -119,6 +119,11 @@ Missing a Minecraft version or have an idea for Lifetime Stat Tracker? [Open a G
 
 ## Live Update Record
 
+- 2026-12-24. Before the Forge port, the local commands and the
+  [hosted check](https://github.com/ThatMasonGuy/minecraft-limetime-stat-tracker/actions/runs/51491402767)
+  matched both summaries and descriptions on main at 5a4ab56. Both
+  destinations ran with `apply=false`. No live fields changed.
+
 - 2026-12-20. Both CLI checks matched the shared text using Modrinth's
   public API and CFWidget. Exercised the CurseForge write and direct read
   contracts offline. No author request was sent during these checks.

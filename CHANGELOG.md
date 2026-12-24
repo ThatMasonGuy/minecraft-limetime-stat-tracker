@@ -4,6 +4,10 @@ All notable project changes will be documented here.
 
 ## Unreleased
 
+- Verified the 2.9.0 baseline before adding Forge. Checked the 26 stable
+  manifests and their JDKs, Modrinth labels and 24 Forge installer checksums.
+  The Maven index omits 1.20.5 and 1.21.2.
+
 - Added a separate [manual listing workflow](.github/workflows/sync-store-pages.yml)
   for either or both stores. It defaults to read-only checks and restricts
   writes to a fresh manual dispatch on the current main commit.
