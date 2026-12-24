@@ -1,5 +1,11 @@
 # Lifetime Stat Tracker handoff
 
+## Share command visibility and resolve legacy SRG names
+
+26.4.1 on Forge 68.0.2 passed paired gameplay including the world
+identity command with the shared policy. All five existing builds and 35
+offline tests passed. Next, verify the Java 17 channel transition.
+
 ## Build and stage SRG and official-name Forge jars separately
 
 Both Forge profiles build and 35 tests pass. Inspected the SRG output

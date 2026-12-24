@@ -21,7 +21,7 @@ public final class TrackerForge {
             return;
         }
         ForgeEvents.listen(RegisterCommandsEvent.class, event ->
-                tracker.registerCommands(event.getDispatcher(), OperatorAccess::canRunIdentityCommand));
+                tracker.registerCommands(event.getDispatcher(), OperatorAccess.commandVisibility()));
         ForgeEvents.listen(PlayerEvent.PlayerLoggedInEvent.class, event -> {
             if (event.getEntity() instanceof ServerPlayer player) {
                 tracker.join(player, ServerLifecycleHooks.getCurrentServer());

@@ -4,6 +4,10 @@ All notable project changes will be documented here.
 
 ## Unreleased
 
+- Reused NeoForge's CommandBox-compatible suggestions on Forge and retained
+  the execution guard. Resolved the SRG registry, advancement, op and save
+  names alongside the official and intermediary names.
+
 - Added ForgeGradle, the renamer and Mixin processing for the five
   Java 17 games. Only the remapped jar goes to candidate or release staging.
 
