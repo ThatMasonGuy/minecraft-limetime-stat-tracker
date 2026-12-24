@@ -1,5 +1,12 @@
 # Lifetime Stat Tracker handoff
 
+## Wire Forge commands, client tracking and optional world identity
+
+1.21.1 with Forge 52.1.22 passed paired gameplay on Windows using
+the pilot jar with SHA-256 `e39d3b2a0d65f559b45a25a4ad7a0a13fc81e32d352f360a78d0849a07923662`.
+The server answered client requests and delayed sends. Both aliases worked.
+Next, check stock peers and widen the candidate across all available pins.
+
 ## Isolate Forge builds and candidate selection
 
 The installed 1.21.1 classpath compiled all shared sources. Inspected

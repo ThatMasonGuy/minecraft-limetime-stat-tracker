@@ -4,6 +4,9 @@ All notable project changes will be documented here.
 
 ## Unreleased
 
+- Connected the existing trackers to Forge. Kept client classes behind the
+  physical side check and negotiated three directional, optional messages.
+
 - Added the independent Forge project, installed compile classpath, native
   metadata and candidate selectors. Kept the Fabric and NeoForge builds independent.
 
