@@ -4,64 +4,31 @@ All notable project changes will be documented here.
 
 ## Unreleased
 
-- Record production checksums and batch evidence separately from candidate results. Pin the previous 2.9.0 evidence link to that version's smoke records.
-
-- Document Forge build setup, installed controls, profile extension, evidence downloads and two-store rehearsal alongside the existing workflows.
-
-- Allow only unpublished Forge extensions to repeat enabled games. Test duplicate promotion and keep future loader availability independent.
-
-- Enable the two exact Forge groups on complete paired gameplay evidence. Save candidate pins, run, SHA-256 and SHA-512 separately from production evidence.
-
-- Draft Forge installation and summary text for review while retaining the active synced fields. Both read-only CLI checks passed.
-
-- Allow independent local verification of unmerged Forge candidate artifacts, including batch boundaries, gameplay markers and SHA-256 and SHA-512 digests.
-
-- Extend both guarded planners and offline delivery tests to Forge, including unique CurseForge labels and exact loader dependencies.
-
-- Checked profile keys, pin ordering, SRG targets, loader intervals,
-  resources and the two sides' logs. Verified the exact Forge game set
-  against the stable Fabric list with two documented exclusions.
-
-- Bound separate test-only cleanup to ServerStoppedEvent on Forge 51.0.33
-  and 59.0.5. Require the stopped marker and a clean exit. The tracker
-  jars neither depend on nor contain the helper.
-
-- Separated candidate packaging from installed workers. Retained the
-  focused side and game paths. Check player permissions and reject
-  outbound identity traffic in the stock peer controls.
-
-- Reserved 2.10.0 for Forge support and added the shared player notes.
-  The existing five groups remain enabled.
-
-- Added Forge 46 through 49 input, tick, quit and command names to the
-  disposable probe. Kept all probe code out of production jars.
-
-- Compiled the original Forge channel bridge against the 1.20.1 universal
-  API on the compile classpath only. Shared the same request and v1/v2
-  codecs with the newer channel implementation.
-
-- Reused NeoForge's CommandBox-compatible suggestions on Forge and retained
-  the execution guard. Resolved the SRG registry, advancement, op and save
-  names alongside the official and intermediary names.
-
-- Added ForgeGradle, the renamer and Mixin processing for the five
-  Java 17 games. Only the remapped jar goes to candidate or release staging.
-
-- Extended the unpublished named candidate to 19 pins. Bind event handlers
-  once for Forge's two bus APIs and keep the Mixin level usable on Forge 50.
-
-- Connected the existing trackers to Forge. Kept client classes behind the
-  physical side check and negotiated three directional, optional messages.
-
-- Added the independent Forge project, installed compile classpath, native
-  metadata and candidate selectors. Kept the Fabric and NeoForge builds independent.
-
-- Added an isolated Forge installer and client and server launch paths,
-  including the 49.0.2 shim, verified downloads and the input probe manifest.
-
-- Verified the 2.9.0 baseline before adding Forge. Checked the 26 stable
-  manifests and their JDKs, Modrinth labels and 24 Forge installer checksums.
-  The Maven index omits 1.20.5 and 1.21.2.
+- Prepared 2.10.0 with two Forge jars and the [same player notes](gradle/release-notes/2.10.0.md)
+  across the seven files. The [full rehearsal](gradle/verification/2.10.0.md)
+  passed all 74 installed client and dedicated server pairs. Independently
+  compared the seven validated files to fourteen store plans. Both live
+  listings remain on 2.9.0.
+- Reused the shared gameplay, profile storage, backups, commands and
+  client mixins. Added a physical client boundary, optional Forge channels
+  for both identity formats and requests, and listeners for both event
+  bus generations. Shared the command suggestion policy with NeoForge
+  while retaining operator checks at execution.
+- Built the five older games through ForgeGradle and Renamer with an
+  SRG refmap, legacy name lookups and a compile-only 1.20.1 channel bridge.
+  The other 19 use an installed 1.21.1 classpath and Java 17 bytecode.
+  See [build decisions, exclusions and next patch commands](gradle/forge-porting.md).
+- Extended isolated installation, input, stock controls and gameplay
+  evidence to Forge. Tested operator denial, promotion, reconnects and a
+  Fabric to Forge profile switch. Only the test servers on 51.0.33 and
+  59.0.5 use the separate shutdown probe.
+- Distribute one candidate per selector. Verify all batch reports, pins,
+  namespaces, mixins, assets and log hashes before promotion. A pending
+  extension may overlap the enabled group until it replaces that group.
+  Reject duplicate live coverage and ambiguous CurseForge labels.
+- Extended both guarded store planners and mocked uploads to Forge.
+  Kept Fabric API specific to Fabric. Checked both listings read-only
+  and prepared [separate copy for review](gradle/modrinth-project-pages.md#proposed-2100-wording-for-review).
 
 - Added a separate [manual listing workflow](.github/workflows/sync-store-pages.yml)
   for either or both stores. It defaults to read-only checks and restricts

@@ -1,7 +1,8 @@
-# Lifetime Stat Tracker 2.9.0 compatibility
+# Lifetime Stat Tracker 2.10.0 compatibility
 
-Version 2.9.0 has five files. The store workflow checks every game listed below.
-See [results and hashes](gradle/verification/2.9.0.md), [test instructions](gradle/smoke-tests.md) and the [porting log](gradle/neoforge-porting.md).
+These seven files passed the [two-store rehearsal](gradle/verification/2.10.0.md).
+They are awaiting release. The [published 2.9.0 files](gradle/verification/2.9.0.md)
+cover Fabric and NeoForge. See the [test instructions](gradle/smoke-tests.md).
 
 ## Exact installed games
 
@@ -12,13 +13,15 @@ See [results and hashes](gradle/verification/2.9.0.md), [test instructions](grad
 | Fabric `26.1-26.4.1` | 26.2 | 25 | 26.1, 26.1.1, 26.1.2, 26.2, 26.3, 26.4, 26.4.1 |
 | NeoForge `neoforge-1.20.2-1.20.4` | 1.20.4 | 17 | 1.20.2, 1.20.3, 1.20.4 |
 | NeoForge `neoforge-1.20.5-26.4.1` | 1.21.1 | 21 | 1.20.5, 1.20.6, 1.21, 1.21.1, 1.21.2, 1.21.3, 1.21.4, 1.21.5, 1.21.6, 1.21.7, 1.21.8, 1.21.9, 1.21.10, 1.21.11, 26.1, 26.1.1, 26.1.2, 26.2, 26.3, 26.4, 26.4.1 |
+| Forge `forge-1.20-1.20.4` | 1.20.4 | 17 | 1.20, 1.20.1, 1.20.2, 1.20.3, 1.20.4 |
+| Forge `forge-1.20.6-26.4.1` | 1.21.1 | 17 | 1.20.6, 1.21, 1.21.1, 1.21.3, 1.21.4, 1.21.5, 1.21.6, 1.21.7, 1.21.8, 1.21.9, 1.21.10, 1.21.11, 26.1, 26.1.1, 26.1.2, 26.2, 26.3, 26.4, 26.4.1 |
 
 Runtime Java follows the game. Use 17 through 1.20.4, 21 through 1.21.11
 and 25 for 26.x. The broad NeoForge file retains Java 21 class version 65
 when launched on Java 25. There are no pending profiles at this checkpoint.
 NeoForge 1.20 and 1.20.1 are outside the target. Both stores use the same
-stable Minecraft releases for each jar, covering 26 games on Fabric and
-24 on NeoForge. Snapshots, pre-releases and release candidates are excluded.
+stable Minecraft releases for each jar. The 74 tested pairs cover 26
+games on Fabric, 24 on NeoForge and 24 on Forge. Snapshots, pre-releases and release candidates are excluded.
 
 ## Dependencies and sides
 
@@ -34,8 +37,13 @@ stable Minecraft releases for each jar, covering 26 games on Fabric and
   available for 1.20.3, 1.20.5, 1.21.2, 1.21.6, 1.21.7, 1.21.9, 26.1,
   26.1.1, 26.4 and 26.4.1 at the audit. The pinned loader was tested on
   each game. Other loader patches have no independent test claim.
+- Forge needs no extra library mod. Use the [pinned versions](modules/forge/profiles.json).
+  There is no Forge build for 1.20.5 or 1.21.2. The two files cover five
+  and nineteen games respectively. On Forge 51.0.33 and 59.0.5 a headless
+  server may linger after saving. The [shutdown test](gradle/forge-porting.md#runtime-boundaries)
+  used a separate helper on those two versions only.
 
-## Why five files
+## Why seven files
 
 The 1.20.5 transition changed Java, packet access and networking.
 1.20.4 lacks RegistryFriendlyByteBuf, StreamCodec and the modern typed
@@ -48,8 +56,14 @@ retained for direct builds. It needs no extra release.
 NeoForge 1.20.2 and .3 use SimpleChannel. Version .4 needs PlayNetwork.
 The legacy jar chooses at runtime. The later named API spans 26.x with
 small adapters for identifiers, network direction, commands and feedback.
-See [API evidence](gradle/neoforge-porting.md). Both loaders share storage,
-delta counting, backups, command implementations and two client mixins.
+See the [NeoForge porting record](gradle/neoforge-porting.md).
+
+Forge through 1.20.4 needs SRG names and a Mixin refmap. From 1.20.6
+the game runs with official names. A [small adapter](gradle/forge-porting.md)
+handles the networking and event bus transitions within each group.
+The later jar targets Java 17 bytecode while the games run on 21 or 25.
+All three loaders share storage, delta counting, backups, commands and
+two client mixins.
 
 A paired gameplay pass proves client tracking with the optional server
 installed on that exact game. The separate vanilla and reconnect controls

@@ -1,7 +1,7 @@
 # Forge maintenance
 
 Use the [exact games](../COMPATIBILITY.md), [Forge pins](../modules/forge/profiles.json)
-and [2.10.0 candidates](verification/2.10.0-candidates.json) together. A selector names a
+and [2.10.0 results](verification/2.10.0.md) together. A selector names a
 file. Its ordered `runtimes` keys are the complete compatibility claim.
 
 ## Build and test on Windows
