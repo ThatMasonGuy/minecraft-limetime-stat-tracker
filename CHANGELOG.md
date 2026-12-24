@@ -4,6 +4,10 @@ All notable project changes will be documented here.
 
 ## Unreleased
 
+- Compiled the original Forge channel bridge against the 1.20.1 universal
+  API on the compile classpath only. Shared the same request and v1/v2
+  codecs with the newer channel implementation.
+
 - Reused NeoForge's CommandBox-compatible suggestions on Forge and retained
   the execution guard. Resolved the SRG registry, advancement, op and save
   names alongside the official and intermediary names.

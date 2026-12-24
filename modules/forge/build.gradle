@@ -48,6 +48,12 @@ if (srg) {
         implementation minecraft.dependency("net.minecraftforge:forge:$anchor-${profile.runtimes[anchor]}")
         annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
     }
+    // Compile only. The earlier API has the same NetworkRegistry class name.
+    def early = profile.runtimes['1.20.1']
+    def original = configurations.detachedConfiguration(
+            dependencies.create("net.minecraftforge:forge:1.20.1-$early:universal@jar"))
+    sourceSets.main.java.srcDir 'src/srg/java'
+    sourceSets.main.compileClasspath = original + sourceSets.main.compileClasspath
     renamer.mappings.from minecraft.dependency.toSrgFile
     renamer.enableMixinRefmaps {
         config(mixin)

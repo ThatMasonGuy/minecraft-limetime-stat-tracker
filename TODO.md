@@ -1,5 +1,11 @@
 # Lifetime Stat Tracker handoff
 
+## Support both Forge channel generations in one SRG jar
+
+Forge 47.4.32 and 49.2.13 passed the paired 1.20.1 and 1.20.4 checks
+on one mapped jar. Keep the three payload formats shared. Next, commit the
+probe names and run the full two-group candidate workflow.
+
 ## Share command visibility and resolve legacy SRG names
 
 26.4.1 on Forge 68.0.2 passed paired gameplay including the world

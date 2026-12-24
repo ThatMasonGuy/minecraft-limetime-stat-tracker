@@ -13,7 +13,7 @@ import tempeststudios.lifetimestattracker.compat.OperatorAccess;
 @Mod("lifetime_stat_tracker")
 public final class TrackerForge {
     public TrackerForge() {
-        ForgeTransport transport = new ForgeTransport();
+        ForgeTransport transport = ForgeTransport.create();
         ServerTracker tracker = new ServerTracker(transport);
         transport.register(tracker);
         if (FMLEnvironment.dist == Dist.CLIENT) {
