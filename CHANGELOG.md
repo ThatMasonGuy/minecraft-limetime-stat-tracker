@@ -4,6 +4,10 @@ All notable project changes will be documented here.
 
 ## Unreleased
 
+- Separated candidate packaging from installed workers. Retained the
+  focused side and game paths. Check player permissions and reject
+  outbound identity traffic in the stock peer controls.
+
 - Reserved 2.10.0 for Forge support and added the shared player notes.
   The existing five groups remain enabled.
 

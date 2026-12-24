@@ -4,7 +4,7 @@ import json
 import os
 import subprocess
 
-from matrix import profile
+from matrix import batches, profile
 from runtime import ROOT, WINDOWS, WORK, fabric, native_paths, prepare, properties, wanted
 
 
@@ -59,7 +59,11 @@ def compile_profile(name, release):
 def checks(profiles, games):
     available = selectors(True)
     names = [name.strip() for name in profiles.split(",")] if profiles.strip() else available
+    if profiles.strip() == "forge":
+        names = [name for name in available if name.startswith("forge-")]
     labels = {v.strip() for v in games.split(",")} if games.strip() else set()
+    if games.strip() and ("" in labels or len(labels) != len(games.split(","))):
+        raise ValueError("Choose distinct exact games")
     if not set(names) <= set(available) or len(set(names)) != len(names):
         raise ValueError(f"Choose unique profiles from {available}")
     rows, matched = [], set()
@@ -75,6 +79,21 @@ def checks(profiles, games):
     return rows
 
 
+def candidate_jobs(profiles, games, side):
+    builds, workers = [], []
+    for row in checks(profiles, games):
+        name = row["profile"]
+        _, pins, jar = profile(name)
+        build = dict(profile=name, folder=jar.parent.relative_to(ROOT).as_posix())
+        builds.append(build)
+        # Always distribute a single build. Focused controls never create full reports.
+        if side == "both" and not games.strip():
+            workers.extend(dict(**build, games="", batch=str(i)) for i in range(len(batches(pins))))
+        else:
+            workers.append(dict(**build, games=row["games"], batch=""))
+    return builds, workers
+
+
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("selector", nargs="?")
@@ -82,7 +101,9 @@ if __name__ == "__main__":
     cli.add_argument("--checks", action="store_true")
     options = cli.parse_args()
     if options.checks:
-        print(json.dumps(checks(os.environ["PROFILES"], os.environ["GAMES"])))
+        builds, workers = candidate_jobs(os.environ["PROFILES"], os.environ["GAMES"], os.environ.get("SIDE", "both"))
+        print("builds=" + json.dumps(builds))
+        print("checks=" + json.dumps(workers))
     elif options.selector:
         compile_profile(options.selector, options.release)
     else:

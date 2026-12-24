@@ -54,7 +54,7 @@ def main():
     parser.add_argument("--installed", action="store_true", help="Reuse already prepared local game files")
     parser.add_argument("--side", choices=["client", "server"])
     parser.add_argument("--games", nargs="+")
-    parser.add_argument("--batch", type=int, help="Zero-based release worker. All batches required before upload.")
+    parser.add_argument("--batch", type=int, help="Zero-based worker. Every batch is required for full evidence.")
     parser.add_argument("--jobs", type=int, default=1)
     parser.add_argument("--eula", type=Path, default=os.environ.get("LST_EULA"), required="LST_EULA" not in os.environ)
     args = parser.parse_args()
@@ -66,14 +66,14 @@ def main():
     if args.release and (args.games or args.installed or args.side):
         parser.error("Release checks require a verified installation and all games")
     if args.batch is not None:
-        if not args.release or args.batch not in range(len(batches(pins))):
-            parser.error("Invalid release batch")
+        if args.games or args.installed or args.side or args.batch not in range(len(batches(pins))):
+            parser.error("Batches require an unfiltered verified installation")
         games = batches(pins)[args.batch]
     digest = sha(jar)
     evidence = ROOT / "build/smoke-logs" / selector
     evidence.mkdir(parents=True, exist_ok=True)
     report = evidence / ("report.json" if args.batch is None else f"report-{args.batch}.json")
-    if args.side or args.games:
+    if args.side or args.games or args.installed:
         evidence = evidence / "focused"
         evidence.mkdir(exist_ok=True)
     else:
@@ -120,7 +120,7 @@ def main():
     (run / "report.json").write_text(json.dumps(payload, indent=2) + "\n")
     if sha(jar) != digest or not all(row["passed"] for row in results):
         raise SystemExit(1)
-    if not args.games and not args.side:
+    if not args.games and not args.side and not args.installed:
         shutil.copyfile(run / "report.json", report)
 
 

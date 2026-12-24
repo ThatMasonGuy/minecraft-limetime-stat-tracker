@@ -47,6 +47,8 @@ def stock_login(folder, game, eula, loader, jar, after_loader, count):
                 time.sleep(4)
                 send(server, "list")
                 wait_for(server, log, "players online: " + NAME, 15, start)
+                if b"Sent world identity to " in log.read_bytes()[start:]:
+                    raise RuntimeError("Unexpected mod packet sent to a stock client")
                 print(game, "VANILLA_JOIN_PASS", index + 1, flush=True)
             wait_for(server, log, NAME + " left the game", 30, start)
 

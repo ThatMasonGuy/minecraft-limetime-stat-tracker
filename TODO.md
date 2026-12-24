@@ -1,5 +1,12 @@
 # Lifetime Stat Tracker handoff
 
+## Build each candidate once and exercise Forge operator permissions
+
+Seven batches use the same two staged Forge files. 38 offline tests
+passed. The 1.20.4 non-operator denial and subsequent operator request
+passed. Next, audit CI checksums, pins, log markers and all 24 pairs.
+Forge remains disabled for publishing.
+
 ## Prepare 2.10.0 and its player notes
 
 Built all three Fabric and two NeoForge files and both Forge candidates

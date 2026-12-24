@@ -256,6 +256,27 @@ def verify_server_save(folder):
         raise RuntimeError(f"Expected one jump, Stone Age and a recipe in {world}")
 
 
+def check_permission(server, log):
+    # Run through Brigadier as the actual online player. The console remains
+    # the feedback destination, so no client permission or probe is assumed.
+    identity = "LifetimeStatTracker identity: lstworld (lstworld)"
+    start = log.stat().st_size
+    send(server, f"execute as {NAME} run lstserver identity")
+    send(server, "list")
+    wait_for(server, log, "players online: " + NAME, 15, start)
+    denied = log.read_bytes()[start:].decode(errors="replace")
+    if identity in denied or not any(text in denied for text in (
+            "requires server operator access", "Unknown or incomplete command",
+            "Unknown command", "Incorrect argument for command", "permission")):
+        raise RuntimeError(f"Missing non-operator rejection in {log}")
+    start = log.stat().st_size
+    send(server, "op " + NAME)
+    send(server, f"execute as {NAME} run lstserver identity")
+    wait_for(server, log, identity, 15, start)
+    send(server, "deop " + NAME)
+    print("LST_OPERATOR_PASS", flush=True)
+
+
 def exercise(folder, game, jar, eula, loader="fabric", vanilla=False, restart=False, stock=False, server_only=False,
              reconnect=None):
     with socket.socket() as port_socket:
@@ -287,6 +308,8 @@ def exercise(folder, game, jar, eula, loader="fabric", vanilla=False, restart=Fa
                 if not vanilla:
                     wait_for(p, out, "Server world identity received: lstworld", 15)
                 time.sleep(3)
+                if not vanilla and not attempt and loader.startswith("forge-"):
+                    check_permission(server, log)
                 if not attempt:
                     send(server, f"advancement grant {NAME} only {ADV}")
                     send(server, f"give {NAME} minecraft:oak_log")
@@ -296,6 +319,8 @@ def exercise(folder, game, jar, eula, loader="fabric", vanilla=False, restart=Fa
                     wait_for(p, out, "Lifetime Stats", 10)
                 wait_for(p, out, "Requested stats (periodic)", 35)
                 time.sleep(2)
+                if vanilla and "Requested server world identity (" in out.read_text(errors="replace"):
+                    raise RuntimeError("Unexpected identity request on a stock connection")
                 key = check_data(folder, world)
                 print(game, "reconnect" if attempt else "jump", key, flush=True)
             wait_for(server, log, NAME + " left the game", 30, start)
