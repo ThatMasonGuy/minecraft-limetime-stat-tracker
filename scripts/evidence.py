@@ -7,6 +7,7 @@ import re
 import tomllib
 import zipfile
 
+import forge
 from matrix import batches, profile
 from runtime import fabric
 
@@ -57,6 +58,49 @@ def check_neo(archive, version, pins):
         require(ranges["neoforge"] == ",".join(intervals), "Unexpected NeoForge loader range")
 
 
+def check_forge(archive, version, selector, pins):
+    group = forge.groups()[selector.removeprefix("forge-")]
+    require(pins == group["runtimes"], "Unexpected Forge runtime map")
+    data = tomllib.loads(archive.read("META-INF/mods.toml").decode())
+    [mod] = data["mods"]
+    floor = next(iter(pins.values())).split(".")[0]
+    require(data["modLoader"] == "javafml" and data["loaderVersion"] == f"[{floor},)"
+            and mod["modId"] == NEO and mod["version"] == version
+            and data["license"] == "LGPL-3.0-or-later" and not data.get("clientSideOnly")
+            and mod["displayTest"] == "IGNORE_ALL_VERSION" and mod["logoFile"] == f"assets/{MOD}/icon.png"
+            and data["mixins"] == [{"config": MIXIN}]
+            and "MixinConfigs: " + MIXIN in archive.read("META-INF/MANIFEST.MF").decode().splitlines(),
+            "Wrong Forge identity, side or mixin")
+    expected = {"forge": forge.loader_range(pins), "minecraft": ",".join(f"[{game}]" for game in pins)}
+    deps = data["dependencies"][NEO]
+    require(set(data["dependencies"]) == {NEO} and len(deps) == 2
+            and {d["modId"]: d["versionRange"] for d in deps} == expected
+            and all(d["side"] == "BOTH" and d["mandatory"] is True and d["ordering"] == "NONE" for d in deps),
+            "Wrong Forge dependencies")
+    low, high = group["pack"]
+    pack = dict(description="Lifetime Stat Tracker", pack_format=low, supported_formats=[low, high])
+    if high >= 82:
+        pack.update(min_format=[low, 0], max_format=[high, 0])
+    require(json.loads(archive.read("pack.mcmeta")) == {"pack": pack}, "Incorrect Forge pack formats")
+    path = PACKAGE.replace(".", "/") + "/"
+    names = set(archive.namelist())
+    require(all((not n.endswith(".class") or n.startswith(path)) and "lstshutdown" not in n for n in names)
+            and {n for n in names if n.endswith(".mixins.json")} == {MIXIN}
+            and b"net/minecraftforge/fml/common/Mod;" in archive.read(path + "TrackerForge.class"),
+            "Unrecognized Forge entrypoint or foreign content")
+    legacy = fabric(group["anchor"])["java_version"] == "17"
+    refmap = MIXIN.replace(".mixins.", ".refmap.")
+    require((path + "EarlyTransport.class" in names) == legacy
+            and (refmap in names) == legacy
+            and json.loads(archive.read(MIXIN)).get("refmap") == (refmap if legacy else None),
+            "Incorrect Forge namespace")
+    if legacy:
+        mappings = json.loads(archive.read(refmap))["data"]["searge"]
+        require("m_7271_" in mappings[path + "mixin/ClientPacketListenerMixin"]["handleAwardStats"]
+                and "m_104399_" in mappings[path + "mixin/ClientAdvancementsMixin"]["update"]
+                and b"m_104910_" in archive.read(path + "ForgeClient.class"), "Missing production SRG mappings")
+
+
 def check_fabric(archive, version, java, selector, games):
     data = json.loads(archive.read("fabric.mod.json"))
     require(data["id"] == MOD and data["version"] == version and data["environment"] == "*"
@@ -75,7 +119,9 @@ def check_jar(jar, loader, selector, pins, java, version):
     suffix = "_" + MOD if is_fabric else ""
     classes = ["LifetimeStatsManager", "ServerTracker", "ClientTracker",
                "mixin/ClientPacketListenerMixin", "mixin/ClientAdvancementsMixin"]
-    classes.extend(["LifetimeStatTracker", "LifetimeStatTrackerClient"] if is_fabric else ["TrackerNeoForge"])
+    classes.extend({"fabric": ["LifetimeStatTracker", "LifetimeStatTrackerClient"],
+                    "neoforge": ["TrackerNeoForge"],
+                    "forge": ["TrackerForge", "ForgeClient", "ForgeEvents", "ForgeTransport", "ChannelTransport"]}[loader])
     with zipfile.ZipFile(io.BytesIO(jar)) as archive:
         names = archive.namelist()
         expected = {MIXIN, "LICENSE" + suffix, "LICENSE-GPL-3.0" + suffix, f"assets/{MOD}/icon.png"}
@@ -83,6 +129,7 @@ def check_jar(jar, loader, selector, pins, java, version):
         require(expected <= set(names) and len(set(names)) == len(names), "Incomplete or duplicate jar entries")
         banned = ["SmokeTest", "lstprobe", "lst_input", ".jar", ".log", "launcher_profiles.json"]
         banned.extend(["mods.toml", "TrackerNeoForge"] if is_fabric else ["fabric.mod.json"])
+        banned.extend(["neoforge.mods.toml", "TrackerNeoForge"] if loader == "forge" else ["TrackerForge"])
         require(not any(term in n for n in names for term in banned), "Test, nested or wrong-loader files")
         for path in names:
             if path.endswith(".class"):
@@ -96,11 +143,13 @@ def check_jar(jar, loader, selector, pins, java, version):
                 and not mix.get("mixins") and not mix.get("server"), "Wrong client mixins")
         if is_fabric:
             check_fabric(archive, version, java, selector, pins)
+        elif loader == "forge":
+            check_forge(archive, version, selector, pins)
         else:
             check_neo(archive, version, pins)
 
 
-def check_logs(folder, selector, loader, filename, digest, pins):
+def check_logs(folder, selector, loader, filename, digest, pins, *, release=True):
     logs = folder / "smoke-logs" / selector
     groups = {None: list(pins)} if (logs / "report.json").exists() else dict(enumerate(batches(pins)))
     paths = {i: logs / ("report.json" if i is None else f"report-{i}.json") for i in groups}
@@ -108,7 +157,7 @@ def check_logs(folder, selector, loader, filename, digest, pins):
     for index, games in groups.items():
         report = json.loads(paths[index].read_bytes())
         rows = report.pop("checks")
-        require(report == dict(profile=selector, loader=loader, file=filename, sha512=digest, release=True, batch=index)
+        require(report == dict(profile=selector, loader=loader, file=filename, sha512=digest, release=release, batch=index)
                 and [r["game"] for r in rows] == games, f"Wrong smoke coverage for {selector}")
         for row in rows:
             game = row["game"]
@@ -119,6 +168,20 @@ def check_logs(folder, selector, loader, filename, digest, pins):
                     f"Runtime mismatch on {game}")
             for side, markers in MARKERS.items():
                 raw = (logs / f"{game}-{side}.log").read_bytes()
+                if loader == "forge":
+                    pin = pins[game]
+                    expected = [f"Forge mod loading, version {pin}, for MC {game} "]
+                    if side == "server":
+                        expected.extend(["idSource=storageSource.levelId", "reason=client-request-v1",
+                                         "reason=join-delayed-3s", "Made StatTest a server operator",
+                                         "Made StatTest no longer a server operator", "Stopping server"])
+                        if pin in ("51.0.33", "59.0.5"):
+                            expected.append("LST_TEST_WATCHER_STOPPED")
+                    require(all(marker.encode() in raw for marker in expected), f"Missing Forge markers for {game} {side}")
+                    require(not any(error in raw for error in (b"Mixin apply failed", b"InjectionError",
+                            b"InvalidMixinException", b"NoSuchMethodError", b"NoSuchFieldError",
+                            b"[LifetimeStatTracker] Failed to", b"Failed to create mod instance",
+                            b"Missing metadata in pack mod:lifetime_stat_tracker")), f"Forge errors on {game} {side}")
                 require(hashlib.sha512(raw).hexdigest() == row[side] and all(s.encode() in raw for s in markers),
                         f"Unverified {side} evidence on {game}")
 

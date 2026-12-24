@@ -9,6 +9,7 @@ import tempfile
 import time
 import traceback
 
+import forge
 from gameplay import exercise, sha
 from runtime import ROOT, WORK, fabric, prepare, properties
 
@@ -21,7 +22,10 @@ def profile(selector, release=False):
     if selector.startswith(("neoforge-", "forge-")):
         loader, _, label = selector.partition("-")
         module = ROOT / "modules" / loader
-        data = json.loads((module / "profiles.json").read_bytes())[label]
+        groups = forge.groups() if loader == "forge" else json.loads((module / "profiles.json").read_bytes())
+        if label not in groups:
+            raise ValueError(f"Unknown {loader} profile {label}")
+        data = groups[label]
         if release and data.get("release") is not True:
             raise ValueError(f"Candidate {label} cannot be released")
         if not release:

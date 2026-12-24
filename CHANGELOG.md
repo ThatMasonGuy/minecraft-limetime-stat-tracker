@@ -4,6 +4,10 @@ All notable project changes will be documented here.
 
 ## Unreleased
 
+- Checked profile keys, pin ordering, SRG targets, loader intervals,
+  resources and the two sides' logs. Verified the exact Forge game set
+  against the stable Fabric list with two documented exclusions.
+
 - Bound separate test-only cleanup to ServerStoppedEvent on Forge 51.0.33
   and 59.0.5. Require the stopped marker and a clean exit. The tracker
   jars neither depend on nor contain the helper.

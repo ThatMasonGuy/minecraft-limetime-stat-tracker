@@ -1,5 +1,12 @@
 # Lifetime Stat Tracker handoff
 
+## Verify exact Forge selectors, metadata, mappings and installed logs
+
+Both 2.10.0 candidates passed archive inspection and all 41 offline
+tests passed. Switching a disposable 1.21.1 profile from Fabric to Forge
+preserved the single jump and advancement. Next, audit the full hosted
+run before editing eligibility.
+
 ## Close two lingering config watchers only in disposable servers
 
 1.21 and 1.21.9 hung after saving and stopping. Reproduced 1.21.9

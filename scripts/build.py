@@ -4,6 +4,7 @@ import json
 import os
 import subprocess
 
+import forge
 from matrix import batches, profile
 from runtime import ROOT, WINDOWS, WORK, fabric, native_paths, prepare, properties, wanted
 
@@ -15,7 +16,7 @@ def selectors(candidates=False):
         fabric += config["candidate_minecraft_version_profiles"].split(",")
     result = [p for p in fabric if p]
     for loader in ("neoforge", "forge"):
-        groups = json.loads((ROOT / "modules" / loader / "profiles.json").read_bytes())
+        groups = forge.groups() if loader == "forge" else json.loads((ROOT / "modules/neoforge/profiles.json").read_bytes())
         result.extend(f"{loader}-{p}" for p, row in groups.items() if candidates or row["release"] is True)
     return result
 
@@ -40,7 +41,7 @@ def compile_profile(name, release):
         args = ["buildRelease", f"-Pminecraft_version_profile={name}"]
     elif loader == "forge":
         label = name.removeprefix("forge-")
-        data = json.loads((ROOT / "modules/forge/profiles.json").read_bytes())[label]
+        data = forge.groups()[label]
         game = data["anchor"]
         args = ["-p", "modules/forge", "build", "-Pforge_profile=" + label,
                 "-Pforge_release=" + str(release).lower(), "--max-workers=3"]
@@ -54,6 +55,12 @@ def compile_profile(name, release):
     subprocess.run([wrapper, *args, "--no-daemon", "--console=plain"], check=True, cwd=ROOT, env=env)
     if not path.is_file():
         raise FileNotFoundError(path)
+    if loader == "forge":
+        from evidence import check_jar
+        version = properties(ROOT / "gradle.properties")["mod_version"] + ("" if release else "-candidate")
+        if list(path.parent.glob("*.jar")) != [path]:
+            raise ValueError(f"Expected only {path.name}")
+        check_jar(path.read_bytes(), loader, name, data["runtimes"], data["java"], version)
 
 
 def checks(profiles, games):
