@@ -11,9 +11,9 @@ singleplayer worlds from different game directories still stay distinct.
 
 - **Lifetime Stat Tracker:** [Modrinth](https://modrinth.com/mod/lifetime-stat-tracker/versions) · [CurseForge](https://www.curseforge.com/minecraft/mc-mods/lifetime-stat-tracker/files)
 
-Choose the file for your exact game version and loader on the store.
-The published **2.9.0** files support Fabric and NeoForge. This branch
-adds Forge for **2.10.0**, which is still in review.
+**2.10.0** adds Forge alongside Fabric and NeoForge. Choose the file for
+your Minecraft version and loader. [Find your download](gradle/verification/2.10.0.md#published-files)
+or check the [tested versions](COMPATIBILITY.md#exact-installed-games).
 
 ## Features
 

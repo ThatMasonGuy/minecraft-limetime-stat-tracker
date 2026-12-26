@@ -1,8 +1,9 @@
 # Lifetime Stat Tracker 2.10.0 compatibility
 
-These seven files passed the [two-store rehearsal](gradle/verification/2.10.0.md).
-They are awaiting release. The [published 2.9.0 files](gradle/verification/2.9.0.md)
-cover Fabric and NeoForge. See the [test instructions](gradle/smoke-tests.md).
+All [seven published files](gradle/verification/2.10.0.md#published-files)
+passed installed client and dedicated server tests on the games listed
+below. See the [test instructions](gradle/smoke-tests.md) and
+[per-game results](gradle/smoke-tests.json).
 
 ## Exact installed games
 

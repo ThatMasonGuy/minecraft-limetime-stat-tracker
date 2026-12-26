@@ -8,28 +8,28 @@
       "game_versions": {
         "1.20": {
           "status": "pass",
-          "tested_at": "2026-12-25",
-          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
+          "tested_at": "2026-12-26",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, release 51950072308, Modrinth F9y0kAsR, CurseForge 10624000"
         },
         "1.20.1": {
           "status": "pass",
-          "tested_at": "2026-12-25",
-          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
+          "tested_at": "2026-12-26",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, release 51950072308, Modrinth F9y0kAsR, CurseForge 10624000"
         },
         "1.20.2": {
           "status": "pass",
-          "tested_at": "2026-12-25",
-          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
+          "tested_at": "2026-12-26",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, release 51950072308, Modrinth F9y0kAsR, CurseForge 10624000"
         },
         "1.20.3": {
           "status": "pass",
-          "tested_at": "2026-12-25",
-          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
+          "tested_at": "2026-12-26",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, release 51950072308, Modrinth F9y0kAsR, CurseForge 10624000"
         },
         "1.20.4": {
           "status": "pass",
-          "tested_at": "2026-12-25",
-          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
+          "tested_at": "2026-12-26",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, release 51950072308, Modrinth F9y0kAsR, CurseForge 10624000"
         }
       }
     },
@@ -40,115 +40,115 @@
       "game_versions": {
         "1.20.5": {
           "status": "pass",
-          "tested_at": "2026-12-25",
-          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
+          "tested_at": "2026-12-26",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, release 51950072308, Modrinth R6GeZ7Hy, CurseForge 10624001"
         },
         "1.20.6": {
           "status": "pass",
-          "tested_at": "2026-12-25",
-          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
+          "tested_at": "2026-12-26",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, release 51950072308, Modrinth R6GeZ7Hy, CurseForge 10624001"
         },
         "1.21": {
           "status": "pass",
-          "tested_at": "2026-12-25",
-          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
+          "tested_at": "2026-12-26",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, release 51950072308, Modrinth R6GeZ7Hy, CurseForge 10624001"
         },
         "1.21.1": {
           "status": "pass",
-          "tested_at": "2026-12-25",
-          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
+          "tested_at": "2026-12-26",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, release 51950072308, Modrinth R6GeZ7Hy, CurseForge 10624001"
         },
         "1.21.2": {
           "status": "pass",
-          "tested_at": "2026-12-25",
-          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
+          "tested_at": "2026-12-26",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, release 51950072308, Modrinth R6GeZ7Hy, CurseForge 10624001"
         },
         "1.21.3": {
           "status": "pass",
-          "tested_at": "2026-12-25",
-          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
+          "tested_at": "2026-12-26",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, release 51950072308, Modrinth R6GeZ7Hy, CurseForge 10624001"
         },
         "1.21.4": {
           "status": "pass",
-          "tested_at": "2026-12-25",
-          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
+          "tested_at": "2026-12-26",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, release 51950072308, Modrinth R6GeZ7Hy, CurseForge 10624001"
         },
         "1.21.5": {
           "status": "pass",
-          "tested_at": "2026-12-25",
-          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
+          "tested_at": "2026-12-26",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, release 51950072308, Modrinth R6GeZ7Hy, CurseForge 10624001"
         },
         "1.21.6": {
           "status": "pass",
-          "tested_at": "2026-12-25",
-          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
+          "tested_at": "2026-12-26",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, release 51950072308, Modrinth R6GeZ7Hy, CurseForge 10624001"
         },
         "1.21.7": {
           "status": "pass",
-          "tested_at": "2026-12-25",
-          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
+          "tested_at": "2026-12-26",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, release 51950072308, Modrinth R6GeZ7Hy, CurseForge 10624001"
         },
         "1.21.8": {
           "status": "pass",
-          "tested_at": "2026-12-25",
-          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
+          "tested_at": "2026-12-26",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, release 51950072308, Modrinth R6GeZ7Hy, CurseForge 10624001"
         },
         "1.21.9": {
           "status": "pass",
-          "tested_at": "2026-12-25",
-          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
+          "tested_at": "2026-12-26",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, release 51950072308, Modrinth R6GeZ7Hy, CurseForge 10624001"
         },
         "1.21.10": {
           "status": "pass",
-          "tested_at": "2026-12-25",
-          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
+          "tested_at": "2026-12-26",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, release 51950072308, Modrinth R6GeZ7Hy, CurseForge 10624001"
         },
         "1.21.11": {
           "status": "pass",
-          "tested_at": "2026-12-25",
-          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
+          "tested_at": "2026-12-26",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, release 51950072308, Modrinth R6GeZ7Hy, CurseForge 10624001"
         }
       }
     },
     "26.1-26.4.1": {
       "profile_id": "26.1-26.4.1",
       "file": "lifetime-stat-tracker-fabric-mc26.1-26.4.1-2.10.0.jar",
-      "sha512": "6df7654b513b203b7895dec55b4706703e95cb967249696883e525340a54f54aa49cba9f61d4c0f5c8a0ec0fa469ef6b7c16aeff89eae2064e4e08ebaa207cab",
+      "sha512": "c7032af11733796879ef2d44661833285a918709012ac453d98c774ac31c646f545102ed2c2a26e08b8ca34ac8a86e5f4771fba7f050016f2f4932f0d042c059",
       "game_versions": {
         "26.1": {
           "status": "pass",
-          "tested_at": "2026-12-25",
-          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
+          "tested_at": "2026-12-26",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, release 51950072308, Modrinth iujH80MS, CurseForge 10624002"
         },
         "26.1.1": {
           "status": "pass",
-          "tested_at": "2026-12-25",
-          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
+          "tested_at": "2026-12-26",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, release 51950072308, Modrinth iujH80MS, CurseForge 10624002"
         },
         "26.1.2": {
           "status": "pass",
-          "tested_at": "2026-12-25",
-          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
+          "tested_at": "2026-12-26",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, release 51950072308, Modrinth iujH80MS, CurseForge 10624002"
         },
         "26.2": {
           "status": "pass",
-          "tested_at": "2026-12-25",
-          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
+          "tested_at": "2026-12-26",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, release 51950072308, Modrinth iujH80MS, CurseForge 10624002"
         },
         "26.3": {
           "status": "pass",
-          "tested_at": "2026-12-25",
-          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
+          "tested_at": "2026-12-26",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, release 51950072308, Modrinth iujH80MS, CurseForge 10624002"
         },
         "26.4": {
           "status": "pass",
-          "tested_at": "2026-12-25",
-          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
+          "tested_at": "2026-12-26",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, release 51950072308, Modrinth iujH80MS, CurseForge 10624002"
         },
         "26.4.1": {
           "status": "pass",
-          "tested_at": "2026-12-25",
-          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
+          "tested_at": "2026-12-26",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, release 51950072308, Modrinth iujH80MS, CurseForge 10624002"
         }
       }
     },
@@ -159,18 +159,18 @@
       "game_versions": {
         "1.20.2": {
           "status": "pass",
-          "tested_at": "2026-12-25",
-          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
+          "tested_at": "2026-12-26",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, release 51950072308, Modrinth e2S9x6hc, CurseForge 10624003"
         },
         "1.20.3": {
           "status": "pass",
-          "tested_at": "2026-12-25",
-          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
+          "tested_at": "2026-12-26",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, release 51950072308, Modrinth e2S9x6hc, CurseForge 10624003"
         },
         "1.20.4": {
           "status": "pass",
-          "tested_at": "2026-12-25",
-          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
+          "tested_at": "2026-12-26",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, release 51950072308, Modrinth e2S9x6hc, CurseForge 10624003"
         }
       }
     },
@@ -181,108 +181,108 @@
       "game_versions": {
         "1.20.5": {
           "status": "pass",
-          "tested_at": "2026-12-25",
-          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
+          "tested_at": "2026-12-26",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, release 51950072308, Modrinth YwzMEBaG, CurseForge 10624004"
         },
         "1.20.6": {
           "status": "pass",
-          "tested_at": "2026-12-25",
-          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
+          "tested_at": "2026-12-26",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, release 51950072308, Modrinth YwzMEBaG, CurseForge 10624004"
         },
         "1.21": {
           "status": "pass",
-          "tested_at": "2026-12-25",
-          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
+          "tested_at": "2026-12-26",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, release 51950072308, Modrinth YwzMEBaG, CurseForge 10624004"
         },
         "1.21.1": {
           "status": "pass",
-          "tested_at": "2026-12-25",
-          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
+          "tested_at": "2026-12-26",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, release 51950072308, Modrinth YwzMEBaG, CurseForge 10624004"
         },
         "1.21.2": {
           "status": "pass",
-          "tested_at": "2026-12-25",
-          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
+          "tested_at": "2026-12-26",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, release 51950072308, Modrinth YwzMEBaG, CurseForge 10624004"
         },
         "1.21.3": {
           "status": "pass",
-          "tested_at": "2026-12-25",
-          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
+          "tested_at": "2026-12-26",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, release 51950072308, Modrinth YwzMEBaG, CurseForge 10624004"
         },
         "1.21.4": {
           "status": "pass",
-          "tested_at": "2026-12-25",
-          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
+          "tested_at": "2026-12-26",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, release 51950072308, Modrinth YwzMEBaG, CurseForge 10624004"
         },
         "1.21.5": {
           "status": "pass",
-          "tested_at": "2026-12-25",
-          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
+          "tested_at": "2026-12-26",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, release 51950072308, Modrinth YwzMEBaG, CurseForge 10624004"
         },
         "1.21.6": {
           "status": "pass",
-          "tested_at": "2026-12-25",
-          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
+          "tested_at": "2026-12-26",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, release 51950072308, Modrinth YwzMEBaG, CurseForge 10624004"
         },
         "1.21.7": {
           "status": "pass",
-          "tested_at": "2026-12-25",
-          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
+          "tested_at": "2026-12-26",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, release 51950072308, Modrinth YwzMEBaG, CurseForge 10624004"
         },
         "1.21.8": {
           "status": "pass",
-          "tested_at": "2026-12-25",
-          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
+          "tested_at": "2026-12-26",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, release 51950072308, Modrinth YwzMEBaG, CurseForge 10624004"
         },
         "1.21.9": {
           "status": "pass",
-          "tested_at": "2026-12-25",
-          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
+          "tested_at": "2026-12-26",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, release 51950072308, Modrinth YwzMEBaG, CurseForge 10624004"
         },
         "1.21.10": {
           "status": "pass",
-          "tested_at": "2026-12-25",
-          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
+          "tested_at": "2026-12-26",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, release 51950072308, Modrinth YwzMEBaG, CurseForge 10624004"
         },
         "1.21.11": {
           "status": "pass",
-          "tested_at": "2026-12-25",
-          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
+          "tested_at": "2026-12-26",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, release 51950072308, Modrinth YwzMEBaG, CurseForge 10624004"
         },
         "26.1": {
           "status": "pass",
-          "tested_at": "2026-12-25",
-          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
+          "tested_at": "2026-12-26",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, release 51950072308, Modrinth YwzMEBaG, CurseForge 10624004"
         },
         "26.1.1": {
           "status": "pass",
-          "tested_at": "2026-12-25",
-          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
+          "tested_at": "2026-12-26",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, release 51950072308, Modrinth YwzMEBaG, CurseForge 10624004"
         },
         "26.1.2": {
           "status": "pass",
-          "tested_at": "2026-12-25",
-          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
+          "tested_at": "2026-12-26",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, release 51950072308, Modrinth YwzMEBaG, CurseForge 10624004"
         },
         "26.2": {
           "status": "pass",
-          "tested_at": "2026-12-25",
-          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
+          "tested_at": "2026-12-26",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, release 51950072308, Modrinth YwzMEBaG, CurseForge 10624004"
         },
         "26.3": {
           "status": "pass",
-          "tested_at": "2026-12-25",
-          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
+          "tested_at": "2026-12-26",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, release 51950072308, Modrinth YwzMEBaG, CurseForge 10624004"
         },
         "26.4": {
           "status": "pass",
-          "tested_at": "2026-12-25",
-          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
+          "tested_at": "2026-12-26",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, release 51950072308, Modrinth YwzMEBaG, CurseForge 10624004"
         },
         "26.4.1": {
           "status": "pass",
-          "tested_at": "2026-12-25",
-          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
+          "tested_at": "2026-12-26",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, release 51950072308, Modrinth YwzMEBaG, CurseForge 10624004"
         }
       }
     },
@@ -293,28 +293,28 @@
       "game_versions": {
         "1.20": {
           "status": "pass",
-          "tested_at": "2026-12-25",
-          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
+          "tested_at": "2026-12-26",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, release 51950072308, Modrinth CDCAVSMo, CurseForge 10624005"
         },
         "1.20.1": {
           "status": "pass",
-          "tested_at": "2026-12-25",
-          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
+          "tested_at": "2026-12-26",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, release 51950072308, Modrinth CDCAVSMo, CurseForge 10624005"
         },
         "1.20.2": {
           "status": "pass",
-          "tested_at": "2026-12-25",
-          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
+          "tested_at": "2026-12-26",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, release 51950072308, Modrinth CDCAVSMo, CurseForge 10624005"
         },
         "1.20.3": {
           "status": "pass",
-          "tested_at": "2026-12-25",
-          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
+          "tested_at": "2026-12-26",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, release 51950072308, Modrinth CDCAVSMo, CurseForge 10624005"
         },
         "1.20.4": {
           "status": "pass",
-          "tested_at": "2026-12-25",
-          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
+          "tested_at": "2026-12-26",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, release 51950072308, Modrinth CDCAVSMo, CurseForge 10624005"
         }
       }
     },
@@ -325,109 +325,110 @@
       "game_versions": {
         "1.20.6": {
           "status": "pass",
-          "tested_at": "2026-12-25",
-          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
+          "tested_at": "2026-12-26",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, release 51950072308, Modrinth Bg4qZwqd, CurseForge 10624006"
         },
         "1.21": {
           "status": "pass",
-          "tested_at": "2026-12-25",
-          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
+          "tested_at": "2026-12-26",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, release 51950072308, Modrinth Bg4qZwqd, CurseForge 10624006"
         },
         "1.21.1": {
           "status": "pass",
-          "tested_at": "2026-12-25",
-          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
+          "tested_at": "2026-12-26",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, release 51950072308, Modrinth Bg4qZwqd, CurseForge 10624006"
         },
         "1.21.3": {
           "status": "pass",
-          "tested_at": "2026-12-25",
-          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
+          "tested_at": "2026-12-26",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, release 51950072308, Modrinth Bg4qZwqd, CurseForge 10624006"
         },
         "1.21.4": {
           "status": "pass",
-          "tested_at": "2026-12-25",
-          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
+          "tested_at": "2026-12-26",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, release 51950072308, Modrinth Bg4qZwqd, CurseForge 10624006"
         },
         "1.21.5": {
           "status": "pass",
-          "tested_at": "2026-12-25",
-          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
+          "tested_at": "2026-12-26",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, release 51950072308, Modrinth Bg4qZwqd, CurseForge 10624006"
         },
         "1.21.6": {
           "status": "pass",
-          "tested_at": "2026-12-25",
-          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
+          "tested_at": "2026-12-26",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, release 51950072308, Modrinth Bg4qZwqd, CurseForge 10624006"
         },
         "1.21.7": {
           "status": "pass",
-          "tested_at": "2026-12-25",
-          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
+          "tested_at": "2026-12-26",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, release 51950072308, Modrinth Bg4qZwqd, CurseForge 10624006"
         },
         "1.21.8": {
           "status": "pass",
-          "tested_at": "2026-12-25",
-          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
+          "tested_at": "2026-12-26",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, release 51950072308, Modrinth Bg4qZwqd, CurseForge 10624006"
         },
         "1.21.9": {
           "status": "pass",
-          "tested_at": "2026-12-25",
-          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
+          "tested_at": "2026-12-26",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, release 51950072308, Modrinth Bg4qZwqd, CurseForge 10624006"
         },
         "1.21.10": {
           "status": "pass",
-          "tested_at": "2026-12-25",
-          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
+          "tested_at": "2026-12-26",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, release 51950072308, Modrinth Bg4qZwqd, CurseForge 10624006"
         },
         "1.21.11": {
           "status": "pass",
-          "tested_at": "2026-12-25",
-          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
+          "tested_at": "2026-12-26",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, release 51950072308, Modrinth Bg4qZwqd, CurseForge 10624006"
         },
         "26.1": {
           "status": "pass",
-          "tested_at": "2026-12-25",
-          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
+          "tested_at": "2026-12-26",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, release 51950072308, Modrinth Bg4qZwqd, CurseForge 10624006"
         },
         "26.1.1": {
           "status": "pass",
-          "tested_at": "2026-12-25",
-          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
+          "tested_at": "2026-12-26",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, release 51950072308, Modrinth Bg4qZwqd, CurseForge 10624006"
         },
         "26.1.2": {
           "status": "pass",
-          "tested_at": "2026-12-25",
-          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
+          "tested_at": "2026-12-26",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, release 51950072308, Modrinth Bg4qZwqd, CurseForge 10624006"
         },
         "26.2": {
           "status": "pass",
-          "tested_at": "2026-12-25",
-          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
+          "tested_at": "2026-12-26",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, release 51950072308, Modrinth Bg4qZwqd, CurseForge 10624006"
         },
         "26.3": {
           "status": "pass",
-          "tested_at": "2026-12-25",
-          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
+          "tested_at": "2026-12-26",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, release 51950072308, Modrinth Bg4qZwqd, CurseForge 10624006"
         },
         "26.4": {
           "status": "pass",
-          "tested_at": "2026-12-25",
-          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
+          "tested_at": "2026-12-26",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, release 51950072308, Modrinth Bg4qZwqd, CurseForge 10624006"
         },
         "26.4.1": {
           "status": "pass",
-          "tested_at": "2026-12-25",
-          "method": "Installed paired gameplay on GitHub Actions Ubuntu, two-store rehearsal 51628111778"
+          "tested_at": "2026-12-26",
+          "method": "Installed paired gameplay on GitHub Actions Ubuntu, release 51950072308, Modrinth Bg4qZwqd, CurseForge 10624006"
         }
       }
     }
   },
   "release_validation": {
     "mod_version": "2.10.0",
-    "source_commit": "915904b015277734222edf5aebe61c29f1612aa8",
-    "workflow": "https://github.com/ThatMasonGuy/minecraft-limetime-stat-tracker/actions/runs/51628111778",
+    "source_commit": "a2b6ad8cf0723786793553b04cb991fc5516cd18",
+    "workflow": "https://github.com/ThatMasonGuy/minecraft-limetime-stat-tracker/actions/runs/51950072308",
     "destination": "both",
-    "dry_run": true,
+    "dry_run": false,
     "results": "gradle/verification/2.10.0.md",
-    "rehearsal": "https://github.com/ThatMasonGuy/minecraft-limetime-stat-tracker/actions/runs/51628111778"
+    "rehearsal": "https://github.com/ThatMasonGuy/minecraft-limetime-stat-tracker/actions/runs/51948255139",
+    "tag": "v2.10.0"
   }
 }
