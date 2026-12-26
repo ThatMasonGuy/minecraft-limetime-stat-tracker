@@ -4,6 +4,16 @@ All notable project changes will be documented here.
 
 ## Unreleased
 
+## 2.10.0 · 26 December 2026
+
+- Released seven jars on [Modrinth](https://modrinth.com/mod/lifetime-stat-tracker/versions)
+  and [CurseForge](https://www.curseforge.com/minecraft/mc-mods/lifetime-stat-tracker/files/all).
+  The [release run](https://github.com/ThatMasonGuy/minecraft-limetime-stat-tracker/actions/runs/51950072308)
+  passed all 74 installed pairs after a single build retry for a Maven
+  rate limit. Verified 14 receipts and all 14 downloads against the
+  tested files. Tagged [`v2.10.0`](https://github.com/ThatMasonGuy/minecraft-limetime-stat-tracker/releases/tag/v2.10.0) at `a2b6ad8`.
+  See [file IDs, hashes and the Fabric 26.x manifest comparison](gradle/verification/2.10.0.md#published-files).
+
 - Merged Forge support in [PR 12](https://github.com/ThatMasonGuy/minecraft-limetime-stat-tracker/pull/12).
   The [main rehearsal](https://github.com/ThatMasonGuy/minecraft-limetime-stat-tracker/actions/runs/51948255139)
   reproduced all seven package hashes at `a2b6ad8` and skipped the upload.
@@ -11,8 +21,8 @@ All notable project changes will be documented here.
 - Prepared 2.10.0 with two Forge jars and the [same player notes](gradle/release-notes/2.10.0.md)
   across the seven files. The [full rehearsal](gradle/verification/2.10.0.md)
   passed all 74 installed client and dedicated server pairs. Independently
-  compared the seven validated files to fourteen store plans. Both live
-  listings remain on 2.9.0.
+  compared the seven validated files to fourteen store plans. Project
+  descriptions and summaries stayed unchanged.
 - Reused the shared gameplay, profile storage, backups, commands and
   client mixins. Added a physical client boundary, optional Forge channels
   for both identity formats and requests, and listeners for both event

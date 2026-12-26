@@ -1,0 +1,279 @@
+{
+  "workflow": "https://github.com/ThatMasonGuy/minecraft-limetime-stat-tracker/actions/runs/51950072308",
+  "commit": "a2b6ad8cf0723786793553b04cb991fc5516cd18",
+  "attempt": 2,
+  "completed_utc": "2026-12-26T13:12:55Z",
+  "live_step": "success",
+  "modrinth_project": "rJCvFZKh",
+  "curseforge_project": "1866989",
+  "curseforge_labels": {
+    "Forge": 7498,
+    "Fabric": 7499,
+    "Client": 9638,
+    "Server": 9639,
+    "1.20": 9971,
+    "1.20.1": 9990,
+    "NeoForge": 10150,
+    "1.20.2": 10236,
+    "1.20.3": 10395,
+    "1.20.4": 10407,
+    "1.20.5": 11163,
+    "1.20.6": 11198,
+    "1.21": 11457,
+    "1.21.1": 11779,
+    "1.21.2": 12079,
+    "1.21.3": 12084,
+    "1.21.4": 12281,
+    "1.21.5": 12934,
+    "1.21.6": 13422,
+    "1.21.7": 13506,
+    "1.21.8": 13620,
+    "1.21.9": 13927,
+    "1.21.10": 13964,
+    "1.21.11": 14406,
+    "26.1": 15933,
+    "26.1.1": 16021,
+    "26.1.2": 16082,
+    "26.2": 16498,
+    "26.3": 17045,
+    "26.4": 17552,
+    "26.4.1": 17636
+  },
+  "profiles": {
+    "1.20-1.20.4": {
+      "file": "lifetime-stat-tracker-fabric-mc1.20-1.20.4-2.10.0.jar",
+      "sha256": "8e5282d14b6bf2f606a8d4eb028ef1715fe2f60de6b928627845e2145ad10d96",
+      "sha512": "164b2302c3a9b62cca7384fd402e30e240680195dba874421036a2e2d4437de01cf1c2595100cfadc4c6bd3f768195668130566dbdebd66332679d79db6af93b",
+      "runtimes": {
+        "1.20": "0.18.4",
+        "1.20.1": "0.18.4",
+        "1.20.2": "0.18.4",
+        "1.20.3": "0.18.4",
+        "1.20.4": "0.18.4"
+      },
+      "reports_sha256": {
+        "report-0.json": "13f0e08f2906b78210208eb2efebf8b3b68d88d09c240fe3b08483fc04b95f7b",
+        "report-1.json": "9ca606f818b7876f2398f68798caa170482294430c607bd8d4461ef80832c939"
+      },
+      "modrinth_plan_sha256": "664a0ba677144cb4925646a6944b218d93dd5fef4c5126aa2ee000c6840d1901",
+      "curseforge_plan_sha256": "47128ac6bc45de4d65abccb2108d39784221527a34a771cad05ae12b18a80cef",
+      "fabric_api": {
+        "1.20": "0.83.0+1.20",
+        "1.20.1": "0.92.9+1.20.1",
+        "1.20.2": "0.91.6+1.20.2",
+        "1.20.3": "0.91.1+1.20.3",
+        "1.20.4": "0.97.3+1.20.4"
+      },
+      "modrinth_id": "F9y0kAsR",
+      "curseforge_id": "10624000"
+    },
+    "1.20.5-1.21.11": {
+      "file": "lifetime-stat-tracker-fabric-mc1.20.5-1.21.11-2.10.0.jar",
+      "sha256": "ad35b59ab98a4967540e5de4aa99367f4ec9cda68a3141249fc91e5743e17b10",
+      "sha512": "7f5e2271fd72d23f1658a28bbb911b1f11ab5d02345deadda54d055be77f1b95966c9515899a635ea6eab98fc6fe7ae7fb1f3231b4528f0f567d1d5f5edf5263",
+      "runtimes": {
+        "1.20.5": "0.18.4",
+        "1.20.6": "0.18.4",
+        "1.21": "0.18.4",
+        "1.21.1": "0.18.4",
+        "1.21.2": "0.18.4",
+        "1.21.3": "0.18.4",
+        "1.21.4": "0.18.4",
+        "1.21.5": "0.18.4",
+        "1.21.6": "0.18.4",
+        "1.21.7": "0.18.4",
+        "1.21.8": "0.18.4",
+        "1.21.9": "0.18.4",
+        "1.21.10": "0.18.4",
+        "1.21.11": "0.18.4"
+      },
+      "reports_sha256": {
+        "report-0.json": "4cad7c0c721aa85b06014210975cd735738afa4ed51443944732be87a07f8036",
+        "report-1.json": "8481b2ca083b09f8bb54b74d95bd26086343a91214a60512ecbcd5ad90e8f752",
+        "report-2.json": "940fd45a32333e1734a796ef1cb4b374ea0a07010d0b0f45ba25efd966a00cc4",
+        "report-3.json": "eebc4106272015916dc0b6b5d836044547da6ab2aaeb3ba428b47203a74dc826"
+      },
+      "modrinth_plan_sha256": "3f656b52b9bd8519de29264d43351b3b88bc9829df414b436e0754b27c084261",
+      "curseforge_plan_sha256": "eb4704423eef60a1af563738aeaac03eead7e595af92e78e085f06b04dec4785",
+      "fabric_api": {
+        "1.20.5": "0.97.8+1.20.5",
+        "1.20.6": "0.100.8+1.20.6",
+        "1.21": "0.102.0+1.21",
+        "1.21.1": "0.116.12+1.21.1",
+        "1.21.2": "0.106.1+1.21.2",
+        "1.21.3": "0.114.1+1.21.3",
+        "1.21.4": "0.119.4+1.21.4",
+        "1.21.5": "0.128.2+1.21.5",
+        "1.21.6": "0.128.2+1.21.6",
+        "1.21.7": "0.129.0+1.21.7",
+        "1.21.8": "0.136.1+1.21.8",
+        "1.21.9": "0.134.1+1.21.9",
+        "1.21.10": "0.138.4+1.21.10",
+        "1.21.11": "0.140.2+1.21.11"
+      },
+      "modrinth_id": "R6GeZ7Hy",
+      "curseforge_id": "10624001"
+    },
+    "26.1-26.4.1": {
+      "file": "lifetime-stat-tracker-fabric-mc26.1-26.4.1-2.10.0.jar",
+      "sha256": "b91eb92a3493efeaf5c0e0e66ca546b237cdee88e0c2a8086e86d97f618809f7",
+      "sha512": "c7032af11733796879ef2d44661833285a918709012ac453d98c774ac31c646f545102ed2c2a26e08b8ca34ac8a86e5f4771fba7f050016f2f4932f0d042c059",
+      "runtimes": {
+        "26.1": "0.19.2",
+        "26.1.1": "0.19.2",
+        "26.1.2": "0.19.2",
+        "26.2": "0.19.3",
+        "26.3": "0.20.1",
+        "26.4": "0.20.1",
+        "26.4.1": "0.20.1"
+      },
+      "reports_sha256": {
+        "report-0.json": "dd3c65223fd5cca5d482f26a39cf5d3c1ea9e0f40b2b6275294ebd52e67daf22",
+        "report-1.json": "e5c5f1b1f6d2606954524df8cb7592f18eb260dbf263a5e5c896e66140646885"
+      },
+      "modrinth_plan_sha256": "73434d843dd10442cd30caed81508ac5cc9b4bb03f594df7ec68e811b30f93f1",
+      "curseforge_plan_sha256": "8fb44e747ddaf641de2a5c3352226615d383f057a10f1fed85aee74b25c10b31",
+      "fabric_api": {
+        "26.1": "0.150.0+26.1.2",
+        "26.1.1": "0.150.0+26.1.2",
+        "26.1.2": "0.150.0+26.1.2",
+        "26.2": "0.153.0+26.2",
+        "26.3": "0.169.0+26.3",
+        "26.4": "0.169.3+26.4",
+        "26.4.1": "0.169.5+26.4.1"
+      },
+      "modrinth_id": "iujH80MS",
+      "curseforge_id": "10624002"
+    },
+    "neoforge-1.20.2-1.20.4": {
+      "file": "lifetime-stat-tracker-neoforge-mc1.20.2-1.20.4-2.10.0.jar",
+      "sha256": "d204d3f6e48db168635bef989f3aa38eb8db7701cea1b153229d6c57f68a7899",
+      "sha512": "abc798e48587470b365e76ac0f5329a07b715e1d4b0c57e94a1a552027e7740bebbc0fff466aa86130773e6086ed7864a0163704d58ec311a4525862ca66772f",
+      "runtimes": {
+        "1.20.2": "20.2.93",
+        "1.20.3": "20.3.8-beta",
+        "1.20.4": "20.4.253"
+      },
+      "reports_sha256": {
+        "report-0.json": "d4ffff8e0f859c969c38beebcedba1629b97f7c3e8867f12a559965bae5c39bc"
+      },
+      "modrinth_plan_sha256": "72114bee02eb15ee4a169c84850c1e6947931e58439baf8621c4a667a9556946",
+      "curseforge_plan_sha256": "a5522d3db02c2e6d9981a7dcbba25a1516e6557e2dfb2cd0733f82d3d93db9f2",
+      "modrinth_id": "e2S9x6hc",
+      "curseforge_id": "10624003"
+    },
+    "neoforge-1.20.5-26.4.1": {
+      "file": "lifetime-stat-tracker-neoforge-mc1.20.5-26.4.1-2.10.0.jar",
+      "sha256": "acab7f05cdd65fbc84aab42b55405a34d811b760c3891337f60b2d9ae912db1a",
+      "sha512": "9a5989cb1ab27611c21f2bdeaab727e311db9f4d0bd5d6e30e10edd49f9868636448b878540800b86727423c66c8e8cadb7c3853b220fd7eb49b82e6f0c9be7b",
+      "runtimes": {
+        "1.20.5": "20.5.21-beta",
+        "1.20.6": "20.6.144",
+        "1.21": "21.0.167",
+        "1.21.1": "21.1.268",
+        "1.21.2": "21.2.1-beta",
+        "1.21.3": "21.3.100",
+        "1.21.4": "21.4.161",
+        "1.21.5": "21.5.101",
+        "1.21.6": "21.6.20-beta",
+        "1.21.7": "21.7.25-beta",
+        "1.21.8": "21.8.57",
+        "1.21.9": "21.9.16-beta",
+        "1.21.10": "21.10.64",
+        "1.21.11": "21.11.48",
+        "26.1": "26.1.0.19-beta",
+        "26.1.1": "26.1.1.15-beta",
+        "26.1.2": "26.1.2.130",
+        "26.2": "26.2.0.95",
+        "26.3": "26.3.0.119",
+        "26.4": "26.4.0.34-beta",
+        "26.4.1": "26.4.1.0-beta"
+      },
+      "reports_sha256": {
+        "report-0.json": "e0b5dba152686df4af42af171a85317b17a8f434723ee34d396511665ebdc9d6",
+        "report-1.json": "6d5c02bc888d34578bc51b2939d67a1eb1d4cb1c8cd7fa48a75ccf7bd6e2f7ce",
+        "report-2.json": "3eaaae1494742ac8d034f307a48b5e2cc0865e2462ed9612a75db2e7be5f0c41",
+        "report-3.json": "85d31455fc71f47eb031cab381ac5e1091df069a04213592dc96c1279dd5f9f1",
+        "report-4.json": "4be6f6500fa167c8a212e9a63ec3ca9bad67feb81a3acff25c2a433cbcba3050",
+        "report-5.json": "6c606c0bed8f4b53bf36c10a2da82e103e3b9e6f2dc60370a17c5637ed383d5a"
+      },
+      "modrinth_plan_sha256": "a748b7799aa616d3ec3ef4d531e9a086edad5c530f7be747f7bcc877e94ae74b",
+      "curseforge_plan_sha256": "11e0b6d9f330b2ea73a93800ff645fab509b67bc0848c52c250d13d86d6d03c8",
+      "modrinth_id": "YwzMEBaG",
+      "curseforge_id": "10624004"
+    },
+    "forge-1.20-1.20.4": {
+      "file": "lifetime-stat-tracker-forge-mc1.20-1.20.4-2.10.0.jar",
+      "sha256": "fe3d7d15e8e75e67a07e0623d74b7369c915ea3ff729cb23f3a0b0475a1842a0",
+      "sha512": "f01c793a98f9b1fca9f1233d3f75bd9338fa5990767f0bc74b129831dbca917da49b5b6614656b51c2b3c72a3e55c1d6fccd8ff4f195f19baa11e52a2cfbcee4",
+      "runtimes": {
+        "1.20": "46.0.14",
+        "1.20.1": "47.4.32",
+        "1.20.2": "48.1.0",
+        "1.20.3": "49.0.2",
+        "1.20.4": "49.2.13"
+      },
+      "reports_sha256": {
+        "report-0.json": "bcb4320ff4522e628d352ee1163660ee9b50eb174f2266f6dde9ec947553b0c5",
+        "report-1.json": "0db73e1d6ffede397c44415dad33723c77c72a1ed444436d3fa87ec563e90c90"
+      },
+      "modrinth_plan_sha256": "7f5ab0a2d7ae0c31220c2518006f7f63ebe574011875855822e559c85b8a1a8c",
+      "curseforge_plan_sha256": "b4e3adf7c9e23eefa88bfbdfaed04c41b633f5aecd7a6fe40897029ef8232fc0",
+      "modrinth_id": "CDCAVSMo",
+      "curseforge_id": "10624005"
+    },
+    "forge-1.20.6-26.4.1": {
+      "file": "lifetime-stat-tracker-forge-mc1.20.6-26.4.1-2.10.0.jar",
+      "sha256": "83a6c7228180617d55f37d75a65d219d18d14fa1a555dc9fdaf7ea29b5d5d7bf",
+      "sha512": "90d9e9f456c2280b4ff7d7701e659033f23526d86533523ea4ea69fc6ac23d96231bb46b9fa23973f5db1787d38e43e38325e49b2f9e6b809baf8ca66f1cc021",
+      "runtimes": {
+        "1.20.6": "50.2.17",
+        "1.21": "51.0.33",
+        "1.21.1": "52.1.22",
+        "1.21.3": "53.1.16",
+        "1.21.4": "54.1.22",
+        "1.21.5": "55.1.18",
+        "1.21.6": "56.0.9",
+        "1.21.7": "57.0.3",
+        "1.21.8": "58.1.26",
+        "1.21.9": "59.0.5",
+        "1.21.10": "60.1.18",
+        "1.21.11": "61.2.6",
+        "26.1": "62.0.9",
+        "26.1.1": "63.0.2",
+        "26.1.2": "64.1.8",
+        "26.2": "65.1.10",
+        "26.3": "66.1.13",
+        "26.4": "67.0.8",
+        "26.4.1": "68.0.2"
+      },
+      "reports_sha256": {
+        "report-0.json": "1c47724705022558366df4f81e5e9e112fd0edd15e19b51821cd34b575987159",
+        "report-1.json": "a295674e2bcc6f4d74f23686a3ea62719b3f0b32d5585aa381bbf15a8bd7ce2f",
+        "report-2.json": "4bc50598decde5df7e0fd8994beb79714a75af0ecb6a6654bbb7a177e061cdab",
+        "report-3.json": "6cd4d1636be3204cb89e16639ed7fdb0c100629782a9e6eefcfdb3185081f0da",
+        "report-4.json": "ee923357e992f92f98c0adfe7b3b7effaa4d354b71d0909756fb0ee8c77cfdfc"
+      },
+      "modrinth_plan_sha256": "e91818c8fe168078d888a734a54eff01ceb2b9e6eb9e50ecdd386bb6c43e0981",
+      "curseforge_plan_sha256": "33a21426e3fee8d68538b02678fa595bdf298fa95570e1efccf7b8d47e646883",
+      "modrinth_id": "Bg4qZwqd",
+      "curseforge_id": "10624006"
+    }
+  },
+  "mod_version": "2.10.0",
+  "destination": "both",
+  "dry_run": false,
+  "rehearsal": "https://github.com/ThatMasonGuy/minecraft-limetime-stat-tracker/actions/runs/51948255139",
+  "tag": "v2.10.0",
+  "github_release": "https://github.com/ThatMasonGuy/minecraft-limetime-stat-tracker/releases/tag/v2.10.0",
+  "public_verification": {
+    "checked_utc": "2026-12-26T13:13:29.168436+00:00",
+    "modrinth_listed": 7,
+    "curseforge_files_seen_on_cfwidget": 0,
+    "downloads_matching_sha512": {
+      "modrinth": 7,
+      "curseforge": 7
+    }
+  },
+  "receipts_sha256": "2005860634cd0a265459d04feaae393ca8f159433753fc13e75c3fcade0a6673"
+}
