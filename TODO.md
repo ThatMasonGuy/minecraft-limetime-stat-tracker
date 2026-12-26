@@ -1,6 +1,6 @@
 # Lifetime Stat Tracker handoff
 
-## 2.10.0 ready for review · 25 December 2026
+## 2.10.0 rehearsed on main · 26 December 2026
 
 The [Forge port](gradle/forge-porting.md) adds two files covering
 24 stable Minecraft games from 1.20 to 26.4.1. Forge had no installer
@@ -9,6 +9,11 @@ the two NeoForge files cover 24. The [exact game lists](COMPATIBILITY.md)
 and [Forge loader pins](modules/forge/profiles.json) are authoritative.
 The seven groups are enabled. Nothing has been published for 2.10.0.
 
+- [PR 12](https://github.com/ThatMasonGuy/minecraft-limetime-stat-tracker/pull/12)
+  merged at `a2b6ad8`. [Main CI](https://github.com/ThatMasonGuy/minecraft-limetime-stat-tracker/actions/runs/51948231733)
+  and the [full main rehearsal](https://github.com/ThatMasonGuy/minecraft-limetime-stat-tracker/actions/runs/51948255139)
+  passed. Verified 74 pairs, 148 logs and all 14 plans. The seven hashes
+  matched the branch rehearsal. The upload was skipped.
 - [Candidate workflow](https://github.com/ThatMasonGuy/minecraft-limetime-stat-tracker/actions/runs/51625481602)
   passed 24 Forge pairs at `35bf7f1`. Audited both jars, seven batch
   reports and 48 logs before promotion in `be25049`.
@@ -27,10 +32,9 @@ The seven groups are enabled. Nothing has been published for 2.10.0.
 
 ## Next task
 
-Review the draft on `codex/lst-forge-support`. After an approved merge,
-repeat the [full rehearsal](gradle/modrinth-publishing.md) on main.
-Recheck all evidence for that commit. Wait for a separate release request
-before any upload, tag or GitHub Release. Listing changes need their own
+Publish the authorized 2.10.0 files using the guarded workflow on
+`a2b6ad8`. Audit store receipts and public downloads, tag that exact
+commit and record the GitHub Release. Listing changes need their own
 request. For another stable game, use the [patch playbook](gradle/compatibility-release-playbook.md)
 and [next Forge commands](gradle/forge-porting.md#add-the-next-stable-game).
 

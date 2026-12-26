@@ -4,6 +4,10 @@ All notable project changes will be documented here.
 
 ## Unreleased
 
+- Merged Forge support in [PR 12](https://github.com/ThatMasonGuy/minecraft-limetime-stat-tracker/pull/12).
+  The [main rehearsal](https://github.com/ThatMasonGuy/minecraft-limetime-stat-tracker/actions/runs/51948255139)
+  reproduced all seven package hashes at `a2b6ad8` and skipped the upload.
+
 - Prepared 2.10.0 with two Forge jars and the [same player notes](gradle/release-notes/2.10.0.md)
   across the seven files. The [full rehearsal](gradle/verification/2.10.0.md)
   passed all 74 installed client and dedicated server pairs. Independently
