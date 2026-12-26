@@ -4,7 +4,8 @@
 
 [Modrinth](https://modrinth.com/mod/lifetime-stat-tracker/versions) and
 [CurseForge](https://www.curseforge.com/minecraft/mc-mods/lifetime-stat-tracker/files/all)
-each returned seven file IDs. The annotated [`v2.10.0` tag and GitHub Release](https://github.com/ThatMasonGuy/minecraft-limetime-stat-tracker/releases/tag/v2.10.0)
+each list seven releases. Verified both stores’ downloads twice.
+The annotated [`v2.10.0` tag and GitHub Release](https://github.com/ThatMasonGuy/minecraft-limetime-stat-tracker/releases/tag/v2.10.0)
 point to `a2b6ad8`, the exact [publishing commit](https://github.com/ThatMasonGuy/minecraft-limetime-stat-tracker/commit/a2b6ad8cf0723786793553b04cb991fc5516cd18).
 See [receipts and verification](gradle/verification/2.10.0.md) and
 [full file hashes and pins](gradle/verification/2.10.0-release.json).
@@ -24,7 +25,7 @@ See [receipts and verification](gradle/verification/2.10.0.md) and
   Both Forge jars matched across Windows and Linux. Keep both Forge
   namespace targets and retest the entire group whenever a file changes.
   Keep the test-only shutdown helper confined to 51.0.33 and 59.0.5.
-- Pre-release [listing checks](gradle/modrinth-project-pages.md#live-update-record)
+- Read-only [listing checks](gradle/modrinth-project-pages.md#live-update-record)
   matched the live 2.9.0 copy. The proposed 2.10.0 wording sits outside
   the synchronized sections. The separate listing guide PR remains
   independent.
@@ -34,9 +35,7 @@ link to the two stores' files for each tested range.
 
 ## Next task
 
-Confirm all seven entries on the public CurseForge Files page. All
-seven direct downloads passed. Do not repeat the uploads.
-Keep the [proposed listing text](gradle/modrinth-project-pages.md#proposed-2100-wording-for-review)
+The 2.10.0 release is complete. Keep the [proposed listing text](gradle/modrinth-project-pages.md#proposed-2100-wording-for-review)
 separate until a listing update is requested. For the next stable
 game, use the [patch playbook](gradle/compatibility-release-playbook.md)
 and [Forge extension steps](gradle/forge-porting.md#add-the-next-stable-game).

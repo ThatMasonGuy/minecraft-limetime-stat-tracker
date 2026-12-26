@@ -14,6 +14,9 @@ All notable project changes will be documented here.
   tested files. Tagged [`v2.10.0`](https://github.com/ThatMasonGuy/minecraft-limetime-stat-tracker/releases/tag/v2.10.0) at `a2b6ad8`.
   See [file IDs, hashes and the Fabric 26.x manifest comparison](gradle/verification/2.10.0.md#published-files).
 
+- Confirmed all seven public CurseForge file pages after the index
+  refreshed. The 74 game labels matched the release plans. Downloaded
+  all 14 files again and verified each against its original SHA-512.
 - Updated the [download guide](README.md#downloads) and [compatibility table](COMPATIBILITY.md#exact-installed-games)
   with links to the published files for each supported loader.
 - Merged Forge support in [PR 12](https://github.com/ThatMasonGuy/minecraft-limetime-stat-tracker/pull/12).

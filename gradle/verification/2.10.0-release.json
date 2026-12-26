@@ -267,13 +267,17 @@
   "tag": "v2.10.0",
   "github_release": "https://github.com/ThatMasonGuy/minecraft-limetime-stat-tracker/releases/tag/v2.10.0",
   "public_verification": {
-    "checked_utc": "2026-12-26T13:13:29.168436+00:00",
     "modrinth_listed": 7,
-    "curseforge_files_seen_on_cfwidget": 0,
     "downloads_matching_sha512": {
       "modrinth": 7,
       "curseforge": 7
-    }
+    },
+    "first_download_check_utc": "2026-12-26T13:13:29.168436+00:00",
+    "checked_utc": "2026-12-26T13:33:38.713390+00:00",
+    "curseforge_listed": 7,
+    "curseforge_source": "https://www.curseforge.com/minecraft/mc-mods/lifetime-stat-tracker/files/all?page=1&pageSize=50",
+    "curseforge_file_pages_checked": 7,
+    "curseforge_game_labels_checked": 74
   },
   "receipts_sha256": "2005860634cd0a265459d04feaae393ca8f159433753fc13e75c3fcade0a6673"
 }
