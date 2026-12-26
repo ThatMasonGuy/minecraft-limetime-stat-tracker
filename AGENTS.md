@@ -14,6 +14,7 @@ Read these files before making changes.
 8. `gradle/modrinth-project-pages.md` for the shared public store copy.
 9. `gradle/compatibility-release-playbook.md` for extending support.
 10. `gradle/neoforge-porting.md` for implementation choices and proven regressions.
+11. `gradle/forge-porting.md` for Forge runtimes, controls and candidate audits.
 
 Then check `git status --short` before editing and before committing.
 Preserve unrelated user changes. Check the default branch and remote state
@@ -41,14 +42,15 @@ game workspace. Never run a test against real player data.
   To target a profile add `"-Pminecraft_version_profile=<profile>"`.
 - Use `.\gradlew.bat buildAllVersions --no-daemon --console=plain` for
   all supported Fabric files. `buildValidationVersions` also includes
-  candidates. For NeoForge use `python -B scripts/build.py neoforge-<range>`
-  with `--release` only for an enabled profile. List selectors using the
-  helper without a selector. Run both loaders when shared code, build
+  candidates. Use `python -B scripts/build.py neoforge-<range>` or
+  `python -B scripts/build.py forge-<range>` with `--release` only for
+  an enabled profile. List selectors using the helper without a selector.
+  Run all three loaders when shared code, build
   configuration, resources, metadata, packaging or shared overlays change.
 - Run `python -B -m unittest discover -s scripts` for release automation,
   workflow, packaging and promotion changes. Keep push and PR checks fast.
 - `smokeTestSelectedClients`, `smokeTestSelectedServers`, `smokeTestSelected`,
-  `ciValidation` and `publishValidation` drive Fabric checks. For either
+  `ciValidation` and `publishValidation` drive Fabric checks. For any
   loader use `python -B scripts/matrix.py <selector>` after building.
   `--games` and `--side` narrow local checks. See the gameplay guide.
 - For release validation dispatch the manual two-store workflow with
@@ -60,10 +62,12 @@ game workspace. Never run a test against real player data.
 ## Compatibility rules
 
 Keep one version and one gameplay implementation. Use the root Fabric
-Loom build and the independent ModDevGradle project under modules/neoforge.
+Loom build, ModDevGradle in modules/neoforge and the separate project
+in modules/forge. Use the Forge helper to prepare the installed classpath
+or select the remapped SRG output.
 Compile common sources into each jar. Keep client classes isolated from
 the dedicated server. Keep loader integration small. Preserve the public
-Fabric ID, NeoForge ID, v1 and v2 protocol, paths, profile handling,
+Fabric, NeoForge and Forge IDs, v1 and v2 protocol, paths, profile handling,
 on-disk JSON, backups and public APIs. Document any explicit migration.
 
 One client file per loader and proven range also serves the optional
@@ -73,7 +77,9 @@ case and reconnects. Confirm vanilla support using stock game processes.
 Check production namespaces, command permissions, packet shapes, mixins,
 networking, registry lookups, advancement keys and world identity.
 
-The Fabric group properties and NeoForge runtime map own exact game lists.
+Fabric group properties and the NeoForge and Forge runtime maps own
+exact game lists. Check downloaded Forge candidates with
+`python -B scripts/check_candidates.py <directory>` before promotion.
 Use stable Minecraft releases only. Both stores must match the full game
 list for each jar. Do not infer a range from a filename. Prefer extending
 a working anchor. Split only with a demonstrated binary, metadata, toolchain or installed

@@ -13,7 +13,7 @@ import time
 import uuid
 import zipfile
 
-from runtime import ROOT, WORK, WINDOWS, fabric, java_for, wanted
+from runtime import ROOT, WORK, WINDOWS, fabric, java_for, native_paths, wanted
 
 JUMP = "minecraft:custom:minecraft:jump"
 ADV = "minecraft:story/mine_stone"
@@ -21,9 +21,16 @@ NAME = "StatTest"
 PLAYER = uuid.UUID(bytes=hashlib.md5(f"OfflinePlayer:{NAME}".encode()).digest(), version=3)
 
 
-def probe(folder, game, intermediary, mixin):
+def probe(folder, game, intermediary, mixin, forge=False):
     source = (ROOT / "scripts/probe/ClientInput.java").read_text()
-    if intermediary:
+    if forge and fabric(game)["java_version"] == "17":
+        # SRG names in installed Forge 46 through 49. Only the test probe uses
+        # literal names here. The production mixins use their generated refmap.
+        for field, mapped in {"tick": "m_91398_", "stop": "m_91395_", "getConnection": "m_91403_",
+                              "sendCommand": "m_246623_", "options": "f_91066_", "keyJump": "f_92089_",
+                              "setDown": "m_7249_"}.items():
+            source = source.replace(f'"{field}"', f'"{mapped}"')
+    elif intermediary:
         for field, mapped in {"net.minecraft.client.Minecraft": "net.minecraft.class_310", "tick": "method_1574",
                               "stop": "method_1592", "getConnection": "method_1562", "sendCommand": "method_45730",
                               "options": "field_1690", "keyJump": "field_1903",
@@ -33,6 +40,8 @@ def probe(folder, game, intermediary, mixin):
     subprocess.run([java_for(game).with_name("javac.exe" if WINDOWS else "javac"), "-proc:none", "--release", "17",
                     "-cp", mixin, "-d", ".", "ClientInput.java"], cwd=folder, check=True)
     with zipfile.ZipFile(folder / "mods/lst-input.jar", "w") as jar:
+        if forge:
+            jar.writestr("META-INF/MANIFEST.MF", "Manifest-Version: 1.0\nMixinConfigs: input.mixins.json\n\n")
         jar.write(folder / "lstprobe/ClientInput.class", "lstprobe/ClientInput.class")
         jar.writestr("pack.mcmeta", json.dumps({"pack": {"pack_format": 18, "description": "Input probe"}}))
         for name in ["mods.toml", "neoforge.mods.toml"]:
@@ -52,28 +61,64 @@ config="input.mixins.json"
                       compatibilityLevel="JAVA_17", client=["ClientInput"], injectors=dict(defaultRequire=1))))
 
 
+def stop_probe(folder, game, pin, install):
+    _, paths, _ = native_paths(install, game, pin, True)
+    bus = "net.minecraftforge.common.MinecraftForge.EVENT_BUS" if pin == "51.0.33" else "ServerStoppedEvent.BUS"
+    source = (ROOT / "scripts/probe/StopWatcher.java").read_text()
+    if pin == "59.0.5":
+        # This pin's GUI closes Forge's private watcher, but nogui omits it.
+        source = source.replace("FileWatcher.defaultInstance().stop()", "net.minecraftforge.fml.config.ConfigTracker.INSTANCE.forceUnload()")
+    (folder / "StopWatcher.java").write_text(source.replace("EVENT_BUS", bus))
+    args = ["-proc:none", "--release", "21", "-cp", os.pathsep.join(paths), "-d", ".", "StopWatcher.java"]
+    (folder / "javac.args").write_text("\n".join(json.dumps(arg) for arg in args))
+    subprocess.run([java_for(game).with_name("javac.exe" if WINDOWS else "javac"), "@javac.args"],
+                   cwd=folder, timeout=90, check=True)
+    with zipfile.ZipFile(folder / "mods/lst-shutdown.jar", "w") as jar:
+        jar.write(folder / "lstshutdown/StopWatcher.class", "lstshutdown/StopWatcher.class")
+        jar.writestr("META-INF/mods.toml", """modLoader="javafml"
+loaderVersion="[51,)"
+license="LGPL-3.0-or-later"
+[[mods]]
+modId="lst_shutdown"
+version="1.0"
+displayName="Disposable server shutdown"
+displayTest="IGNORE_ALL_VERSION"
+""")
+        jar.writestr("pack.mcmeta", json.dumps({"pack": {"description": "Shutdown test", "pack_format": 48,
+                       "supported_formats": [34, 88], "min_format": [34, 0], "max_format": [88, 0]}}))
+
+
 def command(folder, game, side, loader, port):
     raw = WORK / "vanilla" / game
     info = json.loads((raw / "game.json").read_bytes())
     main = info["mainClass"]
     paths, jvm, replaced, extra = [], [], set(), []
     if loader and loader != "fabric":
-        install = WORK / "installed" / game
+        forge = loader.startswith("forge-")
+        pin = loader.removeprefix("forge-")
+        install = WORK / ("forge" if forge else "installed") / game
         libs = install / "libraries"
         if side == "server":
             shutil.copytree(libs, folder / "libraries", copy_function=os.link)
             args = "win_args.txt" if WINDOWS else "unix_args.txt"
-            return [f"@libraries/net/neoforged/neoforge/{loader}/{args}", "nogui"]
-        label = f"neoforge-{loader}"
-        meta = json.loads((install / f"versions/{label}/{label}.json").read_bytes())
-        if meta["inheritsFrom"] != game or meta["id"] != label:
-            raise ValueError("Wrong NeoForge installation")
-        paths = [str(libs / lib["downloads"]["artifact"]["path"]) for lib in meta["libraries"]]
-        replaced = {tuple(lib["name"].split(":")[:2]) for lib in meta["libraries"]}
+            if forge:
+                if pin in ("51.0.33", "59.0.5") and any((folder / "mods").glob("*.jar")):
+                    stop_probe(folder, game, pin, install)
+                coord = f"{game}-{pin}"
+                shim = f"forge-{coord}-shim.jar"
+                if (install / shim).is_file():
+                    shutil.copyfile(install / shim, folder / shim)
+                    if game == "1.20.3":
+                        return ["-jar", shim, "nogui"]
+                return [f"@libraries/net/minecraftforge/forge/{coord}/{args}", "nogui"]
+            return [f"@libraries/net/neoforged/neoforge/{pin}/{args}", "nogui"]
+        meta, paths, replaced = native_paths(install, game, pin, forge)
         main, extra = meta["mainClass"], meta["arguments"]["game"]
         jvm = [arg.replace("$"+"{library_directory}", str(libs)).replace("$"+"{classpath_separator}", os.pathsep)
                .replace("$"+"{version_name}", game + "-client") for arg in meta["arguments"]["jvm"]]
-        probe(folder, game, False, next(p for p in paths if Path(p).name.startswith(("mixin-", "sponge-mixin-"))))
+        if forge and game == "1.20.3":
+            jvm.append(f"-DlibraryDirectory={libs}")
+        probe(folder, game, False, next(p for p in paths if Path(p).name.startswith(("mixin-", "sponge-mixin-"))), forge)
     if loader == "fabric":
         meta = json.loads((WORK / f"fabric/{game}/{side}.json").read_bytes())
         if meta["loader"] != fabric(game)["loader_version"]:
@@ -104,7 +149,7 @@ maxFps:30
 renderDistance:2
 mipmapLevels:0
 """)
-    # Inherit Mojang's unconditional client stack setting on all three launch paths.
+    # Inherit Mojang's unconditional client stack setting on all launch paths.
     # The Windows HotSpot default can fault in native shader work on 26.3.
     shadow = "-XX:StackShadowPages="
     for arg in info["arguments"]["jvm"]:
@@ -202,6 +247,8 @@ def launch(folder, game, side, loader, port, jar, eula):
                 process.terminate()
             if process.wait(timeout=60) and (loader or side == "server"):
                 raise RuntimeError(f"Unclean exit from {folder}")
+            if (mods / "lst-shutdown.jar").exists() and b"LST_TEST_WATCHER_STOPPED" not in log.read_bytes():
+                raise RuntimeError(f"Missing server stopped event in {folder}")
             if loader and jar is not None and sha(staged) != sha(jar):
                 raise ValueError("Mod changed while running")
         finally:
@@ -240,6 +287,27 @@ def verify_server_save(folder):
         raise RuntimeError(f"Expected one jump, Stone Age and a recipe in {world}")
 
 
+def check_permission(server, log):
+    # Run through Brigadier as the actual online player. The console remains
+    # the feedback destination, so no client permission or probe is assumed.
+    identity = "LifetimeStatTracker identity: lstworld (lstworld)"
+    start = log.stat().st_size
+    send(server, f"execute as {NAME} run lstserver identity")
+    send(server, "list")
+    wait_for(server, log, "players online: " + NAME, 15, start)
+    denied = log.read_bytes()[start:].decode(errors="replace")
+    if identity in denied or not any(text in denied for text in (
+            "requires server operator access", "Unknown or incomplete command",
+            "Unknown command", "Incorrect argument for command", "permission")):
+        raise RuntimeError(f"Missing non-operator rejection in {log}")
+    start = log.stat().st_size
+    send(server, "op " + NAME)
+    send(server, f"execute as {NAME} run lstserver identity")
+    wait_for(server, log, identity, 15, start)
+    send(server, "deop " + NAME)
+    print("LST_OPERATOR_PASS", flush=True)
+
+
 def exercise(folder, game, jar, eula, loader="fabric", vanilla=False, restart=False, stock=False, server_only=False,
              reconnect=None):
     with socket.socket() as port_socket:
@@ -271,6 +339,8 @@ def exercise(folder, game, jar, eula, loader="fabric", vanilla=False, restart=Fa
                 if not vanilla:
                     wait_for(p, out, "Server world identity received: lstworld", 15)
                 time.sleep(3)
+                if not vanilla and not attempt and loader.startswith("forge-"):
+                    check_permission(server, log)
                 if not attempt:
                     send(server, f"advancement grant {NAME} only {ADV}")
                     send(server, f"give {NAME} minecraft:oak_log")
@@ -280,6 +350,8 @@ def exercise(folder, game, jar, eula, loader="fabric", vanilla=False, restart=Fa
                     wait_for(p, out, "Lifetime Stats", 10)
                 wait_for(p, out, "Requested stats (periodic)", 35)
                 time.sleep(2)
+                if vanilla and "Requested server world identity (" in out.read_text(errors="replace"):
+                    raise RuntimeError("Unexpected identity request on a stock connection")
                 key = check_data(folder, world)
                 print(game, "reconnect" if attempt else "jump", key, flush=True)
             wait_for(server, log, NAME + " left the game", 30, start)
@@ -292,11 +364,13 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("game")
     parser.add_argument("jar", type=Path)
-    parser.add_argument("--neo", help="Pinned installed NeoForge version")
+    native = parser.add_mutually_exclusive_group()
+    native.add_argument("--forge", help="Pinned installed Forge version")
+    native.add_argument("--neo", help="Pinned installed NeoForge version")
     parser.add_argument("--vanilla", action="store_true", help="Use an unmodified server")
     parser.add_argument("--restart", action="store_true")
     parser.add_argument("--stock", action="store_true", help="Also connect a vanilla client")
     parser.add_argument("--eula", type=Path, default=os.environ.get("LST_EULA"), required="LST_EULA" not in os.environ)
     args = parser.parse_args()
     exercise(Path(tempfile.mkdtemp(dir=WORK, prefix="check-")), args.game, args.jar, args.eula,
-             loader=args.neo or "fabric", vanilla=args.vanilla, restart=args.restart, stock=args.stock)
+             loader=f"forge-{args.forge}" if args.forge else args.neo or "fabric", vanilla=args.vanilla, restart=args.restart, stock=args.stock)

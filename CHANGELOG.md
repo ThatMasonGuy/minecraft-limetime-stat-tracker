@@ -4,6 +4,32 @@ All notable project changes will be documented here.
 
 ## Unreleased
 
+- Prepared 2.10.0 with two Forge jars and the [same player notes](gradle/release-notes/2.10.0.md)
+  across the seven files. The [full rehearsal](gradle/verification/2.10.0.md)
+  passed all 74 installed client and dedicated server pairs. Independently
+  compared the seven validated files to fourteen store plans. Both live
+  listings remain on 2.9.0.
+- Reused the shared gameplay, profile storage, backups, commands and
+  client mixins. Added a physical client boundary, optional Forge channels
+  for both identity formats and requests, and listeners for both event
+  bus generations. Shared the command suggestion policy with NeoForge
+  while retaining operator checks at execution.
+- Built the five older games through ForgeGradle and Renamer with an
+  SRG refmap, legacy name lookups and a compile-only 1.20.1 channel bridge.
+  The other 19 use an installed 1.21.1 classpath and Java 17 bytecode.
+  See [build decisions, exclusions and next patch commands](gradle/forge-porting.md).
+- Extended isolated installation, input, stock controls and gameplay
+  evidence to Forge. Tested operator denial, promotion, reconnects and a
+  Fabric to Forge profile switch. Only the test servers on 51.0.33 and
+  59.0.5 use the separate shutdown probe.
+- Distribute one candidate per selector. Verify all batch reports, pins,
+  namespaces, mixins, assets and log hashes before promotion. A pending
+  extension may overlap the enabled group until it replaces that group.
+  Reject duplicate live coverage and ambiguous CurseForge labels.
+- Extended both guarded store planners and mocked uploads to Forge.
+  Kept Fabric API specific to Fabric. Checked both listings read-only
+  and prepared [separate copy for review](gradle/modrinth-project-pages.md#proposed-2100-wording-for-review).
+
 - Added a separate [manual listing workflow](.github/workflows/sync-store-pages.yml)
   for either or both stores. It defaults to read-only checks and restricts
   writes to a fresh manual dispatch on the current main commit.

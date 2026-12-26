@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       smoke_profiles:
-        description: Comma-separated Fabric or neoforge- profile selectors (empty runs all)
+        description: Comma-separated selectors, forge for all Forge profiles or empty for every loader
         type: string
         default: ''
       smoke_game_versions:
@@ -21,19 +21,44 @@ jobs:
   plan:
     runs-on: ubuntu-24.04
     outputs:
+      builds: ${{ steps.plan.outputs.builds }}
       checks: ${{ steps.plan.outputs.checks }}
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
       - uses: gradle/actions/wrapper-validation@v4
+      - run: python3 -B -m unittest discover -s scripts
       - id: plan
         env:
           PROFILES: ${{ inputs.smoke_profiles }}
           GAMES: ${{ inputs.smoke_game_versions }}
-        run: echo "checks=$(python3 -B scripts/build.py --checks)" >> "$GITHUB_OUTPUT"
-  smoke:
+          SIDE: ${{ inputs.smoke_install_sets }}
+        run: python3 -B scripts/build.py --checks >> "$GITHUB_OUTPUT"
+  build:
     needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.builds) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - run: python3 -B scripts/build.py "$PROFILE"
+        env:
+          PROFILE: ${{ matrix.profile }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: candidate-${{ matrix.profile }}
+          path: ${{ matrix.folder }}/*.jar
+          if-no-files-found: error
+          overwrite: true
+  smoke:
+    needs: [plan, build]
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     strategy:
@@ -43,6 +68,7 @@ jobs:
     env:
       PROFILE: ${{ matrix.profile }}
       GAMES: ${{ matrix.games }}
+      BATCH: ${{ matrix.batch }}
       SIDE: ${{ inputs.smoke_install_sets }}
     steps:
       - uses: actions/checkout@v4
@@ -51,10 +77,14 @@ jobs:
       - uses: ./.github/actions/setup
         with:
           display: 'true'
-      - run: python3 -B scripts/build.py "$PROFILE"
+      - uses: actions/download-artifact@v4
+        with:
+          name: candidate-${{ matrix.profile }}
+          path: ${{ matrix.folder }}
       - name: Run selected checks
         run: |
           flags=()
+          if [[ -n "$BATCH" ]]; then flags+=(--batch "$BATCH"); fi
           if [[ "$SIDE" != both ]]; then flags+=(--side "$SIDE"); fi
           if [[ -n "$GAMES" ]]; then
             read -ra games <<< "$GAMES"
@@ -64,11 +94,17 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: candidate-${{ matrix.profile }}
+          name: logs-${{ matrix.profile }}-${{ matrix.batch || 'focused' }}
+          path: build/smoke-logs/${{ matrix.profile }}/
+          if-no-files-found: warn
+          overwrite: true
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: diagnostics-${{ matrix.profile }}-${{ matrix.batch || 'focused' }}
           path: |
-            build/smoke-logs/
-            build/release/
-            modules/neoforge/build/*/libs/*.jar
             build/matrix/installed/*/*.log
-          if-no-files-found: error
+            build/matrix/forge/*/*.log
+            build/matrix/matrix-*/*/*/crash-reports/*.txt
+          if-no-files-found: ignore
           overwrite: true

@@ -16,7 +16,11 @@ public final class ServerPathCompat {
             try {
                 method = MinecraftServer.class.getMethod("getServerDirectory");
             } catch (NoSuchMethodException intermediary) {
-                method = MinecraftServer.class.getMethod("method_3831");
+                try {
+                    method = MinecraftServer.class.getMethod("method_3831");
+                } catch (NoSuchMethodException srg) {
+                    method = MinecraftServer.class.getMethod("m_6237_");
+                }
             }
             Object directory = method.invoke(server);
             Path fileName = fileName(directory);
@@ -37,7 +41,11 @@ public final class ServerPathCompat {
             try {
                 storage = MinecraftServer.class.getDeclaredField("storageSource");
             } catch (NoSuchFieldException intermediary) {
-                storage = MinecraftServer.class.getDeclaredField("field_23784");
+                try {
+                    storage = MinecraftServer.class.getDeclaredField("field_23784");
+                } catch (NoSuchFieldException srg) {
+                    storage = MinecraftServer.class.getDeclaredField("f_129744_");
+                }
             }
             storage.setAccessible(true);
             Object source = storage.get(server);
@@ -45,7 +53,11 @@ public final class ServerPathCompat {
             try {
                 method = source.getClass().getMethod("getLevelId");
             } catch (NoSuchMethodException intermediary) {
-                method = source.getClass().getMethod("method_27005");
+                try {
+                    method = source.getClass().getMethod("method_27005");
+                } catch (NoSuchMethodException srg) {
+                    method = source.getClass().getMethod("m_78277_");
+                }
             }
             return (String) method.invoke(source);
         } catch (ReflectiveOperationException ignored) {

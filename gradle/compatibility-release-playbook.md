@@ -1,7 +1,7 @@
 # Adding a Minecraft patch
 
 Start with [the current support table](../COMPATIBILITY.md), the latest
-checkpoint in [TODO](../TODO.md) and the [porting record](neoforge-porting.md).
+checkpoint in [TODO](../TODO.md) and the [NeoForge](neoforge-porting.md) and [Forge](forge-porting.md) guides.
 Check the current branch, default remote branch, uncommitted files and
 recent CI before changing support. Keep existing enabled selectors intact
 while experimenting.
@@ -11,10 +11,11 @@ while experimenting.
    JSON for the game ID and runtime JDK. Verify
    [Fabric Loader](https://meta.fabricmc.net/v2/versions/loader),
    [Fabric API](https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/maven-metadata.xml),
-   [NeoForge](https://maven.neoforged.net/releases/net/neoforged/neoforge/maven-metadata.xml)
+   [NeoForge](https://maven.neoforged.net/releases/net/neoforged/neoforge/maven-metadata.xml),
+   [Forge](https://maven.minecraftforge.net/net/minecraftforge/forge/maven-metadata.xml)
    and both store labels. Record a beta-only loader explicitly. Do not
    infer matches from similar filenames. If a dependency is unavailable,
-   leave that loader pending and keep the other loader independent.
+   leave that loader pending and keep the other loaders independent.
 2. Add the exact game's `gradle/version-profiles/<game>.properties`. Keep
    the nearest working group anchor, class target, Loom mode and source
    overlay. A game runtime can require a newer Java than the compiled mod.
@@ -22,7 +23,9 @@ while experimenting.
    append the game to `modrinth_game_versions` and use exact predicates.
    Add the group to the candidate list and pending records to smoke-tests.json.
    For NeoForge copy the closest range in `modules/neoforge/profiles.json`,
-   set `release` false and extend `runtimes`.
+   set `release` false and extend `runtimes`. For Forge use the same
+   approach in `modules/forge/profiles.json` and verify `pack` against
+   game data. See [exact local and hosted commands](forge-porting.md#add-the-next-stable-game).
 3. Use `python -B scripts/build.py <selector>` then
    `python -B scripts/matrix.py <selector> --games <game>`. Run
    `--side client` against a stock server and repeat the vanilla connection
@@ -40,8 +43,8 @@ while experimenting.
    a complete pass. Remove overlapping active selectors. Record the pass
    date, exact games, method and SHA-512 in smoke-tests.json. Refresh
    COMPATIBILITY.md, README, TODO, CHANGELOG and the player notes as needed.
-6. Run the supported Fabric build, both enabled NeoForge builds and offline
-   tests. Commit a focused checkpoint. Push and inspect CI. Open a draft PR
+6. Run the supported Fabric build, the enabled NeoForge and Forge builds
+   and offline tests. Commit a focused checkpoint. Push and inspect CI. Open a draft PR
    and run the manual [store rehearsal](modrinth-publishing.md). Confirm the
    two downloaded plans reference identical tested hashes. For a patch
    affecting just one loader or range, explicitly select those profiles.

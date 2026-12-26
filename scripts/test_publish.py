@@ -17,13 +17,14 @@ from runtime import fabric
 CONFIG = publish.properties("gradle.properties")
 FAB = CONFIG["supported_minecraft_version_profiles"].split(",")[0]
 NEO = "neoforge-1.20.2-1.20.4"
+FORGE = "forge-1.20-1.20.4"
 GAMES = ["1.20.2", "1.20.3", "1.20.4"]
-IDS = {name: i + 1 for i, name in enumerate([*GAMES, "Fabric", "NeoForge", "Client", "Server"])}
+IDS = {name: i + 1 for i, name in enumerate([*GAMES, "Fabric", "NeoForge", "Forge", "Client", "Server"])}
 HASH = hashlib.sha512(b"jar").hexdigest()
 
 
 def sample(loader):
-    return {"loader": loader, "profile_id": FAB if loader == "fabric" else NEO,
+    return {"loader": loader, "profile_id": {"fabric": FAB, "neoforge": NEO, "forge": FORGE}[loader],
             "modrinth_game_versions": ",".join(GAMES)}
 
 
@@ -71,7 +72,7 @@ class ReleaseTests(unittest.TestCase):
                 data = publish.plan(CONFIG, profile, Path("build"), "release", "listed")[0]["metadata"]
                 self.assertLessEqual(len(data["name"]), 64)
                 self.assertLessEqual(len(data["version_number"]), 32)
-                self.assertIn(pid.removeprefix("neoforge-"), data["name"])
+                self.assertIn(pid.removeprefix(profile["loader"] + "-"), data["name"])
                 self.assertIn(publish.LOADERS[profile["loader"]], data["name"])
 
     def test_modrinth_title_and_number_boundaries(self):
@@ -102,11 +103,33 @@ class ReleaseTests(unittest.TestCase):
                 publish.main()
         catalogs.assert_not_called()
 
+    def test_forge_requires_promotion_and_preserves_gaps(self):
+        groups = publish.forge.groups()
+        pending = {k: dict(v, release=False) for k, v in groups.items()}
+        with patch("publish.forge.groups", return_value=pending):
+            for key in ("forge", FORGE, "forge-unknown"):
+                with self.assertRaises(ValueError):
+                    publish.profiles(CONFIG, key)
+        enabled = {k: dict(v, release=True) for k, v in groups.items()}
+        with patch("publish.forge.groups", return_value=enabled):
+            selected = publish.profiles(CONFIG, "forge")
+            self.assertEqual(list(selected), ["forge-" + k for k in groups])
+            for key, group in selected.items():
+                with patch("publish.artifact", return_value=("tracker.jar", HASH, b"jar")):
+                    plan, _ = publish.plan(CONFIG, group, Path("build"), "release", "listed")
+                data = plan["metadata"]
+                self.assertEqual(data["loaders"], ["forge"])
+                self.assertEqual(data["version_number"], CONFIG["mod_version"] + "+forge-mc" + group["range"])
+                self.assertEqual(data["game_versions"], list(group["runtimes"]))
+                self.assertTrue({"1.20.5", "1.21.2"}.isdisjoint(data["game_versions"]))
+                self.assertEqual(data["dependencies"], [])
+                self.assertNotIn("forge-", data["name"])
+
     def test_catalog(self):
         items = [dict(name=k, id=str(v), gameVersionTypeID=40) for k, v in IDS.items()]
         items.append(dict(name=GAMES[0], id=234, gameVersionTypeID=615))
         self.assertEqual(publish.curseforge_ids(items, GAMES, publish.LOADERS), IDS)
-        for invalid in [items[1:], items + [items[0]]]:
+        for invalid in [items[1:], items + [items[0]], [dict(items[0], id=items[1]["id"]), *items[1:]]]:
             with self.assertRaises(ValueError):
                 publish.curseforge_ids(invalid, GAMES, publish.LOADERS)
 
@@ -170,11 +193,11 @@ class ReleaseTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp, contextlib.chdir(temp):
             publish.deliver(CONFIG, jars, ["modrinth", "curseforge"], IDS, False)
             outputs = list(Path("release-report").glob("*.json"))
-            self.assertEqual(len(outputs), 4)
+            self.assertEqual(len(outputs), 2 * len(publish.LOADERS))
             for file in outputs:
                 data = json.loads(file.read_bytes())
                 self.assertEqual(data["sha512"], HASH)
-                self.assertIn(data["file"], ["neoforge.jar", "fabric.jar"])
+                self.assertIn(data["file"], ["neoforge.jar", "fabric.jar", "forge.jar"])
                 if file.name.startswith("curseforge"):
                     self.assertEqual(data["game_labels"], {game: IDS[game] for game in GAMES})
                     self.assertEqual(data["path"], "/api/projects/1866989/upload-file")
@@ -199,6 +222,9 @@ class ReleaseTests(unittest.TestCase):
     @patch("publish.token", return_value="offline")
     @patch.dict(os.environ, GITHUB_STEP_SUMMARY="")
     def test_full_two_store_delivery_offline(self, token, request):
+        # Include native candidates only in this mocked publishing simulation.
+        groups = {k: dict(v, release=True) for k, v in publish.forge.groups().items()}
+        self.enterContext(patch("publish.forge.groups", return_value=groups))
         jars = []
         labels = {"Client", "Server", *publish.LOADERS.values()}
         for pid, profile in publish.profiles(CONFIG, "").items():

@@ -11,15 +11,14 @@ public final class RegistryKeyCompat {
     private RegistryKeyCompat() {}
 
     private static Method lookup() {
-        try {
+        for (String name : new String[]{"getKey", "method_10221", "m_7981_"}) {
             try {
-                return Registry.class.getMethod("getKey", Object.class);
-            } catch (NoSuchMethodException intermediary) {
-                return Registry.class.getMethod("method_10221", Object.class);
+                return Registry.class.getMethod(name, Object.class);
+            } catch (NoSuchMethodException otherNamespace) {
+                // Official, Fabric intermediary and legacy Forge SRG.
             }
-        } catch (ReflectiveOperationException e) {
-            throw new IllegalStateException("Unsupported registry lookup", e);
         }
+        throw new IllegalStateException("Unsupported registry lookup");
     }
 
     public static String keyString(Object registry, Object value, String fallback) {

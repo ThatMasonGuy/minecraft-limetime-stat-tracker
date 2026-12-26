@@ -9,6 +9,7 @@ import tempfile
 import time
 import traceback
 
+import forge
 from gameplay import exercise, sha
 from runtime import ROOT, WORK, fabric, prepare, properties
 
@@ -18,16 +19,19 @@ def profile(selector, release=False):
     name = config["archives_base_name"]
     version = config["mod_version"]
     output = ROOT / "build/release" / selector
-    if selector.startswith("neoforge-"):
-        label = selector.removeprefix("neoforge-")
-        module = ROOT / "modules/neoforge"
-        data = json.loads((module / "profiles.json").read_bytes())[label]
+    if selector.startswith(("neoforge-", "forge-")):
+        loader, _, label = selector.partition("-")
+        module = ROOT / "modules" / loader
+        groups = forge.groups() if loader == "forge" else json.loads((module / "profiles.json").read_bytes())
+        if label not in groups:
+            raise ValueError(f"Unknown {loader} profile {label}")
+        data = groups[label]
         if release and data.get("release") is not True:
             raise ValueError(f"Candidate {label} cannot be released")
         if not release:
-            output = module / "build" / label / "libs"
+            output = module / "build" / label / ("candidates" if loader == "forge" else "libs")
             version += "-candidate"
-        return "neoforge", data["runtimes"], output / f"{name}-neoforge-mc{label}-{version}.jar"
+        return loader, data["runtimes"], output / f"{name}-{loader}-mc{label}-{version}.jar"
     supported = config["supported_minecraft_version_profiles"].split(",")
     if not release:
         supported += config["candidate_minecraft_version_profiles"].split(",")
@@ -36,6 +40,10 @@ def profile(selector, release=False):
     data = fabric(selector)
     games = data["modrinth_game_versions"].split(",")
     return "fabric", {game: fabric(game)["loader_version"] for game in games}, output / f"{name}-fabric-mc{selector}-{version}.jar"
+
+
+def runtime_pin(loader, pin):
+    return {"fabric": "fabric", "forge": f"forge-{pin}", "neoforge": pin}[loader]
 
 
 def batches(games, size=4):
@@ -50,7 +58,7 @@ def main():
     parser.add_argument("--installed", action="store_true", help="Reuse already prepared local game files")
     parser.add_argument("--side", choices=["client", "server"])
     parser.add_argument("--games", nargs="+")
-    parser.add_argument("--batch", type=int, help="Zero-based release worker. All batches required before upload.")
+    parser.add_argument("--batch", type=int, help="Zero-based worker. Every batch is required for full evidence.")
     parser.add_argument("--jobs", type=int, default=1)
     parser.add_argument("--eula", type=Path, default=os.environ.get("LST_EULA"), required="LST_EULA" not in os.environ)
     args = parser.parse_args()
@@ -62,14 +70,14 @@ def main():
     if args.release and (args.games or args.installed or args.side):
         parser.error("Release checks require a verified installation and all games")
     if args.batch is not None:
-        if not args.release or args.batch not in range(len(batches(pins))):
-            parser.error("Invalid release batch")
+        if args.games or args.installed or args.side or args.batch not in range(len(batches(pins))):
+            parser.error("Batches require an unfiltered verified installation")
         games = batches(pins)[args.batch]
     digest = sha(jar)
     evidence = ROOT / "build/smoke-logs" / selector
     evidence.mkdir(parents=True, exist_ok=True)
     report = evidence / ("report.json" if args.batch is None else f"report-{args.batch}.json")
-    if args.side or args.games:
+    if args.side or args.games or args.installed:
         evidence = evidence / "focused"
         evidence.mkdir(exist_ok=True)
     else:
@@ -85,7 +93,7 @@ def main():
         if loader == "fabric":
             result["api"] = fabric(game)["fabric_api_version"]
         try:
-            exercise(folder, game, jar, args.eula, "fabric" if loader == "fabric" else pins[game],
+            exercise(folder, game, jar, args.eula, runtime_pin(loader, pins[game]),
                      vanilla=args.side == "client", server_only=args.side == "server")
             if sha(jar) != digest:
                 raise ValueError("Jar changed during smoke")
@@ -116,7 +124,7 @@ def main():
     (run / "report.json").write_text(json.dumps(payload, indent=2) + "\n")
     if sha(jar) != digest or not all(row["passed"] for row in results):
         raise SystemExit(1)
-    if not args.games and not args.side:
+    if not args.games and not args.side and not args.installed:
         shutil.copyfile(run / "report.json", report)
 
 

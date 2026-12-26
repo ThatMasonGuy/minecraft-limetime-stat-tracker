@@ -45,7 +45,8 @@ def download(url):
         raise ValueError(url)
     for attempt in range(4):
         try:
-            with urllib.request.urlopen(url, timeout=90) as response:
+            request = urllib.request.Request(url, headers={"User-Agent": "LifetimeStatTracker (github.com/ThatMasonGuy/minecraft-limetime-stat-tracker)"})
+            with urllib.request.urlopen(request, timeout=90) as response:
                 return response.read()
         except OSError:
             if attempt == 3:
@@ -91,21 +92,59 @@ def prepare_fabric(game):
     maven(f"net.fabricmc.fabric-api:fabric-api:{api}")
 
 
-def install(mc, nf):
-    directory = WORK / "installed" / mc
+def forge_id(game, pin):
+    separator = "" if game == "1.20.3" else "-"
+    return f"{game}-forge{separator}{pin}"
+
+
+def native_paths(base, game, pin, forge):
+    label = forge_id(game, pin) if forge else f"neoforge-{pin}"
+    meta = json.loads((base / f"versions/{label}/{label}.json").read_bytes())
+    if (meta["inheritsFrom"], meta["id"]) != (game, label):
+        raise ValueError(f"Wrong native installation for {label}")
+    libs = base / "libraries"
+    paths = [str(libs / lib["downloads"]["artifact"]["path"]) for lib in meta["libraries"]]
+    replaced = {tuple(lib["name"].split(":")[:2]) for lib in meta["libraries"]}
+    return meta, paths, replaced
+
+
+def install(mc, nf, entry=None, compile_only=False):
+    forge = entry is not None
+    directory = WORK / ("forge" if forge else "installed") / mc
     directory.mkdir(parents=True, exist_ok=True)
-    url = f"https://maven.neoforged.net/releases/net/neoforged/neoforge/{nf}/neoforge-{nf}-installer.jar"
-    digest = download(url + ".sha256").decode().strip()
-    fetch(directory / "installer.jar", url, digest, "sha256")
+    if forge:
+        coord = f"{mc}-{nf}"
+        label = forge_id(mc, nf)
+        artifact = f"net/minecraftforge/forge/{coord}"
+        url = f"https://maven.minecraftforge.net/{artifact}/forge-{coord}-installer.jar"
+        algorithm = "sha1"
+        meta = directory / f"versions/{mc}/{mc}.json"
+        info = json.loads(fetch(meta, entry["url"], entry["sha1"]).read_bytes())
+        if info["id"] != mc or info["type"] != "release":
+            raise ValueError(f"Wrong game for {label}")
+        client = info["downloads"]["client"]
+        fetch(meta.with_suffix(".jar"), client["url"], client["sha1"],
+              cache=WORK / "vanilla" / mc / f"{mc}-client.jar")
+    else:
+        label = f"neoforge-{nf}"
+        artifact = f"net/neoforged/neoforge/{nf}"
+        url = f"https://maven.neoforged.net/releases/{artifact}/{label}-installer.jar"
+        algorithm = "sha256"
+    digest = download(url + "." + algorithm).decode().split()[0]
+    fetch(directory / "installer.jar", url, digest, algorithm)
     # Redirect the installer's launcher profile update to an isolated throwaway profile.
     profiles = directory / "launcher_profiles.json"
     if not profiles.exists():
         profiles.write_text('{"profiles":{}}')
     args = "win_args.txt" if WINDOWS else "unix_args.txt"
     outputs = {
-        "Server": directory / f"libraries/net/neoforged/neoforge/{nf}/{args}",
-        "Client": directory / f"versions/neoforge-{nf}/neoforge-{nf}.json",
+        "Server": directory / f"libraries/{artifact}/{args}",
+        "Client": directory / f"versions/{label}/{label}.json",
     }
+    if forge and mc == "1.20.3":
+        outputs["Server"] = directory / f"forge-{coord}-shim.jar"
+    if compile_only:
+        del outputs["Server"]
     for side, target in outputs.items():
         log = directory / (side + ".log")
         if target.exists() and log.exists() and "successfully" in log.read_bytes()[-500:].decode(errors="replace").lower():
@@ -116,18 +155,15 @@ def install(mc, nf):
                            stdout=out, stderr=subprocess.STDOUT, timeout=600, check=True)
         if not target.exists():
             raise RuntimeError(f"Missing {target}. Check {log}")
-    print(f"Installed {mc} with NeoForge {nf}", flush=True)
+    print(f"Installed {mc} with {label}", flush=True)
 
 
-def prepare(games, loader="fabric", jobs=2):
+def prepare(games, loader="fabric", jobs=2, compile_only=False):
     manifest = json.loads(download("https://piston-meta.mojang.com/mc/game/version_manifest_v2.json"))
     catalog = {entry["id"]: entry for entry in manifest["versions"] if entry["type"] == "release"}
     missing = set(games) - catalog.keys()
     if missing:
         raise ValueError(f"Expected stable Minecraft releases, unknown or unstable games {sorted(missing)}")
-    if loader == "neoforge":
-        with ThreadPoolExecutor(max_workers=jobs) as pool:
-            list(pool.map(lambda pair: install(*pair), games.items()))
     checked = set()
     for game in games:
         major = fabric(game)["java_version"]
@@ -138,6 +174,11 @@ def prepare(games, loader="fabric", jobs=2):
         if f"java.specification.version = {major}" not in settings:
             raise ValueError(f"Set JAVA_HOME_{major}_X64 to JDK {major} for {game}")
         checked.add(major)
+    if loader in ("forge", "neoforge"):
+        def provision(game):
+            install(game, games[game], catalog[game] if loader == "forge" else None, compile_only)
+        with ThreadPoolExecutor(max_workers=jobs) as pool:
+            list(pool.map(provision, games))
     downloads = {}
     for game in games:
         if loader == "fabric":
@@ -147,17 +188,18 @@ def prepare(games, loader="fabric", jobs=2):
         data = json.loads(fetch(version / "game.json", entry["url"], entry["sha1"]).read_bytes())
         if data["id"] != game or str(data["javaVersion"]["majorVersion"]) != fabric(game)["java_version"]:
             raise ValueError(f"Wrong game or JDK for {game}")
-        for side in ["client", "server"]:
+        for side in (["client"] if compile_only else ["client", "server"]):
             item = data["downloads"][side]
             downloads[version / f"{game}-{side}.jar"] = (item["url"], item["sha1"], LOOM / game / f"minecraft-{side}.jar")
-        index = data["assetIndex"]
-        key = f"assets/indexes/{index['id']}.json"
-        assets = json.loads(fetch(WORK / key, index["url"], index["sha1"], cache=LOOM / key).read_bytes())
-        for obj in assets["objects"].values():
-            digest = obj["hash"]
-            suffix = digest[:2] + "/" + digest
-            key = "assets/objects/" + suffix
-            downloads[WORK / key] = ("https://resources.download.minecraft.net/" + suffix, digest, LOOM / key)
+        if not compile_only:
+            index = data["assetIndex"]
+            key = f"assets/indexes/{index['id']}.json"
+            assets = json.loads(fetch(WORK / key, index["url"], index["sha1"], cache=LOOM / key).read_bytes())
+            for obj in assets["objects"].values():
+                digest = obj["hash"]
+                suffix = digest[:2] + "/" + digest
+                key = "assets/objects/" + suffix
+                downloads[WORK / key] = ("https://resources.download.minecraft.net/" + suffix, digest, LOOM / key)
         for lib in data["libraries"]:
             if wanted(lib):
                 item = lib["downloads"]["artifact"]

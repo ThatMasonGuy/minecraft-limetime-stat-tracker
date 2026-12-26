@@ -5,9 +5,26 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 
 import java.lang.reflect.Method;
+import java.util.function.Predicate;
 
 public final class OperatorAccess {
     private OperatorAccess() {}
+
+    @SuppressWarnings("unchecked")
+    public static Predicate<CommandSourceStack> commandVisibility() {
+        try {
+            // CommandBox (26.4+) rejects arbitrary predicates when building the
+            // suggestion tree. The shared executor checks the actual player
+            // against the op list even when the command is visible to everyone.
+            Class.forName("net.minecraft.commands.CommandBox");
+            return (Predicate<CommandSourceStack>) Class.forName("net.minecraft.server.permissions.PermissionProviderCheck")
+                    .getField("ALWAYS_PASS").get(null);
+        } catch (ClassNotFoundException oldCommandTree) {
+            return OperatorAccess::canRunIdentityCommand;
+        } catch (ReflectiveOperationException failure) {
+            throw new IllegalStateException("Unsupported command suggestions", failure);
+        }
+    }
 
     public static boolean canRunIdentityCommand(CommandSourceStack source) {
         return source.getPlayer() == null || isOp(source.getServer(), source.getPlayer());
@@ -39,7 +56,8 @@ public final class OperatorAccess {
 
     private static Method findIsOp(Class<?> playerListClass, Class<?> identityClass) {
         for (Method method : playerListClass.getMethods()) {
-            if ((method.getName().equals("isOp") || method.getName().equals("method_14569"))
+            if ((method.getName().equals("isOp") || method.getName().equals("method_14569")
+                    || method.getName().equals("m_11303_"))
                     && method.getParameterCount() == 1
                     && method.getParameterTypes()[0].isAssignableFrom(identityClass)) {
                 return method;

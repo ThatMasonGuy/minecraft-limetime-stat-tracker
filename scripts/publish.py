@@ -10,11 +10,12 @@ import secrets
 import subprocess
 from pathlib import Path
 
+import forge
 from evidence import artifact
 from matrix import batches
 from runtime import properties
 
-LOADERS = {"fabric": "Fabric", "neoforge": "NeoForge"}
+LOADERS = {"fabric": "Fabric", "neoforge": "NeoForge", "forge": "Forge"}
 
 
 def profiles(config, selected):
@@ -28,14 +29,16 @@ def profiles(config, selected):
                 or len(set(games)) != len(games) or name in config["candidate_minecraft_version_profiles"].split(",")):
             raise ValueError(f"Invalid Fabric profile {name}")
         supported[name] = dict(profile, loader="fabric")
-    for label, profile in json.loads(Path("modules/neoforge/profiles.json").read_bytes()).items():
-        if profile.get("release") is not True:
-            continue
-        key = f"neoforge-{label}"
-        if key in supported or profile["anchor"] not in profile["runtimes"]:
-            raise ValueError(f"Invalid NeoForge profile {key}")
-        supported[key] = dict(profile, loader="neoforge", profile_id=key, range=label,
-                              modrinth_game_versions=",".join(profile["runtimes"]))
+    native = {"neoforge": json.loads(Path("modules/neoforge/profiles.json").read_bytes()), "forge": forge.groups()}
+    for loader, groups in native.items():
+        for label, profile in groups.items():
+            if profile.get("release") is not True:
+                continue
+            key = f"{loader}-{label}"
+            if key in supported or profile["anchor"] not in profile["runtimes"]:
+                raise ValueError(f"Invalid {LOADERS[loader]} profile {key}")
+            supported[key] = dict(profile, loader=loader, profile_id=key, range=label,
+                                  modrinth_game_versions=",".join(profile["runtimes"]))
     for pid, profile in supported.items():
         games = profile["modrinth_game_versions"].split(",")
         if any(not re.fullmatch(r"[0-9]+(?:\.[0-9]+){1,2}", game) for game in games):
@@ -96,6 +99,8 @@ def curseforge_ids(catalog, versions, loaders=("fabric",)):
         if name in found:
             raise ValueError(f"Ambiguous CurseForge label {name}")
         found[name] = int(item["id"])
+    if len(set(found.values())) != len(found) or any(value <= 0 for value in found.values()):
+        raise ValueError("Duplicate or invalid CurseForge ID")
     missing = labels - found.keys()
     if missing:
         raise ValueError(f"Missing CurseForge labels {sorted(missing)}")
@@ -108,7 +113,7 @@ def curseforge_metadata(data, ids, fabric_api_id, profile):
     if not games:
         raise ValueError("No CurseForge game IDs available")
     labels = [*games, LOADERS[loader], "Client", "Server"]
-    display = LOADERS[loader] + " " + profile.removeprefix("neoforge-")
+    display = LOADERS[loader] + " " + profile.removeprefix(loader + "-")
     metadata = {
         "displayName": f"Lifetime Stat Tracker {data['version_number'].split('+')[0]} ({display})",
         "gameVersions": [ids[name] for name in labels],
@@ -143,8 +148,8 @@ def release_notes(config, loader="fabric"):
     version = config["mod_version"]
     path = Path(f"gradle/release-notes/{version}.md")
     # A newly added loader can have different install instructions from an already shipped file.
-    override = path.parent / "neoforge" / path.name
-    if loader == "neoforge" and override.is_file():
+    override = path.parent / loader / path.name
+    if loader in ("neoforge", "forge") and override.is_file():
         path = override
     notes = path.read_text(encoding="utf-8").strip()
     if not notes:
@@ -155,7 +160,7 @@ def release_notes(config, loader="fabric"):
 def version_fields(version, profile):
     # Modrinth v2 validates version_number and version_title independently.
     loader = profile["loader"]
-    label = profile["profile_id"].removeprefix("neoforge-")
+    label = profile["profile_id"].removeprefix(loader + "-")
     number = f"{version}+{loader}-mc{label}"
     if len(number) > 32:
         raise ValueError(f"Modrinth version number exceeds 32 characters: {number}")
@@ -330,8 +335,8 @@ def main():
         for profile in selection.values():
             version_fields(config["mod_version"], profile)
         release_notes(config)
-        if any(p["loader"] == "neoforge" for p in selection.values()):
-            release_notes(config, "neoforge")
+        for loader in {p["loader"] for p in selection.values()} - {"fabric"}:
+            release_notes(config, loader)
         preflight(selection, stores)
         return
     if args.command == "plan":

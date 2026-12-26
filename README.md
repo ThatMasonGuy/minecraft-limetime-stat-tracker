@@ -1,6 +1,6 @@
 # Lifetime Stat Tracker
 
-A Minecraft Java Edition mod for Fabric and NeoForge that tracks lifetime stats across worlds, servers, Realms, and deleted saves.
+A Minecraft Java Edition mod for Fabric, NeoForge and Forge that tracks lifetime stats across worlds, servers, Realms, and deleted saves.
 
 Lifetime Stat Tracker keeps cumulative totals in
 a shared per-user Tempest Studios data folder, separated by player profile, so
@@ -12,7 +12,8 @@ singleplayer worlds from different game directories still stay distinct.
 - **Lifetime Stat Tracker:** [Modrinth](https://modrinth.com/mod/lifetime-stat-tracker/versions) · [CurseForge](https://www.curseforge.com/minecraft/mc-mods/lifetime-stat-tracker/files)
 
 Choose the file for your exact game version and loader on the store.
-Version **2.9.0** adds NeoForge and Minecraft 26.4.1 support.
+The published **2.9.0** files support Fabric and NeoForge. This branch
+adds Forge for **2.10.0**, which is still in review.
 
 ## Features
 
@@ -26,21 +27,22 @@ Version **2.9.0** adds NeoForge and Minecraft 26.4.1 support.
 
 ## Supported Environment
 
-| Minecraft Java Edition | Loader choices for 2.9.0 | Runtime Java |
+| Minecraft Java Edition | Loader choices for 2.10.0 | Runtime Java |
 | --- | --- | --- |
-| 1.20 and 1.20.1 | Fabric | 17 |
-| 1.20.2 through 1.20.4 | Fabric or NeoForge | 17 |
-| 1.20.5 through 1.21.11 | Fabric or NeoForge | 21 |
-| 26.1 through 26.4.1 | Fabric or NeoForge | 25 |
+| 1.20 and 1.20.1 | Fabric or Forge | 17 |
+| 1.20.2 through 1.20.4 | Fabric, NeoForge or Forge | 17 |
+| 1.20.5 and 1.21.2 | Fabric or NeoForge | 21 |
+| 1.20.6 through 1.21.1 and 1.21.3 through 1.21.11 | Fabric, NeoForge or Forge | 21 |
+| 26.1 through 26.4.1 | Fabric, NeoForge or Forge | 25 |
 
-2.9.0 supports stable Minecraft releases only. Some games require a beta
-NeoForge loader. See [exact versions and dependency pins](COMPATIBILITY.md).
-Use Java 25 on 26.x even when your NeoForge file also works on 1.21.
+Use stable Minecraft releases only. Some games require a beta NeoForge
+loader. Check [exact games and tested loader versions](COMPATIBILITY.md).
+Use Java 25 on 26.x even if your file also works on 1.21.
 
 ## Installation
 
-1. Set up Fabric Loader or NeoForge for your game version.
-2. On Fabric, install the matching Fabric API. NeoForge requires no additional mod.
+1. Set up Fabric Loader, NeoForge or Forge for your game version.
+2. On Fabric, install the matching Fabric API. NeoForge and Forge need no extra library mod.
 3. Put one matching Lifetime Stat Tracker jar in your client's `mods` folder.
    Remove the old jar when upgrading or changing loaders.
 4. Launch Minecraft and run `/lst` after joining a world.
@@ -48,7 +50,7 @@ Use Java 25 on 26.x even when your NeoForge file also works on 1.21.
    the matching server loader's jar and its dependencies. An unmodified server
    still works. The tracker is optional for other players.
 
-Both loaders use the same profile data. Keep your existing JSON files and
+All three loaders use the same profile data. Keep your existing JSON files and
 backups. Some older Fabric builds recorded several counters under a single
 unknown key. The fix separates new updates. The original counters cannot
 be recovered from that combined value.
@@ -175,7 +177,7 @@ Client-only install works for:
 - Unmodded multiplayer servers
 - Realms
 
-Installing the matching mod on a Fabric or NeoForge server improves tracking.
+Installing the matching mod on a Fabric, NeoForge or Forge server improves tracking.
 
 - The server sends a world identity on join.
 - The server resends identity shortly after join.
@@ -243,6 +245,8 @@ and offline checks together.
 .\gradlew.bat buildAllVersions --no-daemon --console=plain
 python -B scripts/build.py neoforge-1.20.2-1.20.4 --release
 python -B scripts/build.py neoforge-1.20.5-26.4.1 --release
+python -B scripts/build.py forge-1.20-1.20.4 --release
+python -B scripts/build.py forge-1.20.6-26.4.1 --release
 python -B -m unittest discover -s scripts
 ```
 
@@ -253,9 +257,9 @@ their profile selectors. These commands build local files only.
 
 - [Contributor workflow](AGENTS.md), [current checkpoint](TODO.md) and [engineering history](CHANGELOG.md)
 - [Compatibility table](COMPATIBILITY.md) and [profile reference](gradle/version-profiles/README.md)
-- [Porting decisions](gradle/neoforge-porting.md) and [installed gameplay tests](gradle/smoke-tests.md)
+- [Forge](gradle/forge-porting.md), [NeoForge](gradle/neoforge-porting.md) and [installed gameplay tests](gradle/smoke-tests.md)
 - [Adding a patch](gradle/compatibility-release-playbook.md) and [store workflow](gradle/modrinth-publishing.md)
-- [Store descriptions](gradle/modrinth-project-pages.md) and [2.9.0 notes](gradle/release-notes/2.9.0.md)
+- [Store descriptions](gradle/modrinth-project-pages.md) and [2.10.0 notes](gradle/release-notes/2.10.0.md)
 
 ## License
 
