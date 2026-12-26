@@ -14,6 +14,8 @@ All notable project changes will be documented here.
   tested files. Tagged [`v2.10.0`](https://github.com/ThatMasonGuy/minecraft-limetime-stat-tracker/releases/tag/v2.10.0) at `a2b6ad8`.
   See [file IDs, hashes and the Fabric 26.x manifest comparison](gradle/verification/2.10.0.md#published-files).
 
+- Updated the [download guide](README.md#downloads) and [compatibility table](COMPATIBILITY.md#exact-installed-games)
+  with links to the published files for each supported loader.
 - Merged Forge support in [PR 12](https://github.com/ThatMasonGuy/minecraft-limetime-stat-tracker/pull/12).
   The [main rehearsal](https://github.com/ThatMasonGuy/minecraft-limetime-stat-tracker/actions/runs/51948255139)
   reproduced all seven package hashes at `a2b6ad8` and skipped the upload.

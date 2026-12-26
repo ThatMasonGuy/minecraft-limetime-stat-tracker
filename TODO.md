@@ -29,6 +29,9 @@ See [receipts and verification](gradle/verification/2.10.0.md) and
   the synchronized sections. The separate listing guide PR remains
   independent.
 
+The [download guide](README.md#downloads) and [compatibility table](COMPATIBILITY.md#exact-installed-games)
+link to the two stores' files for each tested range.
+
 ## Next task
 
 Confirm all seven entries on the public CurseForge Files page. All
